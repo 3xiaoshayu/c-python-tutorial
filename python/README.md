@@ -1,4 +1,4 @@
-<a href="#p1"><img src="../assets/cover-python.png" align="right" width="230" alt="Python 基础速查手册的封面"></a>
+<a href="#p1"><img src="../assets/cover-python.png" align="right" width="26%" alt="Python 基础速查手册的封面"></a>
 
 # Python 基础速查手册
 
@@ -15,11 +15,10 @@
 ## 目录
 
 <table>
-<tr><th width="25%">基础</th><th width="25%">流程控制</th><th width="25%">数据和函数</th><th width="25%">工具和附录</th></tr>
+<tr><th width="300">基础</th><th width="300">流程控制、数据和函数</th><th width="300">工具和附录</th></tr>
 <tr valign="top">
 <td><a href="#p1">1 输出 print()</a><br><a href="#p2">2 输入 input()</a><br><a href="#p3">3 变量与赋值</a><br><a href="#p4">4 数据类型与转换</a><br><a href="#p5">5 运算符</a><br><a href="#p6">6 字符串</a><br><a href="#p7">7 f-string 格式化</a></td>
-<td><a href="#p8">8 条件判断 if / elif / else</a><br><a href="#p9">9 for 循环和 range</a><br><a href="#p10">10 while 循环</a><br><a href="#p11">11 嵌套循环</a></td>
-<td><a href="#p12">12 列表 list</a><br><a href="#p13">13 元组 tuple</a><br><a href="#p14">14 三种序列对比：列表、元组、字符串</a><br><a href="#p15">15 字典 dict</a><br><a href="#p16">16 函数</a><br><a href="#p17">17 返回多个值</a></td>
+<td><a href="#p8">8 条件判断 if / elif / else</a><br><a href="#p9">9 for 循环和 range</a><br><a href="#p10">10 while 循环</a><br><a href="#p11">11 嵌套循环</a><br><a href="#p12">12 列表 list</a><br><a href="#p13">13 元组 tuple</a><br><a href="#p14">14 三种序列对比：列表、元组、字符串</a><br><a href="#p15">15 字典 dict</a><br><a href="#p16">16 函数</a><br><a href="#p17">17 返回多个值</a></td>
 <td><a href="#p18">18 random 模块</a><br><a href="#p19">19 math 模块</a><br><a href="#p20">20 累加、累乘、计数</a><br><a href="#p21">21 min / max、break、for-else</a><br><a href="#pa">附录 A 常用写法汇总</a><br><a href="#pb">附录 B 输出格式检查</a><br><a href="#pc">附录 C 报错对照表</a><br><a href="#pd">附录 D 自测 12 题</a><br><a href="#pe">附录 E 学习顺序建议</a></td>
 </tr>
 </table>

@@ -18,14 +18,14 @@
 
 ## 你以为的，和实际的
 
-| 代码 | 以为 | 实际 | 为什么 |
-| --- | --- | --- | --- |
-| C　`100 <= n <= 999` | n 是三位数才成立 | **永远成立** | [6.4 节](c/06-conditions.md#s6-4) |
-| C　`100000 * 100000` | 10000000000 | **1410065408** | [4.5 节](c/04-arithmetic.md#s4-5) |
-| C　读完数字，再用 `%c` 读字母 | 读到字母 | **读到回车** | [3.4 节](c/03-input.md#s3-4) |
-| Python　`48 / 2` | 24 | **24.0** | [第 5 节](python/README.md#p5) |
-| Python　`round(2.5)` | 3 | **2** | [第 4 节](python/README.md#p4) |
-| Python　`lst = lst.append(10)` | 列表里多了个 10 | **lst 变成 None** | [第 12 节](python/README.md#p12) |
+| 代码 | 以为 | 实际（点开看原因） |
+| --- | --- | --- |
+| C　`100 <= n <= 999` | n 是三位数才成立 | [**永远成立**](c/06-conditions.md#s6-4) |
+| C　`100000 * 100000` | 一百亿 | [**1410065408**](c/04-arithmetic.md#s4-5) |
+| C　读完数字，再用 `%c` 读字母 | 读到字母 | [**读到回车**](c/03-input.md#s3-4) |
+| Python　`48 / 2` | 24 | [**24.0**](python/README.md#p5) |
+| Python　`round(2.5)` | 3 | [**2**](python/README.md#p4) |
+| Python　`lst = lst.append(10)` | 列表里多了个 10 | [**lst 变成 None**](python/README.md#p12) |
 
 这样的地方，教程里都单独标成“易错”。
 
@@ -42,7 +42,7 @@
 **C 语言入门教程**
 
 <table>
-<tr><th width="33%">第一部分　基础</th><th width="33%">第二部分　进阶</th><th width="33%">第三部分　指针和结构体</th></tr>
+<tr><th width="300">第一部分　基础</th><th width="300">第二部分　进阶</th><th width="300">第三部分　指针和结构体</th></tr>
 <tr valign="top">
 <td><a href="c/01-program-structure.md">1　程序的骨架</a><br><a href="c/02-variables-and-output.md">2　变量与输出</a><br><a href="c/03-input.md">3　输入</a><br><a href="c/04-arithmetic.md">4　算术运算</a><br><a href="c/05-digits-math-chars.md">5　拆数位、数学函数和字符</a><br><a href="c/06-conditions.md">6　条件判断</a><br><a href="c/07-switch.md">7　switch</a><br><a href="c/08-loops.md">8　循环</a><br><a href="c/09-solving-a-problem.md">9　怎样把一道题写成程序</a></td>
 <td><a href="c/10-more-loops.md">10　循环进阶</a><br><a href="c/11-functions.md">11　函数</a><br><a href="c/12-recursion.md">12　递归</a><br><a href="c/13-arrays.md">13　一维数组</a><br><a href="c/14-strings.md">14　字符串</a><br><a href="c/15-2d-arrays.md">15　二维数组</a></td>
@@ -53,12 +53,11 @@
 **Python 基础速查手册**
 
 <table>
-<tr><th width="25%">基础</th><th width="25%">流程控制</th><th width="25%">数据和函数</th><th width="25%">工具和附录</th></tr>
+<tr><th width="300">基础</th><th width="300">流程控制、数据和函数</th><th width="300">工具和附录</th></tr>
 <tr valign="top">
-<td><a href="python/README.md#p1">1 输出 print()</a><br><a href="python/README.md#p2">2 输入 input()</a><br><a href="python/README.md#p3">3 变量与赋值</a><br><a href="python/README.md#p4">4 数据类型与转换</a><br><a href="python/README.md#p5">5 运算符</a><br><a href="python/README.md#p6">6 字符串</a><br><a href="python/README.md#p7">7 f-string 格式化</a></td>
-<td><a href="python/README.md#p8">8 条件判断 if / elif / else</a><br><a href="python/README.md#p9">9 for 循环和 range</a><br><a href="python/README.md#p10">10 while 循环</a><br><a href="python/README.md#p11">11 嵌套循环</a></td>
-<td><a href="python/README.md#p12">12 列表 list</a><br><a href="python/README.md#p13">13 元组 tuple</a><br><a href="python/README.md#p14">14 三种序列对比：列表、元组、字符串</a><br><a href="python/README.md#p15">15 字典 dict</a><br><a href="python/README.md#p16">16 函数</a><br><a href="python/README.md#p17">17 返回多个值</a></td>
-<td><a href="python/README.md#p18">18 random 模块</a><br><a href="python/README.md#p19">19 math 模块</a><br><a href="python/README.md#p20">20 累加、累乘、计数</a><br><a href="python/README.md#p21">21 min / max、break、for-else</a><br><a href="python/README.md#pa">附录 A 常用写法汇总</a><br><a href="python/README.md#pb">附录 B 输出格式检查</a><br><a href="python/README.md#pc">附录 C 报错对照表</a><br><a href="python/README.md#pd">附录 D 自测 12 题</a><br><a href="python/README.md#pe">附录 E 学习顺序建议</a></td>
+<td><a href="python/README.md#p1">1　输出 print()</a><br><a href="python/README.md#p2">2　输入 input()</a><br><a href="python/README.md#p3">3　变量与赋值</a><br><a href="python/README.md#p4">4　数据类型与转换</a><br><a href="python/README.md#p5">5　运算符</a><br><a href="python/README.md#p6">6　字符串</a><br><a href="python/README.md#p7">7　f-string 格式化</a></td>
+<td><a href="python/README.md#p8">8　条件判断 if / elif / else</a><br><a href="python/README.md#p9">9　for 循环和 range</a><br><a href="python/README.md#p10">10　while 循环</a><br><a href="python/README.md#p11">11　嵌套循环</a><br><a href="python/README.md#p12">12　列表 list</a><br><a href="python/README.md#p13">13　元组 tuple</a><br><a href="python/README.md#p14">14　三种序列对比：列表、元组、字符串</a><br><a href="python/README.md#p15">15　字典 dict</a><br><a href="python/README.md#p16">16　函数</a><br><a href="python/README.md#p17">17　返回多个值</a></td>
+<td><a href="python/README.md#p18">18　random 模块</a><br><a href="python/README.md#p19">19　math 模块</a><br><a href="python/README.md#p20">20　累加、累乘、计数</a><br><a href="python/README.md#p21">21　min / max、break、for-else</a><br><a href="python/README.md#pa">附录 A　常用写法汇总</a><br><a href="python/README.md#pb">附录 B　输出格式检查</a><br><a href="python/README.md#pc">附录 C　报错对照表</a><br><a href="python/README.md#pd">附录 D　自测 12 题</a><br><a href="python/README.md#pe">附录 E　学习顺序建议</a></td>
 </tr>
 </table>
 

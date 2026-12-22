@@ -1,4 +1,4 @@
-<a href="00-getting-started.md"><img src="../assets/cover-c.png" align="right" width="230" alt="C 语言入门教程的封面"></a>
+<a href="00-getting-started.md"><img src="../assets/cover-c.png" align="right" width="26%" alt="C 语言入门教程的封面"></a>
 
 # C 语言入门教程
 
