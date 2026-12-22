@@ -10,6 +10,8 @@
 
 **离线看或打印**：下载 [PDF 版](../pdf/python-handbook.pdf)。
 
+**想边看边运行**：用[网站版](https://3xiaoshayu.github.io/c-python-tutorial/python/)，每段代码都能直接运行，也能改了再运行。
+
 <br clear="right">
 
 <p>

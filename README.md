@@ -5,19 +5,27 @@
   </picture>
 </p>
 
-给零基础同学写的中文编程入门资料，在线就能读，也可以下载 PDF。除了写法和例子，还会写明**写错了会看到什么**：输出变成什么样，编译器报哪一句错。真遇到的时候，你能自己认出来。
+<p align="center">
+  <a href="https://3xiaoshayu.github.io/c-python-tutorial/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/open-dark.svg">
+    <img src="assets/open.svg" width="208" alt="打开网站">
+  </picture></a>
+</p>
+
+给零基础同学写的中文编程入门资料。[网站](https://3xiaoshayu.github.io/c-python-tutorial/)上能搜索、查报错、动手改错，Python 代码在网页里就能运行；也可以就在这里读，或者下载 PDF。除了写法和例子，还会写明**写错了会看到什么**：输出变成什么样，编译器报哪一句错。真遇到的时候，你能自己认出来。
 
 ## 选一本开始
 
 <p align="center">
-  <a href="c/README.md"><img src="assets/cover-c.png" width="41%" alt="C 语言入门教程的封面，点击打开目录"></a>
+  <a href="https://3xiaoshayu.github.io/c-python-tutorial/c/00-getting-started.html"><img src="assets/cover-c.png" width="41%" alt="C 语言入门教程的封面，点击在网站上读"></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="python/README.md"><img src="assets/cover-python.png" width="41%" alt="Python 基础速查手册的封面，点击打开手册"></a>
+  <a href="https://3xiaoshayu.github.io/c-python-tutorial/python/"><img src="assets/cover-python.png" width="41%" alt="Python 基础速查手册的封面，点击在网站上读"></a>
 </p>
 
-- **没学过编程**，读 [C 语言入门教程](c/README.md)，从第一行代码讲到指针和结构体。[现在开始读](c/00-getting-started.md)，或者下载 [PDF](pdf/c-tutorial.pdf)（178 页）。
-- **学过一点 Python**，用 [Python 基础速查手册](python/README.md) 理清重点，每个知识点都讲写法、用法和易错。[现在开始读](python/README.md#p1)，或者下载 [PDF](pdf/python-handbook.pdf)（27 页）。
-- **程序报错看不懂**，把报错里的英文拿到 [C 报错对照表](c/appendix-errors.md)或 [Python 报错对照表](python/README.md#pc)里找，就知道多半错在哪、该看第几节。
+- **没学过编程**，读 C 语言入门教程，从第一行代码讲到指针和结构体。[在网站上读](https://3xiaoshayu.github.io/c-python-tutorial/c/00-getting-started.html)、[在 GitHub 上读](c/README.md)，或者下载 [PDF](pdf/c-tutorial.pdf)（165 页）。
+- **学过一点 Python**，用 Python 基础速查手册理清重点，每个知识点都讲写法、用法和易错。[在网站上读](https://3xiaoshayu.github.io/c-python-tutorial/python/)、[在 GitHub 上读](python/README.md)，或者下载 [PDF](pdf/python-handbook.pdf)（25 页）。
+- **程序报错看不懂**，把报错整段粘进[报错查询](https://3xiaoshayu.github.io/c-python-tutorial/#bug)，马上知道多半错在哪、该看第几节。gcc、Dev-C++、Visual Studio 和 Python 的常见报错都认得。
+- **想练练眼力**，做[批改练习](https://3xiaoshayu.github.io/c-python-tutorial/fix.html)：22 行有错的代码，点出错在哪，看红笔怎么改。
 
 ## 你以为的，和实际的
 
@@ -42,7 +50,7 @@
   </picture></a>
 </p>
 
-这是 [6.11 节](c/06-conditions.md#s6-11)的原文，红字是批注。每章开头另有一张红笔批改图，先给你看一个典型错误，比如[第 4 章](c/04-arithmetic.md)。
+这是 [6.11 节](c/06-conditions.md#s6-11)的原文，红字是批注。每章开头另有一张红笔批改图，先给你看一个典型错误，比如[第 4 章](c/04-arithmetic.md)；在网站上，这张图要你自己动手点。
 
 例题和练习答案都实际编译运行过，和文中写的结果逐一核对（C 用 gcc 14，Python 用 3.13）。练习的答案默认折叠，先自己写，再点开对照。
 
@@ -77,7 +85,7 @@
 
 ## 发现错误
 
-哪里写错了、看不懂，或者有更好的例子，欢迎提 [Issue](../../issues) 或 Pull Request。请写清楚是哪一节、你看到的是什么、你觉得应该是什么。
+哪里写错了、看不懂，或者有更好的例子，欢迎[填一张小表](../../issues/new?template=error.yml)告诉作者，也可以直接提 Pull Request。
 
 ## 许可证
 
