@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/banner.png" width="880" alt="C / Python 入门教程。一节只讲一件事，写错了会怎样也写给你看。例如在 C 语言里，1 / 2 得 0，因为两个整数相除，小数就没了；改成 1.0 / 2 才得 0.5。">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner.svg" width="100%" alt="C / Python 入门教程。一节只讲一件事，写错了会怎样也写给你看。例如在 C 语言里，1 / 2 得 0，因为两个整数相除，小数就没了；改成 1.0 / 2 才得 0.5。">
+  </picture>
 </p>
 
 给零基础同学写的中文编程入门资料，在线就能读，也可以下载 PDF。除了写法和例子，还会写明**写错了会看到什么**：输出变成什么样，编译器报哪一句错。真遇到的时候，你能自己认出来。
@@ -18,22 +21,28 @@
 
 ## 你以为的，和实际的
 
-| 代码 | 以为 | 实际（点开看原因） |
-| --- | --- | --- |
-| C　`100 <= n <= 999` | n 是三位数才成立 | [**永远成立**](c/06-conditions.md#s6-4) |
-| C　`100000 * 100000` | 一百亿 | [**1410065408**](c/04-arithmetic.md#s4-5) |
-| C　读完数字，再用 `%c` 读字母 | 读到字母 | [**读到回车**](c/03-input.md#s3-4) |
-| Python　`48 / 2` | 24 | [**24.0**](python/README.md#p5) |
-| Python　`round(2.5)` | 3 | [**2**](python/README.md#p4) |
-| Python　`lst = lst.append(10)` | 列表里多了个 10 | [**lst 变成 None**](python/README.md#p12) |
+<table>
+<tr><th width="340">代码</th><th width="280">以为</th><th width="280">实际（点开看原因）</th></tr>
+<tr><td>C　<code>100 &lt;= n &lt;= 999</code></td><td>n 是三位数才成立</td><td><a href="c/06-conditions.md#s6-4"><b>永远成立</b></a></td></tr>
+<tr><td>C　<code>100000 * 100000</code></td><td>一百亿</td><td><a href="c/04-arithmetic.md#s4-5"><b>1410065408</b></a></td></tr>
+<tr><td>C　读完数字，再用 <code>%c</code> 读字母</td><td>读到字母</td><td><a href="c/03-input.md#s3-4"><b>读到回车</b></a></td></tr>
+<tr><td>Python　<code>48 / 2</code></td><td>24</td><td><a href="python/README.md#p5"><b>24.0</b></a></td></tr>
+<tr><td>Python　<code>round(2.5)</code></td><td>3</td><td><a href="python/README.md#p4"><b>2</b></a></td></tr>
+<tr><td>Python　<code>lst = lst.append(10)</code></td><td>列表里多了个 10</td><td><a href="python/README.md#p12"><b>lst 变成 None</b></a></td></tr>
+</table>
 
 这样的地方，教程里都单独标成“易错”。
 
-## 翻开看看
+## 一节长什么样
 
 <p align="center">
-  <img src="assets/preview.png" width="880" alt="三张内页：C 教程的 4.2 节、C 的报错对照表、Python 手册的字典一节">
+  <a href="c/06-conditions.md#s6-11"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-dark.png">
+    <img src="assets/section.png" width="100%" alt="C 教程 6.11 节“交换两个变量”的原文，旁边用红笔标出：先给写法，配一道小例题，每一步怎么变，写错了会怎样">
+  </picture></a>
 </p>
+
+这是 [6.11 节](c/06-conditions.md#s6-11)的原文，红字是批注。每章开头另有一张红笔批改图，先给你看一个典型错误，比如[第 4 章](c/04-arithmetic.md)。
 
 例题和练习答案都实际编译运行过，和文中写的结果逐一核对（C 用 gcc 14，Python 用 3.13）。练习的答案默认折叠，先自己写，再点开对照。
 
