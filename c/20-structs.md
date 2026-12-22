@@ -1,5 +1,12 @@
 # 第 20 章 结构体
 
+<p>
+<a href="#s20-7"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/20-dark.svg">
+<img src="../assets/c/20.svg" width="100%" alt="红笔批改：*p.price 里的点比星号先结合，编译报错；要写 (*p).price，或者 p-&gt;price。见 20.7 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [20.1 结构体：把几项不同类型的数据组成一个整体](#s20-1)

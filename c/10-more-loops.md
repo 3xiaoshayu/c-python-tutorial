@@ -1,5 +1,12 @@
 # 第 10 章 循环进阶
 
+<p>
+<a href="#s10-1"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/10-dark.svg">
+<img src="../assets/c/10.svg" width="100%" alt="红笔批改：判断素数时循环条件写成 i * i &lt; n，49 会被当成素数；要写 i * i &lt;= n。见 10.1 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [10.1 break：提前结束循环（素数判断）](#s10-1)

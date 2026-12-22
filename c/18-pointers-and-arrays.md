@@ -1,5 +1,12 @@
 # 第 18 章 指针与数组
 
+<p>
+<a href="#s18-1"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/18-dark.svg">
+<img src="../assets/c/18.svg" width="100%" alt="红笔批改：*p + 2 是先取出 p 指向的值再加 2，不是往后数第 2 个元素；要写 *(p + 2)。见 18.1 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [18.1 数组名就是首元素的地址；p + i、\*(p + i)、p[i]](#s18-1)

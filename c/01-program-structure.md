@@ -1,5 +1,12 @@
 # 第 1 章 程序的骨架
 
+<p>
+<a href="#s1-3"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/01-dark.svg">
+<img src="../assets/c/01.svg" width="100%" alt="红笔批改：printf(&quot;Hi\n&quot;) 末尾少了分号，编译报错；补上英文分号。见 1.3 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [1.1 最小的完整程序](#s1-1)

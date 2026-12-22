@@ -1,5 +1,12 @@
 # 第 3 章 输入
 
+<p>
+<a href="#s3-1"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/03-dark.svg">
+<img src="../assets/c/03.svg" width="100%" alt="红笔批改：scanf(&quot;%d&quot;, n); 的变量前面少了 &amp;，运行时会出错甚至崩溃；要写 &amp;n。见 3.1 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [3.1 scanf 读整数，以及 & 的意思](#s3-1)

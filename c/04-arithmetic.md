@@ -1,5 +1,12 @@
 # 第 4 章 算术运算
 
+<p>
+<a href="#s4-2"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/04-dark.svg">
+<img src="../assets/c/04.svg" width="100%" alt="红笔批改：5 / 9 * (f - 32) 先算 5 / 9，两个整数相除得 0，结果总是 0；写成 5.0 / 9 就对了。见 4.2 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [4.1 整数除法和取余 %](#s4-1)

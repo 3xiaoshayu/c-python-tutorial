@@ -1,5 +1,12 @@
 # 第 2 章 变量与输出
 
+<p>
+<a href="#s2-2"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/02-dark.svg">
+<img src="../assets/c/02.svg" width="100%" alt="红笔批改：int x = 9.8; 存进去的只有 9，小数部分丢了；存小数要用 double。见 2.2 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [2.1 变量与 %d](#s2-1)

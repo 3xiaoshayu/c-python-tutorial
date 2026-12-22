@@ -1,5 +1,12 @@
 # 附录 B 报错对照表
 
+<p>
+<a href="01-program-structure.md#s1-3"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/b-dark.svg">
+<img src="../assets/c/b.svg" width="100%" alt="红笔批改：看到报错 expected &#x27;;&#x27; before，多半是上一句末尾少了分号，补上就好。见 1.3 节">
+</picture></a>
+</p>
+
 看到报错或怪现象，先在表里找到相近的一行，再去看对应的章节。报错原文以 gcc 14 为准，别的编译器用词会不一样，意思差不多。
 
 一处写错，经常带出一大串报错。**先改第一条**，重新编译，再看还剩什么。

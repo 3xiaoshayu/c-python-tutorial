@@ -1,5 +1,12 @@
 # 第 9 章 怎样把一道题写成程序
 
+<p>
+<a href="#s9-1"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/09-dark.svg">
+<img src="../assets/c/09.svg" width="100%" alt="红笔圈题目：输入正整数 n，输出 1～n 中所有能同时被 3 和 5 整除的数。先圈出读入什么、重复什么、判断什么、输出什么。见 9.1 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [9.1 动手前先问四个问题](#s9-1)

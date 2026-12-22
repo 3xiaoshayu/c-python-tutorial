@@ -1,5 +1,12 @@
 # 第 11 章 函数
 
+<p>
+<a href="#s11-1"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/11-dark.svg">
+<img src="../assets/c/11.svg" width="100%" alt="红笔批改：int max(int a, b) 编译报错，每个形参都要单独写类型，写成 int a, int b。见 11.1 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [11.1 函数：定义、调用和 return](#s11-1)

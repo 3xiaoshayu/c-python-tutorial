@@ -1,5 +1,14 @@
 # 开始之前
 
+<p>
+<a href="01-program-structure.md#s1-2"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/00-dark.svg">
+<img src="../assets/c/00.svg" width="100%" alt="红笔批改：Printf 的首字母不能大写，C 语言区分大小写，要写成 printf。见 1.2 节">
+</picture></a>
+</p>
+
+每章开头都有一张这样的图：红圈是这一章的一个典型错误，“订正”是正确写法。点一下图，就跳到讲它的那一节。
+
 ## 怎么用这份教程
 
 这份教程把 C 语言入门拆成 20 章、143 个小节。每个小节只讲一个小知识或一种写法，配一道很小的例题。小节按“不需要后面任何内容”的顺序排好，从头读下去，不会遇到没讲过的写法。

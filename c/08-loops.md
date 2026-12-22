@@ -1,5 +1,12 @@
 # 第 8 章 循环
 
+<p>
+<a href="#s8-1"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/08-dark.svg">
+<img src="../assets/c/08.svg" width="100%" alt="红笔批改：while (i &lt;= 100); 括号后面多了分号，循环体是空的，程序停不下来。见 8.1 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [8.1 while 循环](#s8-1)

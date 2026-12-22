@@ -1,5 +1,12 @@
 # 第 5 章 拆数位、数学函数和字符
 
+<p>
+<a href="#s5-3"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/05-dark.svg">
+<img src="../assets/c/05.svg" width="100%" alt="红笔批改：C 语言里 ^ 不是乘方，a 的立方要写成 a * a * a。见 5.3 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [5.1 拆出个位、十位、百位](#s5-1)

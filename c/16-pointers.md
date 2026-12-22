@@ -1,5 +1,12 @@
 # 第 16 章 指针基础
 
+<p>
+<a href="#s16-4"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/16-dark.svg">
+<img src="../assets/c/16.svg" width="100%" alt="红笔批改：int *p; *p = 10; 里的 p 还没有指向任何变量，运行时可能崩溃；要先写 int *p = &amp;a;。见 16.4 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [16.1 地址、& 和 %p](#s16-1)

@@ -1,5 +1,12 @@
 # 第 7 章 switch
 
+<p>
+<a href="#s7-2"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/07-dark.svg">
+<img src="../assets/c/07.svg" width="100%" alt="红笔批改：case 4 的语句后面少了 break，会接着执行下一个 case；要补上 break。见 7.2 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [7.1 switch：按值多选一](#s7-1)

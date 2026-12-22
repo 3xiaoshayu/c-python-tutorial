@@ -1,5 +1,12 @@
 # 第 13 章 一维数组
 
+<p>
+<a href="#s13-1"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/13-dark.svg">
+<img src="../assets/c/13.svg" width="100%" alt="红笔批改：int a[5] 的下标从 0 到 4，写 a[5] 就越界了；最后一个元素是 a[4]。见 13.1 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [13.1 一维数组：一次存很多个数](#s13-1)

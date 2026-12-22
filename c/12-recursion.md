@@ -1,5 +1,12 @@
 # 第 12 章 递归
 
+<p>
+<a href="#s12-1"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/12-dark.svg">
+<img src="../assets/c/12.svg" width="100%" alt="红笔批改：递归只写 return n + sum(n - 1); 没有停止条件，会一直调用自己直到崩溃；前面要补上 if (n == 1) return 1;。见 12.1 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [12.1 递归：函数调用自己](#s12-1)

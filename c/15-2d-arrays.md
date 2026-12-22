@@ -1,5 +1,12 @@
 # 第 15 章 二维数组
 
+<p>
+<a href="#s15-1"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/15-dark.svg">
+<img src="../assets/c/15.svg" width="100%" alt="红笔批改：int a[2][3] 只有第 0 行和第 1 行，写 a[2][0] 就越界了；最后一行是 a[1]。见 15.1 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [15.1 二维数组：行和列](#s15-1)

@@ -1,5 +1,12 @@
 # 第 19 章 sizeof 与二维数组的指针
 
+<p>
+<a href="#s19-2"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/19-dark.svg">
+<img src="../assets/c/19.svg" width="100%" alt="红笔批改：p 指向数组 int b[5]，sizeof(p) 得 8，这是指针自己的大小；要数组的大小，写 sizeof(b)，得 20。见 19.2 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [19.1 sizeof：占几个字节](#s19-1)

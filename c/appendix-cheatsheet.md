@@ -1,5 +1,12 @@
 # 附录 A 速查表
 
+<p>
+<a href="03-input.md#s3-2"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/a-dark.svg">
+<img src="../assets/c/a.svg" width="100%" alt="红笔批改：x 是 double 时，scanf 写 %f 读到的值是错的，要写 %lf。见 3.2 节">
+</picture></a>
+</p>
+
 ## 格式符
 
 | 写法 | 用于 | 说明 |

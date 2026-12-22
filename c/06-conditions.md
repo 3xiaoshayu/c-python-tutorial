@@ -1,5 +1,12 @@
 # 第 6 章 条件判断
 
+<p>
+<a href="#s6-2"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/06-dark.svg">
+<img src="../assets/c/06.svg" width="100%" alt="红笔批改：if (x = 0) 是把 0 赋给 x，条件永远不成立；判断相等要写两个等号。见 6.2 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [6.1 比较运算和真假](#s6-1)

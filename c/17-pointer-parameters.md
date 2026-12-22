@@ -1,5 +1,12 @@
 # 第 17 章 指针作函数参数
 
+<p>
+<a href="#s17-1"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/17-dark.svg">
+<img src="../assets/c/17.svg" width="100%" alt="红笔批改：swap(a, b); 传进去的是两个数，不是地址，换不了；要写 swap(&amp;a, &amp;b);。见 17.1 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [17.1 通过指针交换两个变量](#s17-1)

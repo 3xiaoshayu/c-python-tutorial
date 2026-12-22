@@ -1,5 +1,12 @@
 # 第 14 章 字符串
 
+<p>
+<a href="#s14-1"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/c/14-dark.svg">
+<img src="../assets/c/14.svg" width="100%" alt="红笔批改：char s[3] = &quot;abc&quot;; 放不下结尾的 &#x27;\0&#x27;，输出时可能跟着乱码；长度至少要写 4。见 14.1 节">
+</picture></a>
+</p>
+
 本章内容：
 
 - [14.1 字符串：字符数组加结束符 '\0'](#s14-1)
