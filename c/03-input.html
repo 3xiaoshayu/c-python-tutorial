@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" class="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 3 章 输入｜C 语言入门教程</title>
+<meta name="description" content="第 3 章 输入：scanf 读整数，以及 &amp; 的意思、scanf 读小数：double 用 %lf，float 用 %f、读数字时自动跳过空格和换行、读一个字符：%c 前面加空格、格式里的其他字符要在输入里原样出现。每节配一道小例题，写错了会怎样也写清楚。">
+<link rel="canonical" href="https://3xiaoshayu.github.io/c-python-tutorial/c/03-input.html">
+<meta property="og:title" content="第 3 章 输入｜C 语言入门教程"><meta property="og:description" content="第 3 章 输入：scanf 读整数，以及 &amp; 的意思、scanf 读小数：double 用 %lf，float 用 %f、读数字时自动跳过空格和换行、读一个字符：%c 前面加空格、格式里的其他字符要在输入里原样出现。每节配一道小例题，写错了会怎样也写清楚。"><meta property="og:type" content="website"><meta property="og:url" content="https://3xiaoshayu.github.io/c-python-tutorial/c/03-input.html"><meta property="og:image" content="https://3xiaoshayu.github.io/c-python-tutorial/img/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17251f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="stylesheet" href="../site.css?e313a22c">
+</head>
+<body class="book" data-page="c/03-input.html">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" aria-current=page data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 3 章</small>输入</h1><div data-fix="03"><noscript><p>想读一个整数，存进 n。写成 <code>scanf(&quot;%d&quot;, n);</code> 不对。scanf(&quot;%d&quot;, n); 的变量前面少了 &amp;，运行时会出错甚至崩溃；要写 &amp;n。</p></noscript></div>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s3-1">3.1 scanf 读整数，以及 &amp; 的意思</a></li><li><a href="#s3-2">3.2 scanf 读小数：double 用 %lf，float 用 %f</a></li><li><a href="#s3-3">3.3 读数字时自动跳过空格和换行</a></li><li><a href="#s3-4">3.4 读一个字符：%c 前面加空格</a></li><li><a href="#s3-5">3.5 格式里的其他字符要在输入里原样出现</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s3-1" data-t="3.1 scanf 读整数，以及 &amp; 的意思"><a class="to" href="#s3-1" aria-label="这一节的链接">#</a><span class="no">3.1</span>scanf 读整数，以及 &amp; 的意思</h2>
+<p class="lead"><strong class="tag">用途</strong>：从输入读数据，存进变量。</p>
+<p class="lead"><strong class="tag">写法</strong>：<code>scanf("格式", &amp;变量1, &amp;变量2);</code></p>
+<p class="lead"><strong class="tag">例题</strong>：输入两个整数，输出它们的和。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> a, b;
+    scanf(<i class="s">"%d %d"</i>, &amp;a, &amp;b);
+    printf(<i class="s">"%d\n"</i>, a + b);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>输入 <code>3 5</code>，输出 <code>8</code>。运行到 scanf 时，程序会停下来等你输入：敲 3 5 再按回车，才会输出 8。程序停着不动不是卡死了。</p>
+<p class="lead"><strong class="tag">解释</strong>：</p>
+<ul>
+<li>格式 <code>"%d %d"</code> 表示读两个整数：第 1 个存进 a，第 2 个存进 b。</li>
+<li><code>&amp;</code> 叫取地址运算符。每个变量在内存里都有自己的存放位置，叫地址，可以理解成门牌号；<code>&amp;a</code> 就是 a 的地址。scanf 要把读到的数写进变量，必须知道变量在哪里，所以给它地址。printf 只需要知道值，所以不加 &amp;。</li>
+<li>printf 后面可以直接写算式：<code>a + b</code> 先算出 8，再输出。</li>
+</ul>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
+<li>scanf 漏写 &amp;，编译可能只给警告，运行时却会出错甚至崩溃。</li>
+<li>scanf 的格式里只写 <code>%d</code>、<code>%lf</code> 这类格式符和必要的分隔符（如 - / ,，见 <a href="#s3-5">3.5</a> 节），不写 <code>\n</code>，也不写 <code>.2</code> 这样的小数位；反过来，printf 后面的变量不加 &amp;。</li>
+</ul></div>
+
+<h2 id="s3-2" data-t="3.2 scanf 读小数：double 用 %lf，float 用 %f"><a class="to" href="#s3-2" aria-label="这一节的链接">#</a><span class="no">3.2</span>scanf 读小数：double 用 %lf，float 用 %f</h2>
+<p class="lead"><strong class="tag">例题</strong>：输入圆的半径，输出周长（π 取 3.14159，保留 2 位小数）。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">double</i> r;
+    scanf(<i class="s">"%lf"</i>, &amp;r);
+    printf(<i class="s">"%.2f\n"</i>, <i class="n">2</i> * <i class="n">3.14159</i> * r);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>输入 <code>1.5</code>，输出 <code>9.42</code>。</p>
+<p class="lead"><strong class="tag">解释</strong>：r 是 double，读入用 <code>%lf</code>，输出用 <code>%f</code> 系列（这里是 <code>%.2f</code>）。如果 r 声明成 float，读入就用 <code>%f</code>。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：double 变量用 <code>%f</code> 读入，读到的值是错的。</p></div>
+<h2 id="s3-3" data-t="3.3 读数字时自动跳过空格和换行"><a class="to" href="#s3-3" aria-label="这一节的链接">#</a><span class="no">3.3</span>读数字时自动跳过空格和换行</h2>
+<p class="lead"><strong class="tag">规则</strong>：<code>%d</code>、<code>%lf</code>、<code>%f</code> 在读数之前，会自动跳过前面所有的空格、Tab 和换行。所以多个数字不管用几个空格隔开，还是分在几行，都能按顺序读到。读数字时，<code>"%d %d"</code> 和 <code>"%d%d"</code> 效果相同。数字前面多写的 0 也不影响：输入 <code>03</code>，<code>%d</code> 读到的是 3。</p>
+<p class="lead"><strong class="tag">例题</strong>：第一行一个数，第二行两个数（中间有 3 个空格），全部读入后输出。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> n, a, b;
+    scanf(<i class="s">"%d"</i>, &amp;n);
+    scanf(<i class="s">"%d%d"</i>, &amp;a, &amp;b);
+    printf(<i class="s">"%d %d %d\n"</i>, n, a, b);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>输入：</p>
+<div class="code out"><pre><code>5
+10   20</code></pre></div>
+<p>输出 <code>5 10 20</code>。</p>
+<h2 id="s3-4" data-t="3.4 读一个字符：%c 前面加空格"><a class="to" href="#s3-4" aria-label="这一节的链接">#</a><span class="no">3.4</span>读一个字符：%c 前面加空格</h2>
+<p class="lead"><strong class="tag">规则</strong>：<code>%c</code> 读紧接着的下一个字符，空格和换行也算字符，不会被跳过。要先跳过空白再读字符，就在 <code>%c</code> 前面加一个空格，写成 <code>" %c"</code>（双引号和 % 之间有一个空格）。格式里的空格表示“跳过所有空白”。</p>
+<p class="lead"><strong class="tag">例题</strong>：输入 <code>5 x</code>，比较 <code>%c</code> 和 <code>" %c"</code> 读到的字符。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> n;
+    <i class="k">char</i> c1, c2;
+    scanf(<i class="s">"%d%c %c"</i>, &amp;n, &amp;c1, &amp;c2);
+    printf(<i class="s">"[%c][%c]\n"</i>, c1, c2);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>输出 <code>[ ][x]</code>。</p>
+<p class="lead"><strong class="tag">解释</strong>：读完 5 后，下一个字符是空格，<code>%c</code> 原样读到空格，所以 c1 是空格。接下来格式里的空格跳过空白，第二个 <code>%c</code> 读到 x。</p>
+<p class="lead"><strong class="tag">写法</strong>：读字符统一写 <code>scanf(" %c", &amp;ch);</code>；数字后面跟字符时写 <code>scanf("%d %d %c", &amp;a, &amp;b, &amp;c);</code>。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：最常见的是两次 scanf 之间的回车。第一行输入 5 按回车，第二行输入 x，如果写 <code>scanf("%d", &amp;n); scanf("%c", &amp;c);</code>，c 读到的是 5 后面那个回车，不是 x。第二句写成 <code>scanf(" %c", &amp;c);</code> 就会先跳过回车，读到 x。</p></div>
+<h2 id="s3-5" data-t="3.5 格式里的其他字符要在输入里原样出现"><a class="to" href="#s3-5" aria-label="这一节的链接">#</a><span class="no">3.5</span>格式里的其他字符要在输入里原样出现</h2>
+<p class="lead"><strong class="tag">规则</strong>：格式中除了 % 开头的占位符和空格，其他字符（如 - / ,）必须在输入的对应位置原样出现，scanf 会把它们读掉。</p>
+<p class="lead"><strong class="tag">例题</strong>：输入美式日期 <code>3-15-2026</code>，输出 <code>2026/3/15</code>。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> m, d, y;
+    scanf(<i class="s">"%d-%d-%d"</i>, &amp;m, &amp;d, &amp;y);
+    printf(<i class="s">"%d/%d/%d\n"</i>, y, m, d);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p class="lead"><strong class="tag">补充</strong>：中间的符号也可以用 <code>%c</code> 读进一个 char 变量。<code>scanf("%d%c%d", &amp;a, &amp;c, &amp;b);</code> 读 <code>-3/8</code> 时，a 得 -3，c 得 '/'，b 得 8。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：输入里的符号必须和格式一致。输入是 <code>3,5</code> 而格式写成 <code>"%d %d"</code>，读完 3 遇到逗号就停了，b 没读到，还是原来的值（没赋初值就是垃圾值）。格式里的逗号也必须是英文半角。</p></div>
+<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<p>先自己写，写完再点开答案对照。</p>
+<p class="lead ex"><strong class="tag">练习 1</strong>：输入长方形的长和宽（可能带小数），输出周长，保留 1 位小数。输入 <code>3.5 2</code>，输出 <code>11.0</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">double</i> a, b;
+    scanf(<i class="s">"%lf %lf"</i>, &amp;a, &amp;b);
+    printf(<i class="s">"%.1f\n"</i>, (a + b) * <i class="n">2</i>);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>double 读入用 <code>%lf</code>，输出用 <code>%f</code> 系列（<a href="#s3-2">3.2</a> 节）。输入的 2 没写小数点也没关系，照样能读进 double。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 2</strong>：输入形如 <code>14:05</code> 的时间，输出从 0 点起一共过了多少分钟。输入 <code>14:05</code>，输出 <code>845</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> h, m;
+    scanf(<i class="s">"%d:%d"</i>, &amp;h, &amp;m);
+    printf(<i class="s">"%d\n"</i>, h * <i class="n">60</i> + m);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>格式里的冒号要和输入里的冒号对上（<a href="#s3-5">3.5</a> 节）。输入的 05 前面有 0，<code>%d</code> 读到的就是 5（<a href="#s3-3">3.3</a> 节）。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 3</strong>：先输入房间号，再输入楼栋字母，两者之间可能隔着空格，也可能隔着回车。输入 <code>305 B</code>，输出 <code>B-305</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> room;
+    <i class="k">char</i> building;
+    scanf(<i class="s">"%d %c"</i>, &amp;room, &amp;building);
+    printf(<i class="s">"%c-%d\n"</i>, building, room);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p><code>%c</code> 前面的空格会跳过空格和回车（<a href="#s3-4">3.4</a> 节）。写成 <code>"%d%c"</code>，building 读到的就是 305 后面的那个空格。</p>
+</details>
+<div class="finish"><button type="button" data-ch="03" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="02-variables-and-output.html"><span>上一章</span>第 2 章 变量与输出</a><a rel="next" href="04-arithmetic.html"><span>下一章</span>第 4 章 算术运算</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s3-1">3.1 scanf 读整数，以及 &amp; 的意思</a></li><li><a href="#s3-2">3.2 scanf 读小数：double 用 %lf，float 用 %f</a></li><li><a href="#s3-3">3.3 读数字时自动跳过空格和换行</a></li><li><a href="#s3-4">3.4 读一个字符：%c 前面加空格</a></li><li><a href="#s3-5">3.5 格式里的其他字符要在输入里原样出现</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?e313a22c"></script>
+<script src="../site.js?e313a22c"></script>
+</body>
+</html>

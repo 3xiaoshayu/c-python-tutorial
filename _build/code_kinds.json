@@ -1,0 +1,1140 @@
+{
+"#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void)\n{\n    // 这一行是注释，运行时被忽略\n    printf(\"Hello\\n\");    /* 这也是注释 */\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello\\n\")；\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    printf(\"A\");\n    printf(\"B\\n\");\n    printf(\"C\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    printf(\"He said \\\"OK\\\" 100%%\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    printf(\"Name: Li Hua\\nCity: \\\"Xi'an\\\"\\nLevel: 100%%\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>;\n\nint main(void) {\n    Printf(\"Good\\n\")\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    printf(\"Good\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    printf(\"x\\ty\\tz\\n1\\t2\\t3\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"类型 变量名1, 变量名2;    /* 声明 */\n变量名 = 表达式;          /* 赋值 */": {
+"kind": "none",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int length, width, area;\n    length = 3;\n    width = 4;\n    area = length * width;\n    printf(\"area=%d\\n\", area);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    double price;\n    char grade;\n    price = 12.5;\n    grade = 'A';\n    printf(\"%f %c\\n\", price, grade);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a = 10;\n    a = a + 5;\n    printf(\"%d\\n\", a);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    double x = 78.53975;\n    printf(\"%.2f %.1f %.3f %f %.0f\\n\", x, x, x, x, x);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    printf(\"[%4d][%-4d][%04d][%02d]\\n\", 7, 7, 7, 3);\n    printf(\"[%-15.6f][%15.6f]\\n\", 2026.125, 3.25);\n    printf(\"[%6.2f][%2d]\\n\", 95.0, 2026);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    double price = 35.5;\n    int count = 4;\n    printf(\"total=%.2f\\n\", price * count);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int h = 9, m = 5, s = 7;\n    printf(\"%02d:%02d:%02d\\n\", h, m, s);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    double x = 3.14159;\n    printf(\"%10.1f\\n\", x);\n    printf(\"%10.2f\\n\", x);\n    printf(\"%10.4f\\n\", x);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int a, b = 3;\na = b;\nb = b + 1;\nprintf(\"%d %d\\n\", a, b);\na = b;\nprintf(\"%d %d\\n\", a, b);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    double r;\n    scanf(\"%lf\", &r);\n    printf(\"%.2f\\n\", 2 * 3.14159 * r);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n, a, b;\n    scanf(\"%d\", &n);\n    scanf(\"%d%d\", &a, &b);\n    printf(\"%d %d %d\\n\", n, a, b);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n;\n    char c1, c2;\n    scanf(\"%d%c %c\", &n, &c1, &c2);\n    printf(\"[%c][%c]\\n\", c1, c2);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int m, d, y;\n    scanf(\"%d-%d-%d\", &m, &d, &y);\n    printf(\"%d/%d/%d\\n\", y, m, d);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    double a, b;\n    scanf(\"%lf %lf\", &a, &b);\n    printf(\"%.1f\\n\", (a + b) * 2);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int h, m;\n    scanf(\"%d:%d\", &h, &m);\n    printf(\"%d\\n\", h * 60 + m);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int room;\n    char building;\n    scanf(\"%d %c\", &room, &building);\n    printf(\"%c-%d\\n\", building, room);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d %d\\n\", a / b, a % b);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    double f = 98.6;\n    printf(\"%.2f\\n\", 5 / 9 * (f - 32));\n    printf(\"%.2f\\n\", (f - 32) * 5 / 9);\n    printf(\"%.2f\\n\", 5.0 / 9 * (f - 32));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%.2f\\n\", (double)a / b);\n    printf(\"%.2f\\n\", (double)(a / b));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int s = 10;\n    s += 5;\n    s *= 2;\n    s /= 3;\n    s++;\n    printf(\"%d\\n\", s);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a = 100000;\n    long long b = 100000;\n    printf(\"%d\\n\", a * a);\n    printf(\"%lld\\n\", b * b);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int s;\n    scanf(\"%d\", &s);\n    printf(\"%d %d %d\\n\", s / 3600, s % 3600 / 60, s % 60);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", (a + b - 1) / b);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%.1f%%\\n\", 100.0 * a / (a + b));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int a = 7;\na += a;\na /= 4;\nprintf(\"%d %.1f\\n\", a, a / 2.0);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n, hundreds, tens, ones;\n    scanf(\"%d\", &n);\n    hundreds = n / 100 % 10;\n    tens = n / 10 % 10;\n    ones = n % 10;\n    printf(\"%d %d %d\\n\", hundreds, tens, ones);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    n = abs(n);\n    printf(\"%d\\n\", n / 100 + n / 10 % 10 + n % 10);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    double money = 2000, rate = 0.03;\n    printf(\"%.2f\\n\", money * pow(1 + rate, 5));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    double x = 7.256, y;\n    y = round(x * 100) / 100;\n    printf(\"%.2f %.6f\\n\", y, fabs(x - y));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    char c;\n    scanf(\" %c\", &c);\n    c = c - 32;\n    printf(\"%c %d\\n\", c, c);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n, h, t, o;\n    scanf(\"%d\", &n);\n    h = n / 100;\n    t = n / 10 % 10;\n    o = n % 10;\n    printf(\"%d\\n\", o * 100 + t * 10 + h);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    int start, hours;\n    scanf(\"%d %d\", &start, &hours);\n    printf(\"%.0f\\n\", start * pow(2, hours));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    char c;\n    scanf(\" %c\", &c);\n    printf(\"%d %c\\n\", c - 'a' + 1, (c - 'a' + 3) % 26 + 'a');\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a = 5;\n    printf(\"%d %d %d\\n\", a > 3, a == 4, a != 4);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"if (条件) {\n    条件成立时执行的语句\n} else {\n    条件不成立时执行的语句\n}": {
+"kind": "none",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0) {\n        printf(\"even\\n\");\n    } else {\n        printf(\"odd\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"if (条件1) {\n    ...\n} else if (条件2) {\n    ...\n} else if (条件3) {\n    ...\n} else {\n    ...    /* 上面都不成立时 */\n}": {
+"kind": "none",
+"inc": []
+},
+"int s;\nscanf(\"%d\", &s);\nif (s >= 90) {\n    printf(\"A\\n\");\n} else if (s >= 80) {\n    printf(\"B\\n\");\n} else {\n    printf(\"C\\n\");\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int y;\nscanf(\"%d\", &y);\nif ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0) {\n    printf(\"Yes\\n\");\n} else {\n    printf(\"No\\n\");\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"if (age < 12)\n    price = 30;\nelse\n    price = 60;": {
+"kind": "none",
+"inc": []
+},
+"int x = -1;\nif (x > 0)\n    printf(\"positive\\n\");\n    printf(\"done\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    if (n < 100 || n > 999) {\n        printf(\"Invalid\\n\");\n        return 0;\n    }\n    printf(\"%d\\n\", n / 100);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int n, s;\nscanf(\"%d\", &n);\nif (n < 100 || n > 999) {\n    printf(\"Invalid\\n\");\n} else {\n    s = n / 100 + n / 10 % 10 + n % 10;\n    if (s % 2 == 0) {\n        printf(\"Even\\n\");\n    } else {\n        printf(\"Odd\\n\");\n    }\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"double x, rate;\nscanf(\"%lf\", &x);\nif (x < 100) {\n    rate = 1.0;\n} else if (x < 500) {\n    rate = 0.9;\n} else {\n    rate = 0.8;\n}\nprintf(\"%.2f\\n\", x * rate);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"double rate = 0, sales = 3000;\nprintf(\"%.2f\\n\", rate * (sales - 5000));": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"double t, cost;\nscanf(\"%lf\", &t);\nif (t <= 10) {\n    cost = t * 2;\n} else {\n    cost = 10 * 2 + (t - 10) * 3;\n}\nprintf(\"%.2f\\n\", cost);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int size, price, extra;\nchar c;\nscanf(\"%d %c\", &size, &c);\nif (size == 1) {\n    price = 10;\n} else {\n    price = 13;\n}\nif (c == 'y') {\n    extra = 2;\n} else {\n    extra = 0;\n}\nprintf(\"%d\\n\", price + extra);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"temp = a;\na = b;\nb = temp;": {
+"kind": "none",
+"inc": []
+},
+"int a = 3, b = 8, temp;\ntemp = a;\na = b;\nb = temp;\nprintf(\"%d %d\\n\", a, b);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"if (a > b) { 交换 a、b }\nif (a > c) { 交换 a、c }\nif (b > c) { 交换 b、c }": {
+"kind": "none",
+"inc": []
+},
+"int a, b, c, temp;\nscanf(\"%d %d %d\", &a, &b, &c);\nif (a > b) {\n    temp = a; a = b; b = temp;\n}\nif (a > c) {\n    temp = a; a = c; c = temp;\n}\nif (b > c) {\n    temp = b; b = c; c = temp;\n}\nprintf(\"%d %d %d\\n\", a, b, c);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a, b, max;\nscanf(\"%d %d\", &a, &b);\nmax = a > b ? a : b;\nprintf(\"%d\\n\", max);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"if (a > b) {\n    max = a;\n} else {\n    max = b;\n}": {
+"kind": "none",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    if (b == 0) {\n        printf(\"Error\\n\");\n    } else if (a % b == 0) {\n        printf(\"Yes\\n\");\n    } else {\n        printf(\"No\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    scanf(\"%d %d %d\", &a, &b, &c);\n    if (a + b <= c || a + c <= b || b + c <= a) {\n        printf(\"No\\n\");\n    } else if (a == b && b == c) {\n        printf(\"Equilateral\\n\");\n    } else {\n        printf(\"Yes\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int h, fee;\n    scanf(\"%d\", &h);\n    fee = 5 + (h - 1) * 3;\n    if (fee > 30) {\n        fee = 30;\n    }\n    printf(\"%d\\n\", fee);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"switch (整数或字符表达式) {\n    case 常量1:\n        语句;\n        break;\n    case 常量2:\n        语句;\n        break;\n    default:\n        语句;    /* 都不匹配时 */\n}": {
+"kind": "none",
+"inc": []
+},
+"char op;\nscanf(\" %c\", &op);\nswitch (op) {\n    case '+':\n        printf(\"add\\n\");\n        break;\n    case '-':\n        printf(\"sub\\n\");\n        break;\n    default:\n        printf(\"other\\n\");\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int m, d = 0;\nscanf(\"%d\", &m);\nswitch (m) {\n    case 1: case 3: case 5: case 7: case 8: case 10: case 12:\n        d = 31;\n        break;\n    case 4: case 6: case 9: case 11:\n        d = 30;\n        break;\n    case 2:\n        d = 28;\n        break;\n}\nprintf(\"%d\\n\", d);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n\nint main(void) {\n    int d;\n    scanf(\"%d\", &d);\n    switch (d) {\n        case 1:\n        case 2:\n        case 3:\n        case 4:\n        case 5:\n            printf(\"Weekday\\n\");\n            break;\n        case 6:\n        case 7:\n            printf(\"Weekend\\n\");\n            break;\n        default:\n            printf(\"Error\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    char c;\n    scanf(\" %c\", &c);\n    switch (c) {\n        case 'w':\n        case 'W':\n            printf(\"up\\n\");\n            break;\n        case 's':\n        case 'S':\n            printf(\"down\\n\");\n            break;\n        case 'a':\n        case 'A':\n            printf(\"left\\n\");\n            break;\n        case 'd':\n        case 'D':\n            printf(\"right\\n\");\n            break;\n        default:\n            printf(\"stop\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"while (条件) {\n    循环体\n}": {
+"kind": "none",
+"inc": []
+},
+"int i = 1, sum = 0;\nwhile (i <= 100) {\n    sum += i;\n    i++;\n}\nprintf(\"%d\\n\", sum);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"for (初始化; 条件; 更新) {\n    循环体\n}": {
+"kind": "none",
+"inc": []
+},
+"int i;\nfor (i = 1; i <= 5; i++) {\n    printf(\"%d \", i);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"i = 1;\nwhile (i <= 5) {\n    printf(\"%d \", i);\n    i++;\n}": {
+"kind": "none",
+"inc": []
+},
+"int n, i, x, sum = 0;\nscanf(\"%d\", &n);\nfor (i = 0; i < n; i++) {\n    scanf(\"%d\", &x);\n    sum += x;\n}\nprintf(\"%d\\n\", sum);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int n, i;\ndouble x, sum = 0;\nscanf(\"%d\", &n);\nfor (i = 0; i < n; i++) {\n    scanf(\"%lf\", &x);\n    sum += x;\n}\nprintf(\"%.2f\\n\", sum / n);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int n, i, x, pos = 0, neg = 0, zero = 0;\nscanf(\"%d\", &n);\nfor (i = 0; i < n; i++) {\n    scanf(\"%d\", &x);\n    if (x > 0) {\n        pos++;\n    } else if (x < 0) {\n        neg++;\n    } else {\n        zero++;\n    }\n}\nprintf(\"%d %d %d\\n\", pos, neg, zero);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int n, i, found = 0;\nscanf(\"%d\", &n);\nfor (i = 1; i <= n; i++) {\n    if (i % 7 == 0) {\n        printf(\"%d\\n\", i);\n        found = 1;\n    }\n}\nif (!found) {\n    printf(\"None\\n\");\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int n, i;\ndouble x, sum = 0;\nprintf(\"n:\");\nscanf(\"%d\", &n);\nif (n <= 0) {\n    printf(\"avg=0.00\\n\");\n} else {\n    for (i = 0; i < n; i++) {\n        scanf(\"%lf\", &x);\n        sum += x;\n    }\n    printf(\"avg=%.2f\\n\", sum / n);\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int m, i, d, days = 0;\nscanf(\"%d\", &m);\nfor (i = 1; i < m; i++) {\n    switch (i) {\n        case 1: case 3: case 5: case 7: case 8: case 10: case 12:\n            d = 31;\n            break;\n        case 4: case 6: case 9: case 11:\n            d = 30;\n            break;\n        default:\n            d = 28;\n            break;\n    }\n    days += d;\n}\nprintf(\"%d\\n\", days);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"while (n > 0) {\n    d = n % 10;    /* 取出个位 */\n    处理 d;\n    n /= 10;       /* 去掉个位 */\n}": {
+"kind": "none",
+"inc": []
+},
+"int n, d, count = 0, sum = 0;\nscanf(\"%d\", &n);\nwhile (n > 0) {\n    d = n % 10;\n    sum += d;\n    count++;\n    n /= 10;\n}\nprintf(\"%d %d\\n\", count, sum);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int n, i, x, min;\nscanf(\"%d\", &n);\nscanf(\"%d\", &min);\nfor (i = 1; i < n; i++) {\n    scanf(\"%d\", &x);\n    if (x < min) {\n        min = x;\n    }\n}\nprintf(\"min = %d\\n\", min);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int i;\nfor (i = 10; i <= 99; i++) {\n    if (i / 10 + i % 10 == 10) {\n        printf(\"%d \", i);\n    }\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int n = 4, i;\nlong long fact = 1, sum = 0;\nfor (i = 1; i <= n; i++) {\n    fact *= i;\n    sum += fact;\n}\nprintf(\"%lld\\n\", sum);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a = 3, n = 4, i;\nlong long term = 0, sum = 0;\nfor (i = 1; i <= n; i++) {\n    term = term * 10 + a;\n    sum += term;\n}\nprintf(\"%lld\\n\", sum);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int i, sign = 1;\ndouble sum = 0;\nfor (i = 1; i <= 4; i++) {\n    sum += (double)sign / i;\n    sign = -sign;\n}\nprintf(\"%.3f\\n\", sum);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int f1 = 1, f2 = 1, f, i;\nprintf(\"%d %d\", f1, f2);\nfor (i = 3; i <= 8; i++) {\n    f = f1 + f2;\n    printf(\" %d\", f);\n    f1 = f2;\n    f2 = f;\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"double h = 100, total = 100;\nint n = 3, i;\nfor (i = 1; i <= n; i++) {\n    h = h / 2;\n    if (i < n) {\n        total += 2 * h;\n    }\n}\nprintf(\"%.2f %.2f\\n\", h, total);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int x = 1, i;\nfor (i = 1; i < 4; i++) {\n    x = (x + 1) * 2;\n}\nprintf(\"%d\\n\", x);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n#define TAKE 100\n#define YEARS 3\n\nint main(void) {\n    double y = 0;\n    int i;\n    for (i = 0; i < YEARS; i++) {\n        y = (y + TAKE) / 1.1;\n    }\n    printf(\"%.2f\\n\", y);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int i, count = 0;\n    for (i = 1; i <= 100; i++) {\n        if (i % 2 != 0 && i % 3 != 0) {\n            count++;\n        }\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n, i, x, max, min;\n    scanf(\"%d %d\", &n, &x);\n    max = x;\n    min = x;\n    for (i = 1; i < n; i++) {\n        scanf(\"%d\", &x);\n        if (x > max) {\n            max = x;\n        }\n        if (x < min) {\n            min = x;\n        }\n    }\n    printf(\"%d\\n\", max - min);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    double h = 0.0001;\n    int count = 0;\n    while (h <= 8848) {\n        h *= 2;\n        count++;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n, r = 0;\n    scanf(\"%d\", &n);\n    while (n > 0) {\n        r = r * 10 + n % 10;\n        n /= 10;\n    }\n    printf(\"%d\\n\", r);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n, i, found = 0;\n    scanf(\"%d\", &n);\n    if (n < 1 || n > 1000) {\n        printf(\"Invalid\\n\");\n        return 0;\n    }\n    for (i = 1; i <= n; i++) {\n        if (i % 3 == 0 && i % 5 == 0) {\n            printf(\"%d\\n\", i);\n            found = 1;\n        }\n    }\n    if (!found) {\n        printf(\"None\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n, i, x, max, min, sum, pass = 0;\n    scanf(\"%d\", &n);\n    if (n <= 0) {\n        printf(\"No data\\n\");\n        return 0;\n    }\n    scanf(\"%d\", &x);\n    max = x;\n    min = x;\n    sum = x;\n    if (x >= 60) {\n        pass++;\n    }\n    for (i = 1; i < n; i++) {\n        scanf(\"%d\", &x);\n        if (x > max) {\n            max = x;\n        }\n        if (x < min) {\n            min = x;\n        }\n        sum += x;\n        if (x >= 60) {\n            pass++;\n        }\n    }\n    printf(\"%d %d %.1f %d\\n\", max, min, (double)sum / n, pass);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n, i, x, total = 0, days = 0, run = 0, best = 0;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        total += x;\n        if (x >= 8000) {\n            days++;\n            run++;\n            if (run > best) {\n                best = run;\n            }\n        } else {\n            run = 0;\n        }\n    }\n    printf(\"%d %d %d\\n\", total, days, best);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int n, i, isPrime = 1;\nscanf(\"%d\", &n);\nif (n <= 1) {\n    isPrime = 0;\n}\nfor (i = 2; i * i <= n; i++) {\n    if (n % i == 0) {\n        isPrime = 0;\n        break;\n    }\n}\nif (isPrime) {\n    printf(\"%d is prime\\n\", n);\n} else {\n    printf(\"%d is not prime\\n\", n);\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int i;\nfor (i = 1; i <= 10; i++) {\n    if (i % 3 == 0) {\n        continue;\n    }\n    printf(\"%d \", i);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int t, n = 0;\nfor (t = 0; t <= 5; t++) {\n    if (t % 2 == 0 && t <= 2) {\n        n++;\n        continue;\n    }\n    if (t % 5 == 0) {\n        n++;\n    }\n}\nprintf(\"n=%d\\n\", n);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"while (b != 0) {\n    r = a % b;\n    a = b;\n    b = r;\n}": {
+"kind": "none",
+"inc": []
+},
+"int m, n, a, b, r;\nscanf(\"%d %d\", &m, &n);\na = m;\nb = n;\nwhile (b != 0) {\n    r = a % b;\n    a = b;\n    b = r;\n}\nprintf(\"%d %d\\n\", a, m / a * n);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int i, j;\nfor (i = 1; i <= 3; i++) {\n    for (j = 1; j <= 4; j++) {\n        printf(\"*\");\n    }\n    printf(\"\\n\");\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int i, j;\nfor (i = 1; i <= 3; i++) {\n    for (j = 1; j <= i; j++) {\n        printf(\"*\");\n    }\n    printf(\"\\n\");\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int i, j, sum;\nfor (i = 1; i <= 6; i++) {\n    sum = 0;\n    for (j = 1; j < i; j++) {\n        if (i % j == 0) {\n            sum += j;\n        }\n    }\n    printf(\"%d:%d\\n\", i, sum);\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int i, j, sum = 0;\nfor (i = 1; i <= 6; i++) {\n    for (j = 1; j < i; j++) {\n        if (i % j == 0) {\n            sum += j;\n        }\n    }\n    printf(\"%d:%d\\n\", i, sum);\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int n, j;\nscanf(\"%d\", &n);\nprintf(\"1\");\nfor (j = 2; j <= n; j++) {\n    if (n % j == 0) {\n        printf(\",%d\", j);\n    }\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a, b, c, count = 0;\nfor (a = 8 / 3; a >= 1; a--) {\n    for (b = (8 - 3 * a) / 2; b >= 1; b--) {\n        c = 8 - 3 * a - 2 * b;\n        if (c >= 1) {\n            printf(\"3yuan:%d, 2yuan:%d, 1yuan:%d\\n\", a, b, c);\n            count++;\n        }\n    }\n}\nprintf(\"count = %d\\n\", count);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a, b;\nfor (a = 1; a <= 5; a++) {\n    for (b = 1; b <= 5; b++) {\n        if (a * a + b * b == 25) {\n            printf(\"a=%d, b=%d\\n\", a, b);\n            return 0;\n        }\n    }\n}\nprintf(\"none\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a, b;\nfor (a = 1; a <= 5; a++) {\n    for (b = 1; b <= 5; b++) {\n        if (a * a + b * b == 25) {\n            printf(\"a=%d, b=%d\\n\", a, b);\n            break;\n        }\n    }\n}\nprintf(\"none\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int x, y, v, best = -1, bx = 0, by = 0;\nfor (x = 0; x <= 10; x++) {\n    y = 10 - x;\n    v = x * y * y;\n    if (v > best) {\n        best = v;\n        bx = x;\n        by = y;\n    }\n}\nprintf(\"x=%d y=%d max=%d\\n\", bx, by, best);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"while (scanf(\"%d\", &n) != EOF) {\n    处理这一组;\n}": {
+"kind": "none",
+"inc": []
+},
+"int x, sum = 0;\nwhile (scanf(\"%d\", &x) != EOF) {\n    sum += x;\n}\nprintf(\"%d\\n\", sum);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int i = 5, a;\na = i++;\nprintf(\"%d %d\\n\", a, i);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int T = 3;\nwhile (T--) {\n    printf(\"go\\n\");\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int ch;\nwhile ((ch = getchar()) != '\\n' && ch != EOF) {\n    处理 ch;\n}": {
+"kind": "none",
+"inc": []
+},
+"int ch, upper = 0;\nwhile ((ch = getchar()) != '\\n' && ch != EOF) {\n    if (ch >= 'A' && ch <= 'Z') {\n        upper++;\n    }\n}\nprintf(\"%d\\n\", upper);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int ch, letter = 0, digit = 0, space = 0, other = 0;\nwhile ((ch = getchar()) != '\\n' && ch != EOF) {\n    if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')) {\n        letter++;\n    } else if (ch >= '0' && ch <= '9') {\n        digit++;\n    } else if (ch == ' ') {\n        space++;\n    } else {\n        other++;\n    }\n}\nprintf(\"%d %d %d %d\\n\", letter, digit, space, other);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"do {\n    循环体\n} while (条件);": {
+"kind": "none",
+"inc": []
+},
+"int x, count = 0;\ndo {\n    scanf(\"%d\", &x);\n    count++;\n} while (x != 0);\nprintf(\"%d\\n\", count);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int x = 1, count = 0;\nwhile (x != 0) {\n    scanf(\"%d\", &x);\n    count++;\n}\nprintf(\"%d\\n\", count);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int i;\n    srand(6);\n    for (i = 0; i < 3; i++) {\n        printf(\"%d \", rand() % 6 + 1);\n    }\n    printf(\"\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int guess, counter;\nchar reply;\ndo {\n    counter = 0;\n    do {\n        printf(\"guess:\");\n        scanf(\"%d\", &guess);\n        counter++;\n        if (guess > 7) {\n            printf(\"too high\\n\");\n        } else if (guess < 7) {\n            printf(\"too low\\n\");\n        } else {\n            printf(\"right, %d times\\n\", counter);\n        }\n    } while (guess != 7 && counter < 3);\n    printf(\"again?\");\n    if (scanf(\" %c\", &reply) != 1) {\n        reply = 'N';\n    }\n} while (reply == 'Y' || reply == 'y');\nprintf(\"over\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n\nint main(void) {\n    int n, i, j;\n    scanf(\"%d\", &n);\n    for (i = 1; i <= n; i++) {\n        printf(\"1\");\n        for (j = 2; j <= i; j++) {\n            printf(\" %d\", j);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    for (a = 0; a <= 35; a++) {\n        b = 35 - a;\n        if (2 * a + 4 * b == 94) {\n            printf(\"%d %d\\n\", a, b);\n        }\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int x, prev, count = 0;\n    if (scanf(\"%d\", &prev) == 1) {\n        while (scanf(\"%d\", &x) == 1) {\n            if (x > prev) {\n                count++;\n            }\n            prev = x;\n        }\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int ch, inWord = 0, count = 0;\n    while ((ch = getchar()) != '\\n' && ch != EOF) {\n        if (ch == ' ') {\n            inWord = 0;\n        } else if (inWord == 0) {\n            inWord = 1;\n            count++;\n        }\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"返回类型 函数名(类型 参数1, 类型 参数2) {\n    ...\n    return 结果;\n}": {
+"kind": "none",
+"inc": []
+},
+"#include <stdio.h>\n\nint cube(int x) {\n    return x * x * x;\n}\n\nint main(void) {\n    int a = 3, r;\n    r = cube(a);\n    printf(\"%d %d\\n\", r, cube(a + 1));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nvoid line(int n) {\n    int i;\n    for (i = 0; i < n; i++) {\n        printf(\"-\");\n    }\n    printf(\"\\n\");\n}\n\nint main(void) {\n    line(5);\n    line(3);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nvoid addOne(int x) {\n    x = x + 1;\n    printf(\"in function: %d\\n\", x);\n}\n\nint main(void) {\n    int x = 5;\n    addOne(x);\n    printf(\"in main: %d\\n\", x);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nvoid swap(int a, int b) {\n    int temp = a;\n    a = b;\n    b = temp;\n}\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    swap(a, b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint add(int a, int b);\n\nint main(void) {\n    printf(\"%d\\n\", add(3, 5));\n    return 0;\n}\n\nint add(int a, int b) {\n    return a + b;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint isPrime(int x) {\n    int i;\n    if (x < 2) {\n        return 0;\n    }\n    for (i = 2; i * i <= x; i++) {\n        if (x % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main(void) {\n    int n;\n    for (n = 10; n <= 30; n++) {\n        if (isPrime(n)) {\n            printf(\"%d \", n);\n        }\n    }\n    printf(\"\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint calc(int a, char op, int b) {\n    switch (op) {\n        case '+': return a + b;\n        case '*': return a * b;\n        default: return 0;\n    }\n}\n\nint main(void) {\n    int a, b;\n    char op;\n    scanf(\"%d %c%d\", &a, &op, &b);\n    printf(\"%d\\n\", calc(a, op, b));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\ndouble c2f(double c) {\n    return c * 9 / 5 + 32;\n}\n\nint main(void) {\n    double c;\n    scanf(\"%lf\", &c);\n    printf(\"%.2f %.2f\\n\", c, c2f(c));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint digits(int n) {\n    int count = 0;\n    while (n > 0) {\n        count++;\n        n /= 10;\n    }\n    return count;\n}\n\nint main(void) {\n    int a, b, da, db;\n    scanf(\"%d %d\", &a, &b);\n    da = digits(a);\n    db = digits(b);\n    if (da > db) {\n        printf(\"%d\\n\", a);\n    } else if (da < db) {\n        printf(\"%d\\n\", b);\n    } else {\n        printf(\"same\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nvoid line(char side, char mid, int n) {\n    int i;\n    printf(\"%c\", side);\n    for (i = 0; i < n - 2; i++) {\n        printf(\"%c\", mid);\n    }\n    printf(\"%c\\n\", side);\n}\n\nint main(void) {\n    int w, h, i;\n    scanf(\"%d %d\", &w, &h);\n    line('+', '-', w);\n    for (i = 0; i < h - 2; i++) {\n        line('|', ' ', w);\n    }\n    line('+', '-', w);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint half(int x) {\n    return x / 2.0;\n}\n\nint main(void) {\n    printf(\"%d\\n\", half(7));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\ndouble half(int x) {\n    return x / 2.0;\n}\n\nint main(void) {\n    printf(\"%.1f\\n\", half(7));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint sum(int n) {\n    if (n == 1) {\n        return 1;\n    }\n    return n + sum(n - 1);\n}\n\nint main(void) {\n    printf(\"%d\\n\", sum(3));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint f(int n) {\n    if (n == 1) {\n        return 1;\n    } else if (n == 2) {\n        return 2;\n    } else {\n        return f(n - 1) + 2 * f(n - 2);\n    }\n}\n\nint main(void) {\n    printf(\"%d\\n\", f(5));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int n, sum;\nscanf(\"%d\", &n);\nwhile (n >= 10) {\n    sum = 0;\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    n = sum;\n}\nprintf(\"%d\\n\", n);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n\nint digitRoot(int n) {\n    int sum = 0;\n    if (n < 10) {\n        return n;\n    }\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    return digitRoot(sum);\n}\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", digitRoot(n));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint power(int x, int n) {\n    if (n == 0) {\n        return 1;\n    }\n    return x * power(x, n - 1);\n}\n\nint main(void) {\n    int x, n;\n    scanf(\"%d %d\", &x, &n);\n    printf(\"%d\\n\", power(x, n));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nvoid show(int n) {\n    if (n >= 10) {\n        show(n / 10);\n    }\n    printf(\"%d \", n % 10);\n}\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    show(n);\n    printf(\"\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint ways(int n) {\n    if (n == 1) {\n        return 1;\n    }\n    if (n == 2) {\n        return 2;\n    }\n    return ways(n - 1) + ways(n - 2);\n}\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", ways(n));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int a[3];\na[0] = 5;\na[1] = a[0] * 2;\na[2] = a[0] + a[1];\nprintf(\"%d %d %d\\n\", a[0], a[1], a[2]);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[5] = {1, 2};\nint i;\nfor (i = 0; i < 5; i++) {\n    printf(\"%d \", a[i]);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[20], n, i;\nscanf(\"%d\", &n);\nfor (i = 0; i < n; i++) {\n    scanf(\"%d\", &a[i]);\n}\nfor (i = n - 1; i >= 0; i--) {\n    printf(\"%d \", a[i]);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[6] = {3, 8, 5, 2, 7, 4}, i, count = 0;\nfor (i = 0; i < 6; i++) {\n    if (a[i] % 2 == 0) {\n        if (count > 0) {\n            printf(\" \");\n        }\n        printf(\"%d\", a[i]);\n        count++;\n    }\n}\nif (count == 0) {\n    printf(\"-1\");\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[5] = {4, 9, 2, 9, 5}, key, i, index = -1;\nscanf(\"%d\", &key);\nfor (i = 0; i < 5; i++) {\n    if (a[i] == key) {\n        index = i;\n        break;\n    }\n}\nprintf(\"%d\\n\", index);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int cnt[4] = {0}, n, i, x, bad = 0, best;\nscanf(\"%d\", &n);\nfor (i = 0; i < n; i++) {\n    scanf(\"%d\", &x);\n    if (x >= 1 && x <= 3) {\n        cnt[x]++;\n    } else {\n        bad++;\n    }\n}\nbest = 1;\nfor (i = 2; i <= 3; i++) {\n    if (cnt[i] > cnt[best]) {\n        best = i;\n    }\n}\nprintf(\"%d %d %d %d\\n\", cnt[1], cnt[2], cnt[3], bad);\nprintf(\"%d\\n\", best);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[100], n, i, sum = 0, count = 0;\ndouble avg;\nscanf(\"%d\", &n);\nfor (i = 0; i < n; i++) {\n    scanf(\"%d\", &a[i]);\n    sum += a[i];\n}\navg = (double)sum / n;\nfor (i = 0; i < n; i++) {\n    if (a[i] < avg) {\n        count++;\n    }\n}\nprintf(\"%.2f %d\\n\", avg, count);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[5] = {1, 2, 3, 4, 5}, i, j, temp;\ni = 0;\nj = 4;\nwhile (i < j) {\n    temp = a[i];\n    a[i] = a[j];\n    a[j] = temp;\n    i++;\n    j--;\n}\nfor (i = 0; i < 5; i++) {\n    printf(\"%d \", a[i]);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[5] = {3, 1, 4, 5, 2}, n = 5, i, j, k, temp;\nfor (i = 0; i < n - 1; i++) {\n    k = i;\n    for (j = i + 1; j < n; j++) {\n        if (a[j] < a[k]) {\n            k = j;\n        }\n    }\n    if (k != i) {\n        temp = a[i];\n        a[i] = a[k];\n        a[k] = temp;\n    }\n}\nfor (i = 0; i < n; i++) {\n    printf(\"%d \", a[i]);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[5] = {3, 1, 4, 5, 2}, n = 5, i, j, temp;\nfor (i = 0; i < n - 1; i++) {\n    for (j = 0; j < n - 1 - i; j++) {\n        if (a[j] > a[j + 1]) {\n            temp = a[j];\n            a[j] = a[j + 1];\n            a[j + 1] = temp;\n        }\n    }\n}\nfor (i = 0; i < n; i++) {\n    printf(\"%d \", a[i]);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[5] = {3, 1, 4, 5, 2}, n = 5, i, j, temp;\nfor (i = 0; i < n - 1; i++)\n    for (j = i + 1; j < n; j++)\n        if (a[i] > a[j]) {\n            temp = a[i];\n            a[i] = a[j];\n            a[j] = temp;\n        }\nfor (i = 0; i < n; i++) {\n    printf(\"%d \", a[i]);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a[100], n, k, i;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n    scanf(\"%d\", &k);\n    for (i = k - 1; i < n - 1; i++) {\n        a[i] = a[i + 1];\n    }\n    n--;\n    for (i = 0; i < n; i++) {\n        if (i > 0) {\n            printf(\" \");\n        }\n        printf(\"%d\", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int cnt[7] = {0}, n, i, j, x;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        cnt[x]++;\n    }\n    for (i = 1; i <= 6; i++) {\n        printf(\"%d:\", i);\n        for (j = 0; j < cnt[i]; j++) {\n            printf(\"*\");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int b[100], n, m = 0, i, j, x, found;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        found = 0;\n        for (j = 0; j < m; j++) {\n            if (b[j] == x) {\n                found = 1;\n                break;\n            }\n        }\n        if (!found) {\n            b[m] = x;\n            m++;\n        }\n    }\n    for (i = 0; i < m; i++) {\n        if (i > 0) {\n            printf(\" \");\n        }\n        printf(\"%d\", b[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"char s[10] = \"abc\";\nprintf(\"%s %c %d\\n\", s, s[1], s[3]);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"char name[20];\nint score;\nscanf(\"%s %d\", name, &score);\nprintf(\"[%-10s][%d]\\n\", name, score);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"char s[100];\nint i, len, count = 0;\nscanf(\"%s\", s);\nlen = strlen(s);\nfor (i = 0; i < len; i++) {\n    if (s[i] == 'a') {\n        count++;\n    }\n}\nprintf(\"%d %d\\n\", len, count);": {
+"kind": "frag",
+"inc": [
+"stdio.h",
+"string.h"
+]
+},
+"printf(\"%d\\n\", (int)strlen(\"张明\"));": {
+"kind": "frag",
+"inc": [
+"stdio.h",
+"string.h"
+]
+},
+"char s[85], best[85] = \"\";\nint i, len, maxLen = -1;\nfor (i = 0; i < 3; i++) {\n    scanf(\"%84s\", s);\n    len = strlen(s);\n    if (len > maxLen) {\n        maxLen = len;\n        strcpy(best, s);\n    }\n}\nprintf(\"%s\\n\", best);": {
+"kind": "frag",
+"inc": [
+"stdio.h",
+"string.h"
+]
+},
+"char a[20], b[20];\nscanf(\"%s %s\", a, b);\nif (strcmp(a, b) == 0) {\n    printf(\"same\\n\");\n} else if (strcmp(a, b) < 0) {\n    printf(\"%s %s\\n\", a, b);\n} else {\n    printf(\"%s %s\\n\", b, a);\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h",
+"string.h"
+]
+},
+"#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[100];\n    int i, j, same = 1;\n    scanf(\"%99s\", s);\n    i = 0;\n    j = (int)strlen(s) - 1;\n    while (i < j) {\n        if (s[i] != s[j]) {\n            same = 0;\n            break;\n        }\n        i++;\n        j--;\n    }\n    if (same) {\n        printf(\"Yes\\n\");\n    } else {\n        printf(\"No\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    char s[100];\n    int i;\n    scanf(\"%99s\", s);\n    for (i = 0; s[i] != '\\0'; i++) {\n        if (s[i] >= 'a' && s[i] <= 'z') {\n            s[i] -= 32;\n        } else if (s[i] >= 'A' && s[i] <= 'Z') {\n            s[i] += 32;\n        }\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char a[100], b[50];\n    int n, j;\n    scanf(\"%49s %49s\", a, b);\n    n = (int)strlen(a);\n    for (j = 0; b[j] != '\\0'; j++) {\n        a[n + j] = b[j];\n    }\n    a[n + j] = '\\0';\n    printf(\"%s %d\\n\", a, n + j);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int a[2][3], i, j;\nfor (i = 0; i < 2; i++) {\n    for (j = 0; j < 3; j++) {\n        scanf(\"%d\", &a[i][j]);\n    }\n}\nfor (i = 0; i < 2; i++) {\n    for (j = 0; j < 3; j++) {\n        printf(\"%4d\", a[i][j]);\n    }\n    printf(\"\\n\");\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[2][3] = {{5, 2, 9}, {-4, 7, 10}}, i, j, sum;\nfor (i = 0; i < 2; i++) {\n    sum = 0;\n    for (j = 0; j < 3; j++) {\n        sum += a[i][j];\n    }\n    printf(\"%d\\n\", sum);\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[2][3] = {{5, 2, 9}, {-4, 7, 10}}, i, j;\nfor (j = 0; j < 3; j++) {\n    for (i = 0; i < 2; i++) {\n        printf(\"%4d\", a[i][j]);\n    }\n    printf(\"\\n\");\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[6][6], n, i, j, k, max, isMin;\nscanf(\"%d\", &n);\nfor (i = 0; i < n; i++) {\n    for (j = 0; j < n; j++) {\n        scanf(\"%d\", &a[i][j]);\n    }\n}\nfor (i = 0; i < n; i++) {\n    max = a[i][0];\n    for (j = 1; j < n; j++) {\n        if (a[i][j] > max) {\n            max = a[i][j];\n        }\n    }\n    for (j = 0; j < n; j++) {\n        if (a[i][j] == max) {\n            isMin = 1;\n            for (k = 0; k < n; k++) {\n                if (a[k][j] < max) {\n                    isMin = 0;\n                    break;\n                }\n            }\n            if (isMin) {\n                printf(\"%d %d\\n\", i, j);\n                return 0;\n            }\n        }\n    }\n}\nprintf(\"None\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[10][10] = {0}, n = 4, i, j, k;\nfor (i = 0; i < n; i++) {\n    a[i][0] = 1;\n    a[i][i] = 1;\n    for (j = 1; j < i; j++) {\n        a[i][j] = a[i - 1][j - 1] + a[i - 1][j];\n    }\n}\nfor (i = 0; i < n; i++) {\n    for (k = 0; k < 2 * (n - 1 - i); k++) {\n        printf(\" \");\n    }\n    for (j = 0; j <= i; j++) {\n        printf(\"%4d\", a[i][j]);\n    }\n    printf(\"\\n\");\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[10][10] = {0}, n, i, j;\nint top, bottom, left, right, num = 1;\nscanf(\"%d\", &n);\ntop = 0;\nbottom = n - 1;\nleft = 0;\nright = n - 1;\nwhile (num <= n * n) {\n    for (i = left; i <= right; i++) {\n        a[top][i] = num++;\n    }\n    top++;\n    for (i = top; i <= bottom; i++) {\n        a[i][right] = num++;\n    }\n    right--;\n    for (i = right; i >= left; i--) {\n        a[bottom][i] = num++;\n    }\n    bottom--;\n    for (i = bottom; i >= top; i--) {\n        a[i][left] = num++;\n    }\n    left++;\n}\nfor (i = 0; i < n; i++) {\n    for (j = 0; j < n; j++) {\n        printf(\"%3d\", a[i][j]);\n    }\n    printf(\"\\n\");\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n\nint isPrime(int x) {\n    int i;\n    if (x < 2) {\n        return 0;\n    }\n    for (i = 2; i * i <= x; i++) {\n        if (x % i == 0) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main(void) {\n    int a[100], b[100], n, m = 0, i, j, k, temp;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n        if (isPrime(a[i])) {\n            b[m] = a[i];\n            m++;\n        }\n    }\n    for (i = 0; i < m - 1; i++) {\n        k = i;\n        for (j = i + 1; j < m; j++) {\n            if (b[j] < b[k]) {\n                k = j;\n            }\n        }\n        temp = b[i];\n        b[i] = b[k];\n        b[k] = temp;\n    }\n    if (m == 0) {\n        printf(\"None\\n\");\n        return 0;\n    }\n    for (i = 0; i < m; i++) {\n        if (i > 0) {\n            printf(\" \");\n        }\n        printf(\"%d\", b[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a[3][3], i, j, sum = 0;\n    for (i = 0; i < 3; i++) {\n        for (j = 0; j < 3; j++) {\n            scanf(\"%d\", &a[i][j]);\n        }\n    }\n    for (i = 0; i < 3; i++) {\n        sum += a[i][i];\n        if (i != 2 - i) {\n            sum += a[i][2 - i];\n        }\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    char b[3][3];\n    int i, j, win = 0;\n    for (i = 0; i < 3; i++) {\n        for (j = 0; j < 3; j++) {\n            scanf(\" %c\", &b[i][j]);\n        }\n    }\n    for (i = 0; i < 3; i++) {\n        if (b[i][0] == 'X' && b[i][1] == 'X' && b[i][2] == 'X') {\n            win = 1;\n        }\n        if (b[0][i] == 'X' && b[1][i] == 'X' && b[2][i] == 'X') {\n            win = 1;\n        }\n    }\n    if (b[0][0] == 'X' && b[1][1] == 'X' && b[2][2] == 'X') {\n        win = 1;\n    }\n    if (b[0][2] == 'X' && b[1][1] == 'X' && b[2][0] == 'X') {\n        win = 1;\n    }\n    if (win) {\n        printf(\"X wins\\n\");\n    } else {\n        printf(\"No\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int a = 5;\nprintf(\"%d %p\\n\", a, (void *)&a);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a = 5;\nint *p;\np = &a;\nprintf(\"%d %d\\n\", a, *p);\n*p = 8;\nprintf(\"%d %d\\n\", a, *p);\nprintf(\"%d\\n\", p == &a);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a = 3, *p, q;\np = &a;\nq = *p + 1;\nprintf(\"%d %d\\n\", *p, q);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int x = 7, *p1 = &x, *p2;\np2 = p1;\n*p2 = 9;\nprintf(\"%d %d %d\\n\", x, *p1, *p2);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a = 5, *p = &a, **pp = &p;\nprintf(\"%d %d %d\\n\", a, *p, **pp);\nprintf(\"%d %d\\n\", pp == &p, *pp == &a);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a = 3, b = 5, *p = &a, *q = &b;\n*p = *q;\n*q = *q + 1;\np = q;\n*p = 10;\nprintf(\"%d %d %d\\n\", a, b, *p);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"p = &x;\n*p = 2;\np = 3;\n*x = 4;": {
+"kind": "none",
+"inc": []
+},
+"#include <stdio.h>\n\nvoid swap(int *x, int *y) {\n    int temp = *x;\n    *x = *y;\n    *y = temp;\n}\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    swap(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"void swap(int *x, int *y) {\n    int *t = x;\n    x = y;\n    y = t;\n}": {
+"kind": "none",
+"inc": []
+},
+"void 函数名(输入参数, 结果类型 *结果1, 结果类型 *结果2) {\n    *结果1 = 计算式1;\n    *结果2 = 计算式2;\n}\n函数名(输入值, &变量1, &变量2);    /* 在 main 中调用 */": {
+"kind": "none",
+"inc": []
+},
+"#include <stdio.h>\n\nvoid divide(int a, int b, int *q, int *r) {\n    *q = a / b;\n    *r = a % b;\n}\n\nint main(void) {\n    int a, b, quot, rem;\n    scanf(\"%d %d\", &a, &b);\n    divide(a, b, &quot, &rem);\n    printf(\"%d %d\\n\", quot, rem);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int divide2(int a, int b, int *r) {\n    *r = a % b;\n    return a / b;\n}": {
+"kind": "none",
+"inc": []
+},
+"#include <stdio.h>\n\nvoid toHMS(int sec, int *h, int *m, int *s) {\n    *h = sec / 3600;\n    *m = sec % 3600 / 60;\n    *s = sec % 60;\n}\n\nint main(void) {\n    int sec, h, m, s;\n    scanf(\"%d\", &sec);\n    toHMS(sec, &h, &m, &s);\n    printf(\"%d:%02d:%02d\\n\", h, m, s);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint solve(int a, int b, int *x) {\n    if (a == 0 || b % a != 0) {\n        return 0;\n    }\n    *x = b / a;\n    return 1;\n}\n\nint main(void) {\n    int a, b, x;\n    scanf(\"%d %d\", &a, &b);\n    if (solve(a, b, &x)) {\n        printf(\"%d\\n\", x);\n    } else {\n        printf(\"none\\n\");\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int a[5] = {10, 20, 30, 40, 50};\nint *p = a;\nprintf(\"%d %d %d %d\\n\", *p, *(p + 2), p[3], *(a + 4));": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[5], *p;\nfor (p = a; p < a + 5; p++) {\n    scanf(\"%d\", p);\n}\nfor (p = a; p < a + 5; p++) {\n    printf(\"%d \", *p);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[3] = {10, 20, 30};\nint *p = a;\nint x;\nx = *p++;\nprintf(\"%d %d\\n\", x, *p);\n(*p)++;\nprintf(\"%d %d\\n\", a[1], *p);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[10], *p1 = &a[3], *p2 = &a[5];\nprintf(\"%d %d %d\\n\", (int)(p2 - p1), p1 < p2, p1 + 2 == p2);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[5] = {1, 2, 3, 4, 5}, *i, *j, temp;\ni = a;\nj = a + 4;\nwhile (i < j) {\n    temp = *i;\n    *i = *j;\n    *j = temp;\n    i++;\n    j--;\n}\nfor (i = a; i < a + 5; i++) {\n    if (i > a) {\n        printf(\" \");\n    }\n    printf(\"%d\", *i);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[5] = {1, 2, 3, 4, 5}, n = 5, m = 2, t, i;\nint *p, *q;\nm = m % n;\nfor (p = a, q = a + m - 1; p < q; p++, q--) {\n    t = *p; *p = *q; *q = t;\n}\nfor (p = a + m, q = a + n - 1; p < q; p++, q--) {\n    t = *p; *p = *q; *q = t;\n}\nfor (p = a, q = a + n - 1; p < q; p++, q--) {\n    t = *p; *p = *q; *q = t;\n}\nfor (i = 0; i < n; i++) {\n    printf(\"%d \", a[i]);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[3] = {1, 4, 9}, b[4] = {2, 3, 10, 12}, c[7];\nint *pi = a, *pj = b, *pk = c;\nwhile (pi < a + 3 && pj < b + 4) {\n    if (*pi <= *pj) {\n        *pk++ = *pi++;\n    } else {\n        *pk++ = *pj++;\n    }\n}\nwhile (pi < a + 3) {\n    *pk++ = *pi++;\n}\nwhile (pj < b + 4) {\n    *pk++ = *pj++;\n}\nfor (pk = c; pk < c + 7; pk++) {\n    printf(\"%d \", *pk);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[5] = {1, 2, 3}, b[5] = {7, 8}, n = 3, m = 2, len, temp;\nint *pi, *pj;\nlen = n > m ? n : m;\nfor (pi = a, pj = b; pi < a + len; pi++, pj++) {\n    temp = *pi;\n    *pi = *pj;\n    *pj = temp;\n}\ntemp = n;\nn = m;\nm = temp;\nfor (pi = a; pi < a + n; pi++) {\n    printf(\"%d \", *pi);\n}\nprintf(\"\\n\");\nfor (pj = b; pj < b + m; pj++) {\n    printf(\"%d \", *pj);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[5] = {3, 1, 4, 5, 2}, n = 5, t;\nint *p, *q, *min;\nfor (p = a; p < a + n - 1; p++) {\n    min = p;\n    for (q = p + 1; q < a + n; q++) {\n        if (*q < *min) {\n            min = q;\n        }\n    }\n    if (min != p) {\n        t = *p;\n        *p = *min;\n        *min = t;\n    }\n}\nfor (p = a; p < a + n; p++) {\n    printf(\"%d \", *p);\n}\nprintf(\"\\n\");": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n\nvoid doubleAll(int *a, int n) {\n    int i;\n    for (i = 0; i < n; i++) {\n        a[i] = a[i] * 2;\n    }\n}\n\nint sum(int a[], int n) {\n    int i, s = 0;\n    for (i = 0; i < n; i++) {\n        s += a[i];\n    }\n    return s;\n}\n\nint main(void) {\n    int a[4] = {1, 2, 3, 4};\n    doubleAll(a, 4);\n    printf(\"%d %d %d\\n\", a[0], a[3], sum(a, 4));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint findMax(int *a, int n, int *pos) {\n    int i, max = a[0];\n    *pos = 0;\n    for (i = 1; i < n; i++) {\n        if (a[i] > max) {\n            max = a[i];\n            *pos = i;\n        }\n    }\n    return max;\n}\n\nint main(void) {\n    int a[5] = {4, 9, 2, 9, 5}, m, k;\n    m = findMax(a, 5, &k);\n    printf(\"max=%d,pos=%d\\n\", m, k);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint countKey(int *a, int n, int key) {\n    int *p, count = 0;\n    for (p = a; p < a + n; p++) {\n        if (*p == key) {\n            count++;\n        }\n    }\n    return count;\n}\n\nint main(void) {\n    int a[100], n, key, *p;\n    scanf(\"%d\", &n);\n    for (p = a; p < a + n; p++) {\n        scanf(\"%d\", p);\n    }\n    scanf(\"%d\", &key);\n    printf(\"%d\\n\", countKey(a, n, key));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nvoid insert(int *a, int *n, int x) {\n    int i = *n - 1;\n    while (i >= 0 && a[i] > x) {\n        a[i + 1] = a[i];\n        i--;\n    }\n    a[i + 1] = x;\n    (*n)++;\n}\n\nint main(void) {\n    int a[10] = {2, 5, 8, 11}, n = 4, x, i;\n    scanf(\"%d\", &x);\n    insert(a, &n, x);\n    printf(\"%d\", a[0]);\n    for (i = 1; i < n; i++) {\n        printf(\" %d\", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"int a[4] = {3, 6, 9, 12}, *p = a + 1;\nint x = *p++;\n(*p)++;\nprintf(\"%d %d %d\\n\", x, *p, (int)(p - a));": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"char c[10];\ndouble d[3][4];\nprintf(\"%d %d %d %d\\n\", (int)sizeof(c), (int)sizeof(d),\n       (int)sizeof(d[0]), (int)sizeof(d[0][0]));": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"double *a, **b, *c[4], (*d)[5];\nprintf(\"%d %d %d %d\\n\", (int)sizeof(a), (int)sizeof(b),\n       (int)sizeof(c), (int)sizeof(d));": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[2][3] = {{1, 2, 3}, {4, 5, 6}};\nint (*p)[3] = a;\nint j, sum = 0;\nfor (j = 0; j < 3; j++) {\n    sum += *(*(p + 1) + j);\n}\nprintf(\"%d %d\\n\", *(*(p + 1) + 2), sum);": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"int a[2][3] = {{1, 2, 3}, {4, 5, 6}};\nint *p[2];\nint i, j, sum;\nfor (i = 0; i < 2; i++) {\n    p[i] = a[i];\n}\nfor (i = 0; i < 2; i++) {\n    sum = 0;\n    for (j = 0; j < 3; j++) {\n        sum += *(p[i] + j);\n    }\n    printf(\"row %d: %d\\n\", i, sum);\n}": {
+"kind": "frag",
+"inc": [
+"stdio.h"
+]
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a[3][5];\n    int (*p)[5] = a;\n    printf(\"%d %d %d %d\\n\", (int)sizeof(a), (int)sizeof(a[0]),\n           (int)sizeof(p), (int)sizeof(*p));\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nint main(void) {\n    int a[2][3] = {{1, 9, 3}, {7, 2, 8}};\n    int (*p)[3] = a;\n    int i, j, max;\n    for (j = 0; j < 3; j++) {\n        max = p[0][j];\n        for (i = 1; i < 2; i++) {\n            if (p[i][j] > max) {\n                max = p[i][j];\n            }\n        }\n        if (j > 0) {\n            printf(\" \");\n        }\n        printf(\"%d\", max);\n    }\n    printf(\"\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"struct 类型名 {\n    类型 成员1;\n    类型 成员2;\n};                       /* 末尾的分号不能少 */\n\nstruct 类型名 变量名;    /* 用这个类型声明变量 */\n变量名.成员              /* 访问其中一个成员 */": {
+"kind": "none",
+"inc": []
+},
+"#include <stdio.h>\n#include <string.h>\n\nstruct book {\n    char name[20];\n    double price;\n    int number;\n};\n\nint main(void) {\n    struct book b;\n    strcpy(b.name, \"Python\");\n    b.price = 59.8;\n    b.number = 12;\n    printf(\"%s %.2f\\n\", b.name, b.price * b.number);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nstruct book {\n    char id[20];\n    char name[50];\n    double price;\n    int number;\n};\n\nint main(void) {\n    struct book b;\n    scanf(\"%s %s %lf %d\", b.id, b.name, &b.price, &b.number);\n    printf(\"%s 《%s》 单价 %.2f 元，共 %d 本\\n\", b.id, b.name, b.price, b.number);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nstruct student {\n    char name[10];\n    int age;\n    int score;\n} stu[2] = {{\"Li Lei\", 19, 88}, {\"Han Mei\", 20, 95}};\n\nint main(void) {\n    int i;\n    for (i = 0; i < 2; i++) {\n        printf(\"%s,%d,%d\\n\", stu[i].name, stu[i].age, stu[i].score);\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nstruct person {\n    char name[8];\n    int count;\n};\n\nint main(void) {\n    struct person p[2] = {\"Tom\", 0, \"Amy\", 3};\n    printf(\"%s %d %s %d\\n\", p[0].name, p[0].count, p[1].name, p[1].count);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nstruct student {\n    char name[20];\n    int score;\n};\n\nint main(void) {\n    struct student s[3], best;\n    int i;\n    for (i = 0; i < 3; i++) {\n        scanf(\"%s %d\", s[i].name, &s[i].score);\n    }\n    best = s[0];\n    for (i = 1; i < 3; i++) {\n        if (s[i].score > best.score) {\n            best = s[i];\n        }\n    }\n    printf(\"%s %d\\n\", best.name, best.score);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nstruct book {\n    char name[50];\n    double price;\n    int number;\n};\n\nint main(void) {\n    struct book b[100];\n    int n = 0, i;\n    while (n < 100 &&\n           scanf(\"%s %lf %d\", b[n].name, &b[n].price, &b[n].number) == 3) {\n        n++;\n    }\n    printf(\"书名\\t价格\\t数量\\n\");\n    for (i = 0; i < n; i++) {\n        printf(\"%s\\t%.1f\\t%d\\n\", b[i].name, b[i].price, b[i].number);\n    }\n    for (i = 0; i < n; i++) {\n        printf(\"%s:%.2f\\n\", b[i].name, b[i].price * b[i].number);\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n#include <string.h>\n\nstruct fruit {\n    char name[10];\n    int count;\n};\n\nint main(void) {\n    struct fruit f[3] = {{\"apple\", 0}, {\"banana\", 0}, {\"pear\", 0}};\n    char name[10];\n    int i, j;\n    for (i = 0; i < 5; i++) {\n        scanf(\"%s\", name);\n        for (j = 0; j < 3; j++) {\n            if (strcmp(f[j].name, name) == 0) {\n                f[j].count++;\n            }\n        }\n    }\n    for (j = 0; j < 3; j++) {\n        printf(\"%-10s%d\\n\", f[j].name, f[j].count);\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nstruct book {\n    char name[20];\n    double price;\n};\n\nint main(void) {\n    struct book b, *p = &b;\n    scanf(\"%s %lf\", p->name, &p->price);\n    printf(\"%s %.1f %.1f\\n\", p->name, p->price, (*p).price);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\ntypedef struct {\n    char name[10];\n    int age;\n} PERSON;\n\nint main(void) {\n    PERSON p = {\"Tom\", 18};\n    printf(\"%s is %d\\n\", p.name, p.age);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nstruct fraction {\n    int num;    /* 分子 */\n    int den;    /* 分母 */\n};\n\nstruct fraction fixSign(struct fraction f) {\n    if (f.den < 0) {\n        f.num = -f.num;\n        f.den = -f.den;\n    }\n    return f;\n}\n\nint main(void) {\n    struct fraction x, y;\n    char c;\n    scanf(\"%d%c%d\", &x.num, &c, &x.den);\n    y = fixSign(x);\n    printf(\"%d/%d %d/%d\\n\", x.num, x.den, y.num, y.den);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\ntypedef struct {\n    char name[10];\n    int age;\n} PERSON;\n\nvoid youngest(PERSON a[], int n, PERSON *t) {\n    int i;\n    *t = a[0];\n    for (i = 1; i < n; i++) {\n        if (a[i].age < t->age) {\n            *t = a[i];\n        }\n    }\n}\n\nint main(void) {\n    PERSON a[3] = {{\"Tom\", 17}, {\"Amy\", 15}, {\"Bob\", 18}}, m;\n    youngest(a, 3, &m);\n    printf(\"%s %d\\n\", m.name, m.age);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nstruct student {\n    char name[20];\n    int score;\n};\n\nint main(void) {\n    struct student s[3] = {{\"Tom\", 78}, {\"Amy\", 98}, {\"Bob\", 86}}, t;\n    int i, j;\n    for (i = 0; i < 2; i++) {\n        for (j = 0; j < 2 - i; j++) {\n            if (s[j].score > s[j + 1].score) {\n                t = s[j];\n                s[j] = s[j + 1];\n                s[j + 1] = t;\n            }\n        }\n    }\n    for (i = 0; i < 3; i++) {\n        printf(\"%s,%d\\n\", s[i].name, s[i].score);\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n#include <string.h>\n\nstruct book {\n    char name[52];\n    float price;\n};\n\nint main(void) {\n    struct book bk[3] = {{\"Beta\", 10.0}, {\"Alpha\", 10.0}, {\"Cobol\", 8.5}}, t;\n    int n = 3, i, j, k;\n    for (i = 0; i < n - 1; i++) {\n        k = i;\n        for (j = i + 1; j < n; j++) {\n            if (bk[j].price < bk[k].price) {\n                k = j;\n            } else if (bk[j].price == bk[k].price &&\n                       strcmp(bk[j].name, bk[k].name) < 0) {\n                k = j;\n            }\n        }\n        if (k != i) {\n            t = bk[i];\n            bk[i] = bk[k];\n            bk[k] = t;\n        }\n    }\n    for (i = 0; i < n; i++) {\n        printf(\"%.1f, %s\\n\", bk[i].price, bk[i].name);\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\ntypedef struct {\n    int id;\n    char name[20];\n    int score;\n} STU;\n\nvoid findTop(STU a[], int n, STU *t) {\n    int i;\n    *t = a[0];\n    for (i = 1; i < n; i++) {\n        if (a[i].score > t->score) {\n            *t = a[i];\n        }\n    }\n}\n\nint main(void) {\n    STU a[50], top, t;\n    int n, i, j, k;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d %s %d\", &a[i].id, a[i].name, &a[i].score);\n    }\n    findTop(a, n, &top);\n    printf(\"top:%d %s %d\\n\", top.id, top.name, top.score);\n    for (i = 0; i < n - 1; i++) {\n        k = i;\n        for (j = i + 1; j < n; j++) {\n            if (a[j].score > a[k].score) {\n                k = j;\n            } else if (a[j].score == a[k].score && a[j].id < a[k].id) {\n                k = j;\n            }\n        }\n        t = a[i];\n        a[i] = a[k];\n        a[k] = t;\n    }\n    for (i = 0; i < n; i++) {\n        printf(\"%d,%s,%d\\n\", a[i].id, a[i].name, a[i].score);\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n\nstruct point {\n    double x, y;\n};\n\nstruct point middle(struct point a, struct point b) {\n    struct point m;\n    m.x = (a.x + b.x) / 2;\n    m.y = (a.y + b.y) / 2;\n    return m;\n}\n\nint main(void) {\n    struct point a, b, m;\n    scanf(\"%lf %lf %lf %lf\", &a.x, &a.y, &b.x, &b.y);\n    m = middle(a, b);\n    printf(\"(%.1f, %.1f)\\n\", m.x, m.y);\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n#include <string.h>\n\nstruct person {\n    char name[20];\n    char phone[20];\n};\n\nint main(void) {\n    struct person p[50];\n    char key[20];\n    int n, i;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%19s %19s\", p[i].name, p[i].phone);\n    }\n    scanf(\"%19s\", key);\n    for (i = 0; i < n; i++) {\n        if (strcmp(p[i].name, key) == 0) {\n            printf(\"%s\\n\", p[i].phone);\n            return 0;\n        }\n    }\n    printf(\"Not found\\n\");\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+},
+"#include <stdio.h>\n#include <string.h>\n\nstruct team {\n    char name[20];\n    int score;\n};\n\nint main(void) {\n    struct team t[20], temp;\n    int n, i, j, k, win, draw;\n    scanf(\"%d\", &n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%19s %d %d\", t[i].name, &win, &draw);\n        t[i].score = win * 3 + draw;\n    }\n    for (i = 0; i < n - 1; i++) {\n        k = i;\n        for (j = i + 1; j < n; j++) {\n            if (t[j].score > t[k].score) {\n                k = j;\n            } else if (t[j].score == t[k].score && strcmp(t[j].name, t[k].name) < 0) {\n                k = j;\n            }\n        }\n        temp = t[i];\n        t[i] = t[k];\n        t[k] = temp;\n    }\n    for (i = 0; i < n; i++) {\n        printf(\"%s %d\\n\", t[i].name, t[i].score);\n    }\n    return 0;\n}": {
+"kind": "full",
+"inc": []
+}
+}

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" class="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 16 章 指针基础｜C 语言入门教程</title>
+<meta name="description" content="第 16 章 指针基础：地址、&amp; 和 %p、指针变量：专门存地址的变量、* 的三种意思；int *p, q; 声明了什么、指针赋值，和几种错误写法、指针自己的地址；二级指针；void * 和 NULL。每节配一道小例题，写错了会怎样也写清楚。">
+<link rel="canonical" href="https://3xiaoshayu.github.io/c-python-tutorial/c/16-pointers.html">
+<meta property="og:title" content="第 16 章 指针基础｜C 语言入门教程"><meta property="og:description" content="第 16 章 指针基础：地址、&amp; 和 %p、指针变量：专门存地址的变量、* 的三种意思；int *p, q; 声明了什么、指针赋值，和几种错误写法、指针自己的地址；二级指针；void * 和 NULL。每节配一道小例题，写错了会怎样也写清楚。"><meta property="og:type" content="website"><meta property="og:url" content="https://3xiaoshayu.github.io/c-python-tutorial/c/16-pointers.html"><meta property="og:image" content="https://3xiaoshayu.github.io/c-python-tutorial/img/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17251f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="stylesheet" href="../site.css?e313a22c">
+</head>
+<body class="book" data-page="c/16-pointers.html">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" aria-current=page data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 16 章</small>指针基础</h1><div data-fix="16"><noscript><p>想通过指针 p 写进一个 10。写成 <code>int *p; *p = 10;</code> 不对。int *p; *p = 10; 里的 p 还没有指向任何变量，运行时可能崩溃；要先写 int *p = &amp;a;。</p></noscript></div>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s16-1">16.1 地址、&amp; 和 %p</a></li><li><a href="#s16-2">16.2 指针变量：专门存地址的变量</a></li><li><a href="#s16-3">16.3 * 的三种意思；int *p, q; 声明了什么</a></li><li><a href="#s16-4">16.4 指针赋值，和几种错误写法</a></li><li><a href="#s16-5">16.5 指针自己的地址；二级指针；void * 和 NULL</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s16-1" data-t="16.1 地址、&amp; 和 %p"><a class="to" href="#s16-1" aria-label="这一节的链接">#</a><span class="no">16.1</span>地址、&amp; 和 %p</h2>
+<p class="lead"><strong class="tag">规则</strong>：</p>
+<ul>
+<li>内存由很多字节组成，每个字节都有一个编号，这个编号就是地址，可以理解成门牌号（<a href="03-input.html#s3-1">3.1</a> 节）。一个变量占几个连续的字节：char 占 1 个，int 占 4 个（<a href="19-sizeof-and-2d-pointers.html#s19-1">19.1</a> 节）。变量第一个字节的编号，就是这个变量的地址。<code>&amp;a</code> 得到 a 的地址。</li>
+<li>输出地址用 <code>%p</code>，并把地址转换成 <code>(void *)</code>：<code>printf("%p\n", (void *)&amp;a);</code>。<code>void *</code> 是“通用地址”类型，<code>%p</code> 规定配合它使用。<code>(void *)</code> 是强制类型转换（<a href="04-arithmetic.html#s4-3">4.3</a> 节），和 <code>int main(void)</code> 里表示“没有参数”的 void 不是一回事。</li>
+<li>在 Linux 上，<code>%p</code> 显示的是 0x 开头的十六进制数（用 0～9 和 a～f 表示）；Windows 上多半没有 0x，字母是大写。这只是地址的一种写法，不用会换算。</li>
+<li>地址由系统分配，每次运行、每台机器都可能不同。</li>
+</ul>
+<p class="lead"><strong class="tag">例题</strong>：输出 a 的值和地址。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a = <i class="n">5</i>;
+printf(<i class="s">"%d %p\n"</i>, a, (<i class="k">void</i> *)&amp;a);</code></pre></div>
+<p>输出类似 <code>5 0x7ffd5c3e1a4c</code>，后半部分每次运行都可能不一样。</p>
+<h2 id="s16-2" data-t="16.2 指针变量：专门存地址的变量"><a class="to" href="#s16-2" aria-label="这一节的链接">#</a><span class="no">16.2</span>指针变量：专门存地址的变量</h2>
+<p class="lead"><strong class="tag">用途</strong>：把一个变量的地址存进另一个变量，以后就能沿着这个地址去读、改原来的变量。直接用变量名，只能在这个变量所在的函数里用它；有了地址，别的函数也能改到它（<a href="17-pointer-parameters.html#s17-1">17.1</a> 节），一个指针还能依次走过数组的每个元素（<a href="18-pointers-and-arrays.html#s18-2">18.2</a> 节）。</p>
+<p class="lead"><strong class="tag">规则</strong>：</p>
+<ul>
+<li><code>int *p;</code> 声明 p 是“指向 int 的指针”，p 里存的是一个 int 变量的地址。</li>
+<li><code>p = &amp;a;</code> 把 a 的地址存进 p，叫“p 指向 a”。也可以声明时直接写 <code>int *p = &amp;a;</code>。</li>
+<li><code>*p</code> 表示“p 指向的那个变量”。p 指向 a 时，<code>*p</code> 就是 a：读 <code>*p</code> 得到 a 的值，给 <code>*p</code> 赋值就是给 a 赋值。</li>
+<li>指针要写明指向什么类型。地址只说明从哪个字节开始，<code>*p</code> 还要知道从那里读几个字节、当成什么类型：<code>int *</code> 读 4 个字节当 int，<code>double *</code> 读 8 个字节当 double。所以 int 变量的地址存进 int * 指针，double 变量的地址存进 double * 指针。</li>
+</ul>
+<p class="lead"><strong class="tag">例题</strong>：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a = <i class="n">5</i>;
+<i class="k">int</i> *p;
+p = &amp;a;
+printf(<i class="s">"%d %d\n"</i>, a, *p);
+*p = <i class="n">8</i>;
+printf(<i class="s">"%d %d\n"</i>, a, *p);
+printf(<i class="s">"%d\n"</i>, p == &amp;a);</code></pre></div>
+<p>输出三行：<code>5 5</code>、<code>8 8</code>、<code>1</code>。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>变量</th>
+<th>地址（假设）</th>
+<th>里面存的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a</td>
+<td>1000</td>
+<td>5，执行 <code class="n">*p = 8;</code> 后变成 8</td>
+</tr>
+<tr class="even">
+<td>p</td>
+<td>2000</td>
+<td>1000，也就是 a 的地址</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lead"><strong class="tag">解释</strong>：<code>*p = 8;</code> 沿着 p 里存的地址 1000 找到 a，把 8 写进去，所以 a 变成了 8。<code>p == &amp;a</code> 比较两个地址，相等得 1。</p>
+<h2 id="s16-3" data-t="16.3 * 的三种意思；int *p, q; 声明了什么"><a class="to" href="#s16-3" aria-label="这一节的链接">#</a><span class="no">16.3</span>* 的三种意思；int *p, q; 声明了什么</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>出现在哪里</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="n">a * b</code></td>
+<td>乘号</td>
+</tr>
+<tr class="even">
+<td>声明里：<code class="n">int *p;</code></td>
+<td>说明 p 是指针变量</td>
+</tr>
+<tr class="odd">
+<td>语句里：<code class="n">*p = 8;</code>、<code class="n">x = *p;</code></td>
+<td>p 指向的那个变量</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>int *p, q;</code> 中只有 p 是指针，q 是普通的 int：<code>*</code> 只属于紧跟在它后面的那个名字。要声明两个指针，写 <code>int *p, *q;</code>。</li>
+<li><code>int *p = &amp;a;</code> 是“声明 p，并把 &amp;a 存进 p”，不是“把 &amp;a 存进 *p”。声明之后再让 p 指向 a，要写 <code>p = &amp;a;</code>；写成 <code>*p = &amp;a;</code> 是想把一个地址塞进 p 指向的 int 变量里，gcc 14 及以后直接报错。</li>
+</ul>
+<p class="lead"><strong class="tag">例题</strong>：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a = <i class="n">3</i>, *p, q;
+p = &amp;a;
+q = *p + <i class="n">1</i>;
+printf(<i class="s">"%d %d\n"</i>, *p, q);</code></pre></div>
+<p>输出 <code>3 4</code>。q 是普通 int，存的是 *p + 1 算出的 4。</p>
+<h2 id="s16-4" data-t="16.4 指针赋值，和几种错误写法"><a class="to" href="#s16-4" aria-label="这一节的链接">#</a><span class="no">16.4</span>指针赋值，和几种错误写法</h2>
+<ul>
+<li><code>p2 = p1;</code> 把 p1 里的地址复制给 p2，两个指针指向同一个变量。</li>
+<li>同一行声明时从左往右生效：<code>float f, *pf = &amp;f;</code> 正确；<code>float *pf = &amp;f, f;</code> 错误，因为用 &amp;f 的时候 f 还没声明。</li>
+</ul>
+<p class="lead"><strong class="tag">例题</strong>：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> x = <i class="n">7</i>, *p1 = &amp;x, *p2;
+p2 = p1;
+*p2 = <i class="n">9</i>;
+printf(<i class="s">"%d %d %d\n"</i>, x, *p1, *p2);</code></pre></div>
+<p>输出 <code>9 9 9</code>：p1、p2 都指向 x，通过 p2 改的就是 x。</p>
+<p>注意区分 <code>p2 = p1;</code> 和 <code>*p2 = *p1;</code>。前者复制地址，p2 改为指向 p1 指的变量；后者复制值，把 p1 所指变量的值写进 p2 所指的变量，两个指针仍然各指各的。例如 <code>int x = 7, y = 3, *p1 = &amp;x, *p2 = &amp;y;</code> 之后执行 <code>*p2 = *p1;</code>，y 变成 7，p2 仍然指向 y。<a href="17-pointer-parameters.html#s17-1">17.1</a> 节的 swap 交换的就是值。</p>
+<p>常见错误写法：</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>写法</th>
+<th>错在哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int a = 10; int *p = a;</code></td>
+<td>这里的 a 是普通 int 变量，它的值 10 不是地址（a 是数组名时情况不同，见 <a href="18-pointers-and-arrays.html#s18-1">18.1</a> 节）</td>
+</tr>
+<tr class="even">
+<td><code class="n">int *p = &amp;10;</code></td>
+<td>常量没有地址</td>
+</tr>
+<tr class="odd">
+<td><code class="n">int *p; *p = 10;</code></td>
+<td>p 还没有指向任何变量，往一个不确定的地方写数据。编译通常不报错，运行时可能直接崩溃，也可能悄悄改坏别的数据</td>
+</tr>
+<tr class="even">
+<td><code class="n">p2 = &amp;p1;</code></td>
+<td>&amp;p1 是 p1 自己的地址（下一节讲），不是 x 的地址</td>
+</tr>
+<tr class="odd">
+<td><code class="n">p2 = *p1;</code></td>
+<td>*p1 是 int 值，不是地址</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s16-5" data-t="16.5 指针自己的地址；二级指针；void * 和 NULL"><a class="to" href="#s16-5" aria-label="这一节的链接">#</a><span class="no">16.5</span>指针自己的地址；二级指针；void * 和 NULL</h2>
+<ul>
+<li>指针变量也是变量，也有自己的地址。<code>&amp;p</code> 是 p 自己的地址，和 p 里存的 a 的地址不是一回事。</li>
+<li>存放“指针变量的地址”的指针叫二级指针：<code>int **pp = &amp;p;</code>。这时 <code>*pp</code> 就是 p，<code>**pp</code> 就是 a。</li>
+<li>可以声明 <code>void *</code> 类型的指针变量（通用指针），但不能声明 void 类型的普通变量。</li>
+<li>NULL 表示“不指向任何变量”的空地址，可以用 <code>p == NULL</code> 判断指针是不是空的。</li>
+</ul>
+<p class="lead"><strong class="tag">例题</strong>：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a = <i class="n">5</i>, *p = &amp;a, **pp = &amp;p;
+printf(<i class="s">"%d %d %d\n"</i>, a, *p, **pp);
+printf(<i class="s">"%d %d\n"</i>, pp == &amp;p, *pp == &amp;a);</code></pre></div>
+<p>输出 <code>5 5 5</code> 和 <code>1 1</code>。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>变量</th>
+<th>地址（假设）</th>
+<th>里面存的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a</td>
+<td>1000</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>p</td>
+<td>2000</td>
+<td>1000，也就是 a 的地址</td>
+</tr>
+<tr class="odd">
+<td>pp</td>
+<td>3000</td>
+<td>2000，也就是 p 的地址</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>*pp</code> 沿着 pp 里的 2000 找到 p，所以 <code>*pp</code> 就是 p，值是 1000，等于 &amp;a；<code>**pp</code> 再沿着 1000 找到 a，得 5。p 是 1000，&amp;p 是 2000，两个地址不一样。</p>
+<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<p>先自己写，写完再点开答案对照。</p>
+<p class="lead ex"><strong class="tag">练习 1</strong>：先不运行，写出下面程序的输出：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a = <i class="n">3</i>, b = <i class="n">5</i>, *p = &amp;a, *q = &amp;b;
+*p = *q;
+*q = *q + <i class="n">1</i>;
+p = q;
+*p = <i class="n">10</i>;
+printf(<i class="s">"%d %d %d\n"</i>, a, b, *p);</code></pre></div>
+<details>
+<summary>参考答案</summary>
+<p>输出 <code>5 10 10</code>。<code>*p = *q;</code> 把 b 的值 5 写进 a；<code>*q = *q + 1;</code> 让 b 变成 6；<code>p = q;</code> 复制的是地址，p 改为指向 b；<code>*p = 10;</code> 改的就是 b，a 不受影响（<a href="#s16-4">16.4</a> 节）。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 2</strong>：声明 <code>int x = 1, *p;</code> 之后，下面四句里哪几句编译不过？为什么？</p>
+<div class="code c" data-kind="none"><pre><code>p = &amp;x;
+*p = <i class="n">2</i>;
+p = <i class="n">3</i>;
+*x = <i class="n">4</i>;</code></pre></div>
+<details>
+<summary>参考答案</summary>
+<p>前两句正确，执行后 x 是 2。<code>p = 3;</code> 不行：p 里要存地址，3 是普通整数。<code>*x = 4;</code> 不行：x 是 int 变量，不是指针，前面不能加 *（<a href="#s16-3">16.3</a>、<a href="#s16-4">16.4</a> 节）。</p>
+</details>
+<div class="finish"><button type="button" data-ch="16" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="15-2d-arrays.html"><span>上一章</span>第 15 章 二维数组</a><a rel="next" href="17-pointer-parameters.html"><span>下一章</span>第 17 章 指针作函数参数</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s16-1">16.1 地址、&amp; 和 %p</a></li><li><a href="#s16-2">16.2 指针变量：专门存地址的变量</a></li><li><a href="#s16-3">16.3 * 的三种意思；int *p, q; 声明了什么</a></li><li><a href="#s16-4">16.4 指针赋值，和几种错误写法</a></li><li><a href="#s16-5">16.5 指针自己的地址；二级指针；void * 和 NULL</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?e313a22c"></script>
+<script src="../site.js?e313a22c"></script>
+</body>
+</html>

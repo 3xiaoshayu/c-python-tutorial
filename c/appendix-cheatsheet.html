@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" class="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>附录 A 速查表｜C 语言入门教程</title>
+<meta name="description" content="附录 A 速查表：格式符、scanf 四条规则、写完后检查输出、指针与结构体写法、常用写法索引。每节配一道小例题，写错了会怎样也写清楚。">
+<link rel="canonical" href="https://3xiaoshayu.github.io/c-python-tutorial/c/appendix-cheatsheet.html">
+<meta property="og:title" content="附录 A 速查表｜C 语言入门教程"><meta property="og:description" content="附录 A 速查表：格式符、scanf 四条规则、写完后检查输出、指针与结构体写法、常用写法索引。每节配一道小例题，写错了会怎样也写清楚。"><meta property="og:type" content="website"><meta property="og:url" content="https://3xiaoshayu.github.io/c-python-tutorial/c/appendix-cheatsheet.html"><meta property="og:image" content="https://3xiaoshayu.github.io/c-python-tutorial/img/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17251f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="stylesheet" href="../site.css?e313a22c">
+</head>
+<body class="book" data-page="c/appendix-cheatsheet.html">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" aria-current=page class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1>附录 A 速查表</h1><div data-fix="a"><noscript><p>x 是 double，想读一个小数。写成 <code>scanf(&quot;%f&quot;, &amp;x);</code> 不对。x 是 double 时，scanf 写 %f 读到的值是错的，要写 %lf。</p></noscript></div>
+<details class="toc-m"><summary>本页内容</summary><ul><li><a href="#h1">格式符</a></li><li><a href="#h2">scanf 四条规则</a></li><li><a href="#h3">写完后检查输出</a></li><li><a href="#h4">指针与结构体写法</a></li><li><a href="#h5">常用写法索引</a></li></ul></details><h2 id="h1" data-t="格式符"><a class="to" href="#h1" aria-label="这一节的链接">#</a>格式符</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>写法</th>
+<th>用于</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="n">%d</code></td>
+<td>int</td>
+<td>scanf、printf 都用</td>
+</tr>
+<tr class="even">
+<td><code class="n">%lld</code> / <code class="n">%ld</code></td>
+<td>long long / long</td>
+<td>scanf、printf 都用</td>
+</tr>
+<tr class="odd">
+<td><code class="n">%f</code></td>
+<td>float（读入）；float、double（输出）</td>
+<td>输出默认 6 位小数</td>
+</tr>
+<tr class="even">
+<td><code class="n">%lf</code></td>
+<td>double（读入）</td>
+<td>double 输出用 <code class="n">%f</code></td>
+</tr>
+<tr class="odd">
+<td><code class="n">%.2f</code></td>
+<td>保留 2 位小数</td>
+<td><code class="n">%.0f</code> 不要小数</td>
+</tr>
+<tr class="even">
+<td><code class="n">%c</code></td>
+<td>char</td>
+<td>读入写 <code class="n">" %c"</code> 跳过空白</td>
+</tr>
+<tr class="odd">
+<td><code class="n">%s</code></td>
+<td>字符串</td>
+<td>读入不加 &amp;，遇空白停</td>
+</tr>
+<tr class="even">
+<td><code class="n">%p</code></td>
+<td>地址</td>
+<td>配合 <code class="n">(void *)</code></td>
+</tr>
+<tr class="odd">
+<td><code class="n">%4d</code> / <code class="n">%-4d</code> / <code class="n">%04d</code></td>
+<td>宽度</td>
+<td>右对齐 / 左对齐 / 补 0</td>
+</tr>
+<tr class="even">
+<td><code class="n">%15.6f</code> / <code class="n">%-15.6f</code></td>
+<td>宽度加小数位</td>
+<td>宽度包括小数点</td>
+</tr>
+<tr class="odd">
+<td><code class="n">%-10s</code></td>
+<td>字符串左对齐</td>
+<td>右边补空格</td>
+</tr>
+<tr class="even">
+<td><code class="n">%%</code>、<code class="n">\"</code>、<code class="n">\n</code>、<code class="n">\t</code></td>
+<td>特殊字符</td>
+<td>百分号、双引号、换行、制表符</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="h2" data-t="scanf 四条规则"><a class="to" href="#h2" aria-label="这一节的链接">#</a>scanf 四条规则</h2>
+<ol type="1">
+<li>普通变量前加 &amp;；字符数组名、指针不加 &amp;。</li>
+<li><code>%d</code>、<code>%lf</code>、<code>%f</code>、<code>%s</code> 会自动跳过前面的空格和换行；<code>%c</code> 不跳过，要写 <code>" %c"</code>。</li>
+<li>格式里的其他字符（- / , 等）必须在输入中原样出现。</li>
+<li>scanf 的值是成功读入的个数；读到输入结束得 EOF。</li>
+</ol>
+<h2 id="h3" data-t="写完后检查输出"><a class="to" href="#h3" aria-label="这一节的链接">#</a>写完后检查输出</h2>
+<ol type="1">
+<li>中文、全角半角标点、冒号、逗号、空格和要求的格式逐字一致。</li>
+<li>小数位数、宽度、对齐和要求一致；平均值有没有转成小数。</li>
+<li>用空格隔开的输出，行尾有没有多出空格。</li>
+<li>特殊情况：0、负数、n ≤ 0、一个都没有（None、-1）、并列取哪一个。</li>
+<li>有没有漏掉或多出提示语。</li>
+</ol>
+<h2 id="h4" data-t="指针与结构体写法"><a class="to" href="#h4" aria-label="这一节的链接">#</a>指针与结构体写法</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>写法</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="n">&amp;a</code></td>
+<td>a 的地址</td>
+</tr>
+<tr class="even">
+<td><code class="n">int *p = &amp;a;</code></td>
+<td>声明指针 p，让它指向 a</td>
+</tr>
+<tr class="odd">
+<td><code class="n">*p</code></td>
+<td>p 指向的那个变量</td>
+</tr>
+<tr class="even">
+<td><code class="n">p = a;</code>（a 是数组）</td>
+<td>p 指向 a[0]</td>
+</tr>
+<tr class="odd">
+<td><code class="n">p + i</code>、<code class="n">*(p + i)</code>、<code class="n">p[i]</code></td>
+<td>指向 a[i] 的指针、a[i]、a[i]</td>
+</tr>
+<tr class="even">
+<td><code class="n">*p++</code> / <code class="n">(*p)++</code></td>
+<td>先取 *p 再让 p 后移 / p 指向的值加 1</td>
+</tr>
+<tr class="odd">
+<td><code class="n">int (*p)[M] = a;</code></td>
+<td>行指针，<code class="n">*(*(p + i) + j)</code> 是 a[i][j]</td>
+</tr>
+<tr class="even">
+<td><code class="n">int *p[N];</code> 和 <code class="n">p[i] = a[i];</code></td>
+<td>指针数组，<code class="n">*(p[i] + j)</code> 是 a[i][j]</td>
+</tr>
+<tr class="odd">
+<td><code>void f(int *a, int n)</code></td>
+<td>数组作参数，函数里改的是原数组</td>
+</tr>
+<tr class="even">
+<td><code>void f(int x, int *r)</code> 和 <code class="n">f(x, &amp;y);</code></td>
+<td>通过指针把结果写回 y</td>
+</tr>
+<tr class="odd">
+<td><code class="n">s.x</code> / <code class="n">p-&gt;x</code></td>
+<td>结构体变量的成员 / 结构体指针指向的成员</td>
+</tr>
+<tr class="even">
+<td><code>typedef struct { … } STU;</code></td>
+<td>STU 是类型名，<code class="n">STU a[10];</code> 才是变量</td>
+</tr>
+<tr class="odd">
+<td><code class="n">t = a[i];</code></td>
+<td>结构体整条记录一起复制</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="h5" data-t="常用写法索引"><a class="to" href="#h5" aria-label="这一节的链接">#</a>常用写法索引</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>要做什么</th>
+<th>章节</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>拆个位、十位、百位</td>
+<td><a href="05-digits-math-chars.html#s5-1">5.1</a></td>
+</tr>
+<tr class="even">
+<td>逐位处理不知道几位的数</td>
+<td><a href="08-loops.html#s8-9">8.9</a></td>
+</tr>
+<tr class="odd">
+<td>读 n 个数，累加、计数、平均</td>
+<td><a href="08-loops.html#s8-3">8.3</a>、<a href="08-loops.html#s8-4">8.4</a>、<a href="08-loops.html#s8-5">8.5</a></td>
+</tr>
+<tr class="even">
+<td>一个都没有时输出 None</td>
+<td><a href="08-loops.html#s8-6">8.6</a></td>
+</tr>
+<tr class="odd">
+<td>最大值、最小值（及其位置、整条记录）</td>
+<td><a href="08-loops.html#s8-10">8.10</a>、<a href="18-pointers-and-arrays.html#s18-11">18.11</a>、<a href="20-structs.html#s20-10">20.10</a></td>
+</tr>
+<tr class="even">
+<td>分段计算</td>
+<td><a href="06-conditions.html#s6-8">6.8</a>、<a href="06-conditions.html#s6-9">6.9</a></td>
+</tr>
+<tr class="odd">
+<td>递推、倒推</td>
+<td><a href="08-loops.html#s8-12">8.12</a>、<a href="08-loops.html#s8-13">8.13</a>、<a href="08-loops.html#s8-14">8.14</a>、<a href="08-loops.html#s8-15">8.15</a>、<a href="08-loops.html#s8-16">8.16</a>、<a href="08-loops.html#s8-17">8.17</a></td>
+</tr>
+<tr class="even">
+<td>素数、最大公约数</td>
+<td><a href="10-more-loops.html#s10-1">10.1</a>、<a href="10-more-loops.html#s10-3">10.3</a>、<a href="11-functions.html#s11-5">11.5</a></td>
+</tr>
+<tr class="odd">
+<td>嵌套循环、重新初始化</td>
+<td><a href="10-more-loops.html#s10-4">10.4</a>、<a href="10-more-loops.html#s10-5">10.5</a></td>
+</tr>
+<tr class="even">
+<td>枚举、找到即停、最优方案</td>
+<td><a href="08-loops.html#s8-11">8.11</a>、<a href="10-more-loops.html#s10-7">10.7</a>、<a href="10-more-loops.html#s10-8">10.8</a>、<a href="10-more-loops.html#s10-9">10.9</a></td>
+</tr>
+<tr class="odd">
+<td>多组输入</td>
+<td><a href="10-more-loops.html#s10-10">10.10</a>、<a href="10-more-loops.html#s10-11">10.11</a></td>
+</tr>
+<tr class="even">
+<td>逐字符统计</td>
+<td><a href="10-more-loops.html#s10-12">10.12</a>、<a href="10-more-loops.html#s10-13">10.13</a></td>
+</tr>
+<tr class="odd">
+<td>多轮游戏</td>
+<td><a href="10-more-loops.html#s10-14">10.14</a>、<a href="10-more-loops.html#s10-16">10.16</a></td>
+</tr>
+<tr class="even">
+<td>函数、递归</td>
+<td><a href="11-functions.html#s11-1">11.1</a>、<a href="11-functions.html#s11-3">11.3</a>、<a href="12-recursion.html#s12-1">12.1</a>、<a href="12-recursion.html#s12-2">12.2</a></td>
+</tr>
+<tr class="odd">
+<td>数组：查找、计数、先存后筛</td>
+<td><a href="13-arrays.html#s13-5">13.5</a>、<a href="13-arrays.html#s13-6">13.6</a>、<a href="13-arrays.html#s13-7">13.7</a></td>
+</tr>
+<tr class="even">
+<td>逆置、循环左移、合并</td>
+<td><a href="13-arrays.html#s13-8">13.8</a>、<a href="18-pointers-and-arrays.html#s18-5">18.5</a>、<a href="18-pointers-and-arrays.html#s18-6">18.6</a>、<a href="18-pointers-and-arrays.html#s18-7">18.7</a></td>
+</tr>
+<tr class="odd">
+<td>排序</td>
+<td><a href="13-arrays.html#s13-9">13.9</a>、<a href="13-arrays.html#s13-10">13.10</a>、<a href="13-arrays.html#s13-11">13.11</a>、<a href="20-structs.html#s20-11">20.11</a>、<a href="20-structs.html#s20-12">20.12</a></td>
+</tr>
+<tr class="even">
+<td>字符串长度、复制、比较</td>
+<td><a href="14-strings.html#s14-3">14.3</a>、<a href="14-strings.html#s14-4">14.4</a>、<a href="14-strings.html#s14-5">14.5</a></td>
+</tr>
+<tr class="odd">
+<td>二维数组</td>
+<td><a href="15-2d-arrays.html#s15-2">15.2</a>、<a href="15-2d-arrays.html#s15-3">15.3</a>、<a href="15-2d-arrays.html#s15-4">15.4</a>、<a href="15-2d-arrays.html#s15-5">15.5</a></td>
+</tr>
+<tr class="even">
+<td>指针带回多个结果</td>
+<td><a href="17-pointer-parameters.html#s17-1">17.1</a>、<a href="17-pointer-parameters.html#s17-2">17.2</a>、<a href="18-pointers-and-arrays.html#s18-11">18.11</a></td>
+</tr>
+<tr class="odd">
+<td>二维数组的指针</td>
+<td><a href="19-sizeof-and-2d-pointers.html#s19-3">19.3</a>、<a href="19-sizeof-and-2d-pointers.html#s19-4">19.4</a></td>
+</tr>
+<tr class="even">
+<td>结构体</td>
+<td><a href="20-structs.html#s20-1">20.1</a>、<a href="20-structs.html#s20-4">20.4</a>、<a href="20-structs.html#s20-7">20.7</a>、<a href="20-structs.html#s20-9">20.9</a></td>
+</tr>
+</tbody>
+</table></div>
+<nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="20-structs.html"><span>上一篇</span>第 20 章 结构体</a><a rel="next" href="appendix-errors.html"><span>下一篇</span>附录 B 报错对照表</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本页内容</b><ul><li><a href="#h1">格式符</a></li><li><a href="#h2">scanf 四条规则</a></li><li><a href="#h3">写完后检查输出</a></li><li><a href="#h4">指针与结构体写法</a></li><li><a href="#h5">常用写法索引</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?e313a22c"></script>
+<script src="../site.js?e313a22c"></script>
+</body>
+</html>

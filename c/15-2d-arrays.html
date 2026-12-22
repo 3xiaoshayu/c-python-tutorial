@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" class="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 15 章 二维数组｜C 语言入门教程</title>
+<meta name="description" content="第 15 章 二维数组：二维数组：行和列、每行求和；按列输出（转置）、鞍点：先找行最大，再检查那一列、杨辉三角：两边是 1，中间等于肩上两数之和、螺旋方阵：四条边界往里收、综合练习：找出素数并排序。每节配一道小例题，写错了会怎样也写清楚。">
+<link rel="canonical" href="https://3xiaoshayu.github.io/c-python-tutorial/c/15-2d-arrays.html">
+<meta property="og:title" content="第 15 章 二维数组｜C 语言入门教程"><meta property="og:description" content="第 15 章 二维数组：二维数组：行和列、每行求和；按列输出（转置）、鞍点：先找行最大，再检查那一列、杨辉三角：两边是 1，中间等于肩上两数之和、螺旋方阵：四条边界往里收、综合练习：找出素数并排序。每节配一道小例题，写错了会怎样也写清楚。"><meta property="og:type" content="website"><meta property="og:url" content="https://3xiaoshayu.github.io/c-python-tutorial/c/15-2d-arrays.html"><meta property="og:image" content="https://3xiaoshayu.github.io/c-python-tutorial/img/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17251f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="stylesheet" href="../site.css?e313a22c">
+</head>
+<body class="book" data-page="c/15-2d-arrays.html">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" aria-current=page data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 15 章</small>二维数组</h1><div data-fix="15"><noscript><p>想用到最后一行的第 0 个数。写成 <code>int a[2][3]; a[2][0]</code> 不对。int a[2][3] 只有第 0 行和第 1 行，写 a[2][0] 就越界了；最后一行是 a[1]。</p></noscript></div>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s15-1">15.1 二维数组：行和列</a></li><li><a href="#s15-2">15.2 每行求和；按列输出（转置）</a></li><li><a href="#s15-3">15.3 鞍点：先找行最大，再检查那一列</a></li><li><a href="#s15-4">15.4 杨辉三角：两边是 1，中间等于肩上两数之和</a></li><li><a href="#s15-5">15.5 螺旋方阵：四条边界往里收</a></li><li><a href="#s15-6">15.6 综合练习：找出素数并排序</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s15-1" data-t="15.1 二维数组：行和列"><a class="to" href="#s15-1" aria-label="这一节的链接">#</a><span class="no">15.1</span>二维数组：行和列</h2>
+<p class="lead"><strong class="tag">规则</strong>：<code>int a[3][4];</code> 表示 3 行 4 列，共 12 个 int。a[i][j] 是第 i 行第 j 列的元素，i、j 都从 0 开始。处理二维数组用两层循环：外层管行，内层管列。</p>
+<p>初始化：<code>int a[2][3] = {{1, 2, 3}, {4, 5, 6}};</code>；全部为 0：<code>int a[6][6] = {0};</code>。行数、列数不超过 6 时，就开 <code>int a[6][6];</code>，只使用前 m 行、前 n 列。</p>
+<p><code>int a[2][3] = {{1, 2, 3}, {4, 5, 6}};</code> 存成这样，第一个下标是行，第二个是列：</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>第 0 列</th>
+<th>第 1 列</th>
+<th>第 2 列</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第 0 行</td>
+<td>a[0][0] = 1</td>
+<td>a[0][1] = 2</td>
+<td>a[0][2] = 3</td>
+</tr>
+<tr class="even">
+<td>第 1 行</td>
+<td>a[1][0] = 4</td>
+<td>a[1][1] = 5</td>
+<td>a[1][2] = 6</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lead"><strong class="tag">例题</strong>：读入 2 行 3 列的矩阵，按原样输出，每个数占 4 列。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">2</i>][<i class="n">3</i>], i, j;
+<i class="k">for</i> (i = <i class="n">0</i>; i &lt; <i class="n">2</i>; i++) {
+    <i class="k">for</i> (j = <i class="n">0</i>; j &lt; <i class="n">3</i>; j++) {
+        scanf(<i class="s">"%d"</i>, &amp;a[i][j]);
+    }
+}
+<i class="k">for</i> (i = <i class="n">0</i>; i &lt; <i class="n">2</i>; i++) {
+    <i class="k">for</i> (j = <i class="n">0</i>; j &lt; <i class="n">3</i>; j++) {
+        printf(<i class="s">"%4d"</i>, a[i][j]);
+    }
+    printf(<i class="s">"\n"</i>);
+}</code></pre></div>
+<p>输入两行 <code>1 2 3</code>、<code>4 5 6</code>，输出：</p>
+<div class="code out"><pre><code>   1   2   3
+   4   5   6</code></pre></div>
+<p>两层循环按行读：先读第 0 行的 a[0][0]、a[0][1]、a[0][2]，再读第 1 行。所以前 3 个数进第 0 行，后 3 个进第 1 行；6 个数写成一行输入，结果也一样（<a href="03-input.html#s3-3">3.3</a> 节）。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：先行后列的顺序不能乱。<code>int a[2][3]</code> 的行下标只有 0、1，列下标只有 0、1、2；把外层写成 <code>i &lt; 3</code>，会用到不存在的第 2 行，越界。</p></div>
+<h2 id="s15-2" data-t="15.2 每行求和；按列输出（转置）"><a class="to" href="#s15-2" aria-label="这一节的链接">#</a><span class="no">15.2</span>每行求和；按列输出（转置）</h2>
+<p class="lead"><strong class="tag">例题 1</strong>：输出每一行的和。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">2</i>][<i class="n">3</i>] = {{<i class="n">5</i>, <i class="n">2</i>, <i class="n">9</i>}, {<i class="n">-4</i>, <i class="n">7</i>, <i class="n">10</i>}}, i, j, sum;
+<i class="k">for</i> (i = <i class="n">0</i>; i &lt; <i class="n">2</i>; i++) {
+    sum = <i class="n">0</i>;
+    <i class="k">for</i> (j = <i class="n">0</i>; j &lt; <i class="n">3</i>; j++) {
+        sum += a[i][j];
+    }
+    printf(<i class="s">"%d\n"</i>, sum);
+}</code></pre></div>
+<p>输出 16 和 13。sum 在每行开始时清零（<a href="10-more-loops.html#s10-5">10.5</a> 节）。</p>
+<p class="lead"><strong class="tag">例题 2</strong>：把矩阵转置后输出，也就是第 j 列变成第 j 行。不用真的移动元素，只要外层循环列、内层循环行：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">2</i>][<i class="n">3</i>] = {{<i class="n">5</i>, <i class="n">2</i>, <i class="n">9</i>}, {<i class="n">-4</i>, <i class="n">7</i>, <i class="n">10</i>}}, i, j;
+<i class="k">for</i> (j = <i class="n">0</i>; j &lt; <i class="n">3</i>; j++) {
+    <i class="k">for</i> (i = <i class="n">0</i>; i &lt; <i class="n">2</i>; i++) {
+        printf(<i class="s">"%4d"</i>, a[i][j]);
+    }
+    printf(<i class="s">"\n"</i>);
+}</code></pre></div>
+<div class="code out"><pre><code>   5  -4
+   2   7
+   9  10</code></pre></div>
+<h2 id="s15-3" data-t="15.3 鞍点：先找行最大，再检查那一列"><a class="to" href="#s15-3" aria-label="这一节的链接">#</a><span class="no">15.3</span>鞍点：先找行最大，再检查那一列</h2>
+<p class="lead"><strong class="tag">题意</strong>：鞍点是在所在行最大、在所在列最小的元素。</p>
+<p class="lead"><strong class="tag">做法</strong>：</p>
+<ol type="1">
+<li>对每一行 i，先求出这一行的最大值 max。</li>
+<li>这一行里每个等于 max 的位置 j，检查第 j 列：如果没有比 max 更小的数，它就是鞍点。</li>
+<li>找到就输出下标并 return 0（<a href="10-more-loops.html#s10-8">10.8</a> 节）；全部检查完都没有，输出 None。</li>
+</ol>
+<p class="lead"><strong class="tag">例题</strong>：读入 n 和 n×n 矩阵，输出鞍点的行下标和列下标。</p>
+<div class="code c long" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">6</i>][<i class="n">6</i>], n, i, j, k, max, isMin;
+scanf(<i class="s">"%d"</i>, &amp;n);
+<i class="k">for</i> (i = <i class="n">0</i>; i &lt; n; i++) {
+    <i class="k">for</i> (j = <i class="n">0</i>; j &lt; n; j++) {
+        scanf(<i class="s">"%d"</i>, &amp;a[i][j]);
+    }
+}
+<i class="k">for</i> (i = <i class="n">0</i>; i &lt; n; i++) {
+    max = a[i][<i class="n">0</i>];
+    <i class="k">for</i> (j = <i class="n">1</i>; j &lt; n; j++) {
+        <i class="k">if</i> (a[i][j] &gt; max) {
+            max = a[i][j];
+        }
+    }
+    <i class="k">for</i> (j = <i class="n">0</i>; j &lt; n; j++) {
+        <i class="k">if</i> (a[i][j] == max) {
+            isMin = <i class="n">1</i>;
+            <i class="k">for</i> (k = <i class="n">0</i>; k &lt; n; k++) {
+                <i class="k">if</i> (a[k][j] &lt; max) {
+                    isMin = <i class="n">0</i>;
+                    <i class="k">break</i>;
+                }
+            }
+            <i class="k">if</i> (isMin) {
+                printf(<i class="s">"%d %d\n"</i>, i, j);
+                <i class="k">return</i> <i class="n">0</i>;
+            }
+        }
+    }
+}
+printf(<i class="s">"None\n"</i>);</code></pre></div>
+<p>输入矩阵：</p>
+<div class="code out"><pre><code>3 9 6
+1 8 5
+7 10 4</code></pre></div>
+<p>第 0 行最大是 9（第 1 列），但第 1 列有 8 比它小，不是；第 1 行最大是 8（第 1 列），第 1 列是 9、8、10，没有比 8 小的，是鞍点，输出 <code>1 1</code>。</p>
+<p>再看一个没有鞍点的：输入 <code>2</code> 和 <code>1 2</code>、<code>2 1</code>。第 0 行最大的 2 在第 1 列，这一列有更小的 1；第 1 行最大的 2 在第 0 列，这一列也有更小的 1。都不是，输出 <code>None</code>。</p>
+<p class="lead"><strong class="tag">解释</strong>：检查一列用的是 isMin 标记（<a href="08-loops.html#s8-6">8.6</a> 节）：先假设是最小，发现更小的就改成 0 并 break。</p>
+<h2 id="s15-4" data-t="15.4 杨辉三角：两边是 1，中间等于肩上两数之和"><a class="to" href="#s15-4" aria-label="这一节的链接">#</a><span class="no">15.4</span>杨辉三角：两边是 1，中间等于肩上两数之和</h2>
+<p class="lead"><strong class="tag">规则</strong>：第 i 行（i 从 0 开始）有 i+1 个数；<code>a[i][0]</code> 和 <code>a[i][i]</code> 是 1；中间的 <code>a[i][j] = a[i-1][j-1] + a[i-1][j]</code>，j 从 1 到 i−1。</p>
+<p class="lead"><strong class="tag">例题</strong>：输出杨辉三角的前 4 行，每个数占 4 列，排成正三角形。</p>
+<div class="code c long" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">10</i>][<i class="n">10</i>] = {<i class="n">0</i>}, n = <i class="n">4</i>, i, j, k;
+<i class="k">for</i> (i = <i class="n">0</i>; i &lt; n; i++) {
+    a[i][<i class="n">0</i>] = <i class="n">1</i>;
+    a[i][i] = <i class="n">1</i>;
+    <i class="k">for</i> (j = <i class="n">1</i>; j &lt; i; j++) {
+        a[i][j] = a[i - <i class="n">1</i>][j - <i class="n">1</i>] + a[i - <i class="n">1</i>][j];
+    }
+}
+<i class="k">for</i> (i = <i class="n">0</i>; i &lt; n; i++) {
+    <i class="k">for</i> (k = <i class="n">0</i>; k &lt; <i class="n">2</i> * (n - <i class="n">1</i> - i); k++) {
+        printf(<i class="s">" "</i>);
+    }
+    <i class="k">for</i> (j = <i class="n">0</i>; j &lt;= i; j++) {
+        printf(<i class="s">"%4d"</i>, a[i][j]);
+    }
+    printf(<i class="s">"\n"</i>);
+}</code></pre></div>
+<div class="code out"><pre><code>         1
+       1   1
+     1   2   1
+   1   3   3   1</code></pre></div>
+<p class="lead"><strong class="tag">解释</strong>：</p>
+<ul>
+<li>先把整个三角形算进数组，再统一输出。第 0、1 行的 j 循环一次也不执行，只有两边的 1。</li>
+<li>每个数占 4 列。相邻两行要错开半个数（2 列）才能排成三角形，所以第 i 行前面输出 2×(n−1−i) 个空格：最后一行 0 个，往上每行多 2 个。</li>
+</ul>
+<p>数组里的三角形是靠左存的，打印时才在前面补空格：</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>行</th>
+<th>数组里存的数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a[0]</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>a[1]</td>
+<td>1 1</td>
+</tr>
+<tr class="odd">
+<td>a[2]</td>
+<td>1 2 1</td>
+</tr>
+<tr class="even">
+<td>a[3]</td>
+<td>1 3 3 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>靠左存时，a[i][j] 的“肩上两数”是正上方的 a[i−1][j] 和左上方的 a[i−1][j−1]。例如 a[3][1] = a[2][0] + a[2][1] = 1 + 2 = 3，a[3][2] = a[2][1] + a[2][2] = 2 + 1 = 3。</p>
+<h2 id="s15-5" data-t="15.5 螺旋方阵：四条边界往里收"><a class="to" href="#s15-5" aria-label="这一节的链接">#</a><span class="no">15.5</span>螺旋方阵：四条边界往里收</h2>
+<p class="lead"><strong class="tag">做法</strong>：用 top、bottom、left、right 记住还没填的区域的上、下、左、右边界。num 从 1 开始，按“上边从左到右、右边从上到下、下边从右到左、左边从下到上”填一圈，每填完一条边就把这条边界往里收一格；num 超过 n×n 就停。</p>
+<div class="code c long" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">10</i>][<i class="n">10</i>] = {<i class="n">0</i>}, n, i, j;
+<i class="k">int</i> top, bottom, left, right, num = <i class="n">1</i>;
+scanf(<i class="s">"%d"</i>, &amp;n);
+top = <i class="n">0</i>;
+bottom = n - <i class="n">1</i>;
+left = <i class="n">0</i>;
+right = n - <i class="n">1</i>;
+<i class="k">while</i> (num &lt;= n * n) {
+    <i class="k">for</i> (i = left; i &lt;= right; i++) {
+        a[top][i] = num++;
+    }
+    top++;
+    <i class="k">for</i> (i = top; i &lt;= bottom; i++) {
+        a[i][right] = num++;
+    }
+    right--;
+    <i class="k">for</i> (i = right; i &gt;= left; i--) {
+        a[bottom][i] = num++;
+    }
+    bottom--;
+    <i class="k">for</i> (i = bottom; i &gt;= top; i--) {
+        a[i][left] = num++;
+    }
+    left++;
+}
+<i class="k">for</i> (i = <i class="n">0</i>; i &lt; n; i++) {
+    <i class="k">for</i> (j = <i class="n">0</i>; j &lt; n; j++) {
+        printf(<i class="s">"%3d"</i>, a[i][j]);
+    }
+    printf(<i class="s">"\n"</i>);
+}</code></pre></div>
+<p>输入 3，输出：</p>
+<div class="code out"><pre><code>  1  2  3
+  8  9  4
+  7  6  5</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>步骤</th>
+<th>填哪些格</th>
+<th>填入</th>
+<th>之后收缩</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>上边</td>
+<td>a[0][0]～a[0][2]</td>
+<td>1 2 3</td>
+<td>top 变成 1</td>
+</tr>
+<tr class="even">
+<td>右边</td>
+<td>a[1][2]～a[2][2]</td>
+<td>4 5</td>
+<td>right 变成 1</td>
+</tr>
+<tr class="odd">
+<td>下边</td>
+<td>a[2][1]～a[2][0]</td>
+<td>6 7</td>
+<td>bottom 变成 1</td>
+</tr>
+<tr class="even">
+<td>左边</td>
+<td>a[1][0]</td>
+<td>8</td>
+<td>left 变成 1</td>
+</tr>
+<tr class="odd">
+<td>第二圈上边</td>
+<td>a[1][1]</td>
+<td>9</td>
+<td>top 变成 2，num 变成 10</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二圈填完 9 后，后面三条边的 for 条件都不成立，什么也不填；num = 10 &gt; 9，while 结束。</p>
+<p>为什么每填完一条边要马上收缩：上边填完 a[0][0]～a[0][2]，top 变成 1，右边就从第 1 行开始填，不会把右上角 a[0][2] 再填一遍；右边填完，right 变成 1，下边就从 a[2][1] 开始，跳过已经填好的右下角。四个角都只填一次，靠的就是 top++、right--、bottom--、left++ 这四句。</p>
+<p><code>a[top][i] = num++;</code> 先把 num 填进格子，再让 num 加 1（<a href="10-more-loops.html#s10-11">10.11</a> 节）。</p>
+<h2 id="s15-6" data-t="15.6 综合练习：找出素数并排序"><a class="to" href="#s15-6" aria-label="这一节的链接">#</a><span class="no">15.6</span>综合练习：找出素数并排序</h2>
+<p class="lead"><strong class="tag">要求</strong>：输入 n（n ≤ 100）和 n 个整数。找出其中所有的素数，从小到大输出，用空格隔开，行尾不留空格；一个素数都没有时输出 None。写一个函数 isPrime 判断素数。</p>
+<p>按 <a href="09-solving-a-problem.html#s9-1">9.1</a> 节的四个问题来拆：</p>
+<ol type="1">
+<li>读入：n 个数先存进数组 a（<a href="13-arrays.html#s13-3">13.3</a> 节）。</li>
+<li>重复：逐个检查 a 里的数；是素数就追加到另一个数组 b，用 m 记录 b 里已经有几个。</li>
+<li>判断：用函数 isPrime 判断是不是素数（<a href="11-functions.html#s11-5">11.5</a> 节）。</li>
+<li>输出：b 先从小到大排序（<a href="13-arrays.html#s13-9">13.9</a> 节），再空格隔开、行尾不留空格输出（<a href="13-arrays.html#s13-4">13.4</a> 节）；m == 0 时输出 None。</li>
+</ol>
+<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> isPrime(<i class="k">int</i> x) {
+    <i class="k">int</i> i;
+    <i class="k">if</i> (x &lt; <i class="n">2</i>) {
+        <i class="k">return</i> <i class="n">0</i>;
+    }
+    <i class="k">for</i> (i = <i class="n">2</i>; i * i &lt;= x; i++) {
+        <i class="k">if</i> (x % i == <i class="n">0</i>) {
+            <i class="k">return</i> <i class="n">0</i>;
+        }
+    }
+    <i class="k">return</i> <i class="n">1</i>;
+}
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> a[<i class="n">100</i>], b[<i class="n">100</i>], n, m = <i class="n">0</i>, i, j, k, temp;
+    scanf(<i class="s">"%d"</i>, &amp;n);
+    <i class="k">for</i> (i = <i class="n">0</i>; i &lt; n; i++) {
+        scanf(<i class="s">"%d"</i>, &amp;a[i]);
+        <i class="k">if</i> (isPrime(a[i])) {
+            b[m] = a[i];
+            m++;
+        }
+    }
+    <i class="k">for</i> (i = <i class="n">0</i>; i &lt; m - <i class="n">1</i>; i++) {
+        k = i;
+        <i class="k">for</i> (j = i + <i class="n">1</i>; j &lt; m; j++) {
+            <i class="k">if</i> (b[j] &lt; b[k]) {
+                k = j;
+            }
+        }
+        temp = b[i];
+        b[i] = b[k];
+        b[k] = temp;
+    }
+    <i class="k">if</i> (m == <i class="n">0</i>) {
+        printf(<i class="s">"None\n"</i>);
+        <i class="k">return</i> <i class="n">0</i>;
+    }
+    <i class="k">for</i> (i = <i class="n">0</i>; i &lt; m; i++) {
+        <i class="k">if</i> (i &gt; <i class="n">0</i>) {
+            printf(<i class="s">" "</i>);
+        }
+        printf(<i class="s">"%d"</i>, b[i]);
+    }
+    printf(<i class="s">"\n"</i>);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>输入 <code>6</code> 和 <code>10 7 3 4 13 1</code>，输出 <code>3 7 13</code>；输入 <code>3</code> 和 <code>1 4 6</code>，输出 <code>None</code>。</p>
+<p class="lead"><strong class="tag">注意</strong>：<code>b[m] = a[i]; m++;</code> 是“往数组末尾追加一个数”的常用写法：m 既是目前的个数，也是下一个空位的下标。</p>
+<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<p>先自己写，写完再点开答案对照。</p>
+<p class="lead ex"><strong class="tag">练习 1</strong>：读入 3×3 的整数矩阵，输出两条对角线上所有数的和，正中间的数只算一次。按行输入 1～9，输出 <code>25</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> a[<i class="n">3</i>][<i class="n">3</i>], i, j, sum = <i class="n">0</i>;
+    <i class="k">for</i> (i = <i class="n">0</i>; i &lt; <i class="n">3</i>; i++) {
+        <i class="k">for</i> (j = <i class="n">0</i>; j &lt; <i class="n">3</i>; j++) {
+            scanf(<i class="s">"%d"</i>, &amp;a[i][j]);
+        }
+    }
+    <i class="k">for</i> (i = <i class="n">0</i>; i &lt; <i class="n">3</i>; i++) {
+        sum += a[i][i];
+        <i class="k">if</i> (i != <i class="n">2</i> - i) {
+            sum += a[i][<i class="n">2</i> - i];
+        }
+    }
+    printf(<i class="s">"%d\n"</i>, sum);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>一条对角线行号等于列号（<a href="#s15-1">15.1</a> 节），另一条行号加列号等于 2。第 1 行的两个位置是同一个，所以多判断一次。1 + 5 + 9 + 3 + 7 = 25。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 2</strong>：井字棋：读入 3 行 3 列的棋盘，X 和 O 是棋子，. 是空位。X 在一行、一列或一条对角线上连成三个，就输出 X wins，否则输出 No。例如输入下面的棋盘，输出 X wins：</p>
+<div class="code out"><pre><code>X O O
+. X .
+O . X</code></pre></div>
+<details>
+<summary>参考答案</summary>
+<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">char</i> b[<i class="n">3</i>][<i class="n">3</i>];
+    <i class="k">int</i> i, j, win = <i class="n">0</i>;
+    <i class="k">for</i> (i = <i class="n">0</i>; i &lt; <i class="n">3</i>; i++) {
+        <i class="k">for</i> (j = <i class="n">0</i>; j &lt; <i class="n">3</i>; j++) {
+            scanf(<i class="s">" %c"</i>, &amp;b[i][j]);
+        }
+    }
+    <i class="k">for</i> (i = <i class="n">0</i>; i &lt; <i class="n">3</i>; i++) {
+        <i class="k">if</i> (b[i][<i class="n">0</i>] == <i class="s">'X'</i> &amp;&amp; b[i][<i class="n">1</i>] == <i class="s">'X'</i> &amp;&amp; b[i][<i class="n">2</i>] == <i class="s">'X'</i>) {
+            win = <i class="n">1</i>;
+        }
+        <i class="k">if</i> (b[<i class="n">0</i>][i] == <i class="s">'X'</i> &amp;&amp; b[<i class="n">1</i>][i] == <i class="s">'X'</i> &amp;&amp; b[<i class="n">2</i>][i] == <i class="s">'X'</i>) {
+            win = <i class="n">1</i>;
+        }
+    }
+    <i class="k">if</i> (b[<i class="n">0</i>][<i class="n">0</i>] == <i class="s">'X'</i> &amp;&amp; b[<i class="n">1</i>][<i class="n">1</i>] == <i class="s">'X'</i> &amp;&amp; b[<i class="n">2</i>][<i class="n">2</i>] == <i class="s">'X'</i>) {
+        win = <i class="n">1</i>;
+    }
+    <i class="k">if</i> (b[<i class="n">0</i>][<i class="n">2</i>] == <i class="s">'X'</i> &amp;&amp; b[<i class="n">1</i>][<i class="n">1</i>] == <i class="s">'X'</i> &amp;&amp; b[<i class="n">2</i>][<i class="n">0</i>] == <i class="s">'X'</i>) {
+        win = <i class="n">1</i>;
+    }
+    <i class="k">if</i> (win) {
+        printf(<i class="s">"X wins\n"</i>);
+    } <i class="k">else</i> {
+        printf(<i class="s">"No\n"</i>);
+    }
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>同一个循环里，第 i 轮检查第 i 行和第 i 列，两条对角线单独写。win 先假设是 0，找到一种就改成 1（<a href="08-loops.html#s8-6">8.6</a> 节）。读字符时 <code>%c</code> 前面要加空格（<a href="03-input.html#s3-4">3.4</a> 节）。</p>
+</details>
+<div class="finish"><button type="button" data-ch="15" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="14-strings.html"><span>上一章</span>第 14 章 字符串</a><a rel="next" href="16-pointers.html"><span>下一章</span>第 16 章 指针基础</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s15-1">15.1 二维数组：行和列</a></li><li><a href="#s15-2">15.2 每行求和；按列输出（转置）</a></li><li><a href="#s15-3">15.3 鞍点：先找行最大，再检查那一列</a></li><li><a href="#s15-4">15.4 杨辉三角：两边是 1，中间等于肩上两数之和</a></li><li><a href="#s15-5">15.5 螺旋方阵：四条边界往里收</a></li><li><a href="#s15-6">15.6 综合练习：找出素数并排序</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?e313a22c"></script>
+<script src="../site.js?e313a22c"></script>
+</body>
+</html>

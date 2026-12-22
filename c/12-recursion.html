@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" class="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 12 章 递归｜C 语言入门教程</title>
+<meta name="description" content="第 12 章 递归：递归：函数调用自己、照着分段公式写递归、数根：循环写法和递归写法。每节配一道小例题，写错了会怎样也写清楚。">
+<link rel="canonical" href="https://3xiaoshayu.github.io/c-python-tutorial/c/12-recursion.html">
+<meta property="og:title" content="第 12 章 递归｜C 语言入门教程"><meta property="og:description" content="第 12 章 递归：递归：函数调用自己、照着分段公式写递归、数根：循环写法和递归写法。每节配一道小例题，写错了会怎样也写清楚。"><meta property="og:type" content="website"><meta property="og:url" content="https://3xiaoshayu.github.io/c-python-tutorial/c/12-recursion.html"><meta property="og:image" content="https://3xiaoshayu.github.io/c-python-tutorial/img/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17251f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="stylesheet" href="../site.css?e313a22c">
+</head>
+<body class="book" data-page="c/12-recursion.html">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" aria-current=page data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 12 章</small>递归</h1><div data-fix="12"><noscript><p>想用递归求 1 加到 n，程序却崩溃了。写成 <code>return n + sum(n - 1);</code> 不对。递归只写 return n + sum(n - 1); 没有停止条件，会一直调用自己直到崩溃；前面要补上 if (n == 1) return 1;。</p></noscript></div>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s12-1">12.1 递归：函数调用自己</a></li><li><a href="#s12-2">12.2 照着分段公式写递归</a></li><li><a href="#s12-3">12.3 数根：循环写法和递归写法</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s12-1" data-t="12.1 递归：函数调用自己"><a class="to" href="#s12-1" aria-label="这一节的链接">#</a><span class="no">12.1</span>递归：函数调用自己</h2>
+<p class="lead"><strong class="tag">规则</strong>：函数在自己的函数体里调用自己，叫递归。递归必须有两部分：</p>
+<ol type="1">
+<li>停止条件：规模小到能直接给出答案时，直接 return。</li>
+<li>缩小规模：把问题变成规模更小的同一个问题，调用自己去算。</li>
+</ol>
+<p class="lead"><strong class="tag">例题</strong>：用递归求 1 + 2 + … + n。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> sum(<i class="k">int</i> n) {
+    <i class="k">if</i> (n == <i class="n">1</i>) {
+        <i class="k">return</i> <i class="n">1</i>;
+    }
+    <i class="k">return</i> n + sum(n - <i class="n">1</i>);
+}
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    printf(<i class="s">"%d\n"</i>, sum(<i class="n">3</i>));
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>调用</th>
+<th>做什么</th>
+<th>返回</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sum(3)</td>
+<td>要算 3 + sum(2)，先去算 sum(2)</td>
+<td>sum(2) 回来后返回 3 + 3 = 6</td>
+</tr>
+<tr class="even">
+<td>sum(2)</td>
+<td>要算 2 + sum(1)，先去算 sum(1)</td>
+<td>sum(1) 回来后返回 2 + 1 = 3</td>
+</tr>
+<tr class="odd">
+<td>sum(1)</td>
+<td>满足停止条件</td>
+<td>直接返回 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>调用一层层往下展开，直到 sum(1) 直接给出答案；然后结果一层层往回传，最后 sum(3) 得到 6，输出 6。</p>
+<p class="lead"><strong class="tag">每次调用都有自己的 n</strong>：每调用一次 sum，就新建一份形参 n（<a href="11-functions.html#s11-3">11.3</a> 节）。sum(3) 里的 n 一直是 3，不会因为调用 sum(2) 而变成 2。按时间顺序看：</p>
+<ol type="1">
+<li>sum(3) 执行到 <code>n + sum(n - 1)</code>，先去调用 sum(2)，自己暂停等结果。</li>
+<li>sum(2) 同样暂停，去调用 sum(1)。</li>
+<li>sum(1) 满足停止条件，返回 1。</li>
+<li>sum(2) 拿到 1，算出 2 + 1 = 3，返回 3。</li>
+<li>sum(3) 拿到 3，算出 3 + 3 = 6，返回 6。</li>
+</ol>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：没有停止条件，或者调用时规模没有变小，函数会无限调用自己，程序最后崩溃。停止条件还必须碰得到：调用 sum(0) 时，n 依次变成 −1、−2……永远等不到 n == 1，程序崩溃（Linux 上显示 Segmentation fault）。写停止条件时，要想一想最小可能输入几，让它也能停下来。</p></div>
+<h2 id="s12-2" data-t="12.2 照着分段公式写递归"><a class="to" href="#s12-2" aria-label="这一节的链接">#</a><span class="no">12.2</span>照着分段公式写递归</h2>
+<p class="lead"><strong class="tag">用途</strong>：已经有分情况的公式（“n = 1 时等于……，n &gt; 2 时 f(n) = ……”）时，照着公式一行一行翻译成递归函数，不用自己想计算过程。</p>
+<p class="lead"><strong class="tag">例题</strong>：数列 f(1) = 1，f(2) = 2，n &gt; 2 时 f(n) = f(n−1) + 2×f(n−2)。求 f(5)。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> f(<i class="k">int</i> n) {
+    <i class="k">if</i> (n == <i class="n">1</i>) {
+        <i class="k">return</i> <i class="n">1</i>;
+    } <i class="k">else</i> <i class="k">if</i> (n == <i class="n">2</i>) {
+        <i class="k">return</i> <i class="n">2</i>;
+    } <i class="k">else</i> {
+        <i class="k">return</i> f(n - <i class="n">1</i>) + <i class="n">2</i> * f(n - <i class="n">2</i>);
+    }
+}
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    printf(<i class="s">"%d\n"</i>, f(<i class="n">5</i>));
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>f(3) = 2 + 2×1 = 4，f(4) = 4 + 2×2 = 8，f(5) = 8 + 2×4 = 16，输出 16。</p>
+<p class="lead"><strong class="tag">解释</strong>：公式分几种情况，函数就写几个分支，逐字照着翻译。一次调用两次自己（f(n−1) 和 f(n−2)）也没有问题：两次调用各有各的 n（<a href="#s12-1">12.1</a> 节），谁先算都不影响结果。</p>
+<p class="lead"><strong class="tag">注意速度</strong>：这样写，算 f(n) 要先把 f(n−1) 和 f(n−2) 各算一遍，它们又各自再调用两次……n 每大 1，调用次数大约多一半以上。n 到 45 左右，就要调用二十多亿次，得跑好几秒。所以 n 不大时可以照公式写递归；n 可能很大时（比如算斐波那契数列第 60 项），改用 <a href="08-loops.html#s8-15">8.15</a> 节的循环，一项一项往后推。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：公式里直接给出答案的情况有两个（n = 1 和 n = 2），两个都要写成停止条件。漏写 n == 2，f(2) 会去算 f(0)，f(0) 又去算 f(−1)、f(−2)……永远停不下来，程序崩溃。</p></div>
+<h2 id="s12-3" data-t="12.3 数根：循环写法和递归写法"><a class="to" href="#s12-3" aria-label="这一节的链接">#</a><span class="no">12.3</span>数根：循环写法和递归写法</h2>
+<p class="lead"><strong class="tag">题意</strong>：把正整数的各位数字相加得到新数；新数不是一位数就重复这一步，直到得到一位数。例如 345 → 3+4+5 = 12 → 1+2 = 3。</p>
+<p>循环写法（<a href="08-loops.html#s8-9">8.9</a> 节外面再套一层循环，sum 每轮清零）：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> n, sum;
+scanf(<i class="s">"%d"</i>, &amp;n);
+<i class="k">while</i> (n &gt;= <i class="n">10</i>) {
+    sum = <i class="n">0</i>;
+    <i class="k">while</i> (n &gt; <i class="n">0</i>) {
+        sum += n % <i class="n">10</i>;
+        n /= <i class="n">10</i>;
+    }
+    n = sum;
+}
+printf(<i class="s">"%d\n"</i>, n);</code></pre></div>
+<p>递归写法：</p>
+<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> digitRoot(<i class="k">int</i> n) {
+    <i class="k">int</i> sum = <i class="n">0</i>;
+    <i class="k">if</i> (n &lt; <i class="n">10</i>) {
+        <i class="k">return</i> n;
+    }
+    <i class="k">while</i> (n &gt; <i class="n">0</i>) {
+        sum += n % <i class="n">10</i>;
+        n /= <i class="n">10</i>;
+    }
+    <i class="k">return</i> digitRoot(sum);
+}
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> n;
+    scanf(<i class="s">"%d"</i>, &amp;n);
+    printf(<i class="s">"%d\n"</i>, digitRoot(n));
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>两种写法输入 345 都输出 3，输入 9 都输出 9。以 345 为例：循环写法第 1 轮把 345 拆成 3 + 4 + 5 = 12，n 变成 12；12 还不是一位数，第 2 轮算 1 + 2 = 3，n 变成 3，外层条件 <code>n &gt;= 10</code> 不成立，输出 3。递归写法一样：digitRoot(345) 把 12 交给 digitRoot(12)，digitRoot(12) 把 3 交给 digitRoot(3)，3 &lt; 10，直接返回 3。</p>
+<p class="lead"><strong class="tag">解释</strong>：停止条件是 n &lt; 10，直接返回 n；否则求出各位之和，交给 digitRoot 继续处理。</p>
+<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<p>先自己写，写完再点开答案对照。</p>
+<p class="lead ex"><strong class="tag">练习 1</strong>：用递归写函数 <code>int power(int x, int n)</code>，求 x 的 n 次方（n ≥ 0）。输入 <code>2 10</code>，输出 <code>1024</code>；输入 <code>3 0</code>，输出 <code>1</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> power(<i class="k">int</i> x, <i class="k">int</i> n) {
+    <i class="k">if</i> (n == <i class="n">0</i>) {
+        <i class="k">return</i> <i class="n">1</i>;
+    }
+    <i class="k">return</i> x * power(x, n - <i class="n">1</i>);
+}
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> x, n;
+    scanf(<i class="s">"%d %d"</i>, &amp;x, &amp;n);
+    printf(<i class="s">"%d\n"</i>, power(x, n));
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>x 的 n 次方 = x × x 的 n−1 次方。n 每次减 1，减到 0 时直接返回 1（<a href="#s12-1">12.1</a> 节）。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 2</strong>：用递归把一个正整数的各位数字从左到右输出，每个数字后面跟一个空格。输入 <code>472</code>，输出 4 7 2。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">void</i> show(<i class="k">int</i> n) {
+    <i class="k">if</i> (n &gt;= <i class="n">10</i>) {
+        show(n / <i class="n">10</i>);
+    }
+    printf(<i class="s">"%d "</i>, n % <i class="n">10</i>);
+}
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> n;
+    scanf(<i class="s">"%d"</i>, &amp;n);
+    show(n);
+    printf(<i class="s">"\n"</i>);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>用 <code>n % 10</code> 取数字，总是先拿到最后一位（<a href="08-loops.html#s8-9">8.9</a> 节）。这里先让 <code>show(n / 10)</code> 把前面的数字都输出完，再输出自己这一位，顺序就正过来了。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 3</strong>：上楼梯，每次可以走 1 级或 2 级。走完 n 级一共有多少种走法？输入 <code>3</code>，输出 <code>3</code>；输入 <code>5</code>，输出 <code>8</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> ways(<i class="k">int</i> n) {
+    <i class="k">if</i> (n == <i class="n">1</i>) {
+        <i class="k">return</i> <i class="n">1</i>;
+    }
+    <i class="k">if</i> (n == <i class="n">2</i>) {
+        <i class="k">return</i> <i class="n">2</i>;
+    }
+    <i class="k">return</i> ways(n - <i class="n">1</i>) + ways(n - <i class="n">2</i>);
+}
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> n;
+    scanf(<i class="s">"%d"</i>, &amp;n);
+    printf(<i class="s">"%d\n"</i>, ways(n));
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>看最后一步：走 1 级，前面是 n−1 级的走法；走 2 级，前面是 n−2 级的走法，两种加起来。公式列出来以后，照着翻译成函数就行（<a href="#s12-2">12.2</a> 节）。</p>
+</details>
+<div class="finish"><button type="button" data-ch="12" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="11-functions.html"><span>上一章</span>第 11 章 函数</a><a rel="next" href="13-arrays.html"><span>下一章</span>第 13 章 一维数组</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s12-1">12.1 递归：函数调用自己</a></li><li><a href="#s12-2">12.2 照着分段公式写递归</a></li><li><a href="#s12-3">12.3 数根：循环写法和递归写法</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?e313a22c"></script>
+<script src="../site.js?e313a22c"></script>
+</body>
+</html>

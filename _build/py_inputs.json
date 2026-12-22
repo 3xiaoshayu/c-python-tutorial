@@ -1,0 +1,14 @@
+{
+ "s = input()                        # 读一行文字\nname = input(\"你的名字：\")         # 先显示提示语，再读\nn = int(input())                   # 读一个整数\nx = float(input())                 # 读一个小数\na, b = input().split()             # 一行读两个，用空格隔开，得到两个字符串\nc, d = map(int, input().split())   # 一行读两个整数": "你好\n小明\n5\n2.5\n7 8\n3 4",
+ "nums = list(map(int, input().split()))\nprint(len(nums), sum(nums))": "3 8 5",
+ "# 输入\nn = int(input())                      # 一个整数\nx = float(input())                    # 一个小数\ns = input()                           # 一行文字\na, b = map(float, input().split())    # 一行两个小数，空格隔开\nc, d = map(int, input().split(\",\"))   # 一行两个整数，逗号隔开": "5\n2.5\n你好\n1.5 2.5\n3,4",
+ "a, b = map(int, input().split())\nprint(a + b, a - b, a * b, sep=\" | \")": "3 5",
+ "m = int(input())\nprint(f\"{m // 60} 小时 {m % 60} 分钟\")": "135",
+ "age = int(input())\nif age < 6:\n    price = 0\nelif age >= 60:\n    price = 40 // 2\nelse:\n    price = 40\nprint(price)": "5",
+ "age = input(\"年龄：\")\nif age >= 18\n    print(\"成年\")\nelse:\nprint(\"未成年\")": "20",
+ "age = int(input(\"年龄：\"))\nif age >= 18:\n    print(\"成年\")\nelse:\n    print(\"未成年\")": "20",
+ "s = input()\nresult = \"\"\nfor ch in s:\n    result = ch + result\nprint(result)": "hello",
+ "nums = list(map(int, input().split()))\ntotal = sum(nums) - max(nums) - min(nums)\nprint(f\"{total / (len(nums) - 2):.1f}\")": "9 8 10 7 8",
+ "def count_vowels(s):\n    count = 0\n    for ch in s:\n        if ch in \"aeiou\":\n            count += 1\n    return count\n\nprint(count_vowels(input()))": "banana",
+ "count = {}\nfor word in input().split():\n    count[word] = count.get(word, 0) + 1\nfor word, n in count.items():\n    print(word, n)": "a b a c b a"
+}

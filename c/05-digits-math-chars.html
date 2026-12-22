@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" class="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 5 章 拆数位、数学函数和字符｜C 语言入门教程</title>
+<meta name="description" content="第 5 章 拆数位、数学函数和字符：拆出个位、十位、百位、负数与 abs、乘方 pow、四舍五入 round 和小数绝对值 fabs、字符就是整数编码。每节配一道小例题，写错了会怎样也写清楚。">
+<link rel="canonical" href="https://3xiaoshayu.github.io/c-python-tutorial/c/05-digits-math-chars.html">
+<meta property="og:title" content="第 5 章 拆数位、数学函数和字符｜C 语言入门教程"><meta property="og:description" content="第 5 章 拆数位、数学函数和字符：拆出个位、十位、百位、负数与 abs、乘方 pow、四舍五入 round 和小数绝对值 fabs、字符就是整数编码。每节配一道小例题，写错了会怎样也写清楚。"><meta property="og:type" content="website"><meta property="og:url" content="https://3xiaoshayu.github.io/c-python-tutorial/c/05-digits-math-chars.html"><meta property="og:image" content="https://3xiaoshayu.github.io/c-python-tutorial/img/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17251f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="stylesheet" href="../site.css?e313a22c">
+</head>
+<body class="book" data-page="c/05-digits-math-chars.html">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" aria-current=page data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 5 章</small>拆数位、数学函数和字符</h1><div data-fix="05"><noscript><p>想算 a 的立方。写成 <code>a^3</code> 不对。C 语言里 ^ 不是乘方，a 的立方要写成 a * a * a。</p></noscript></div>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s5-1">5.1 拆出个位、十位、百位</a></li><li><a href="#s5-2">5.2 负数与 abs</a></li><li><a href="#s5-3">5.3 乘方 pow</a></li><li><a href="#s5-4">5.4 四舍五入 round 和小数绝对值 fabs</a></li><li><a href="#s5-5">5.5 字符就是整数编码</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s5-1" data-t="5.1 拆出个位、十位、百位"><a class="to" href="#s5-1" aria-label="这一节的链接">#</a><span class="no">5.1</span>拆出个位、十位、百位</h2>
+<p><strong>写法</strong>（n 是正整数）：</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>要什么</th>
+<th>写法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>个位</td>
+<td><code class="n">n % 10</code></td>
+</tr>
+<tr class="even">
+<td>十位</td>
+<td><code class="n">n / 10 % 10</code></td>
+</tr>
+<tr class="odd">
+<td>百位</td>
+<td><code class="n">n / 100 % 10</code></td>
+</tr>
+<tr class="even">
+<td>四位数的千位</td>
+<td><code class="n">n / 1000</code></td>
+</tr>
+</tbody>
+</table></div>
+<p class="lead"><strong class="tag">解释</strong>：n / 10 是整数除法，去掉了个位；再 % 10 取出新的个位，就是原来的十位。百位同理：n / 100 去掉后两位，再 % 10 取出最后一位。对三位数来说 n / 100 本身就是百位，后面加 % 10 是为了位数更多时也对：1472 / 100 得 14，14 % 10 才得到百位 4。</p>
+<p class="lead"><strong class="tag">例题</strong>：输入三位数，分别输出百位、十位、个位。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> n, hundreds, tens, ones;
+    scanf(<i class="s">"%d"</i>, &amp;n);
+    hundreds = n / <i class="n">100</i> % <i class="n">10</i>;
+    tens = n / <i class="n">10</i> % <i class="n">10</i>;
+    ones = n % <i class="n">10</i>;
+    printf(<i class="s">"%d %d %d\n"</i>, hundreds, tens, ones);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p><strong>过程</strong>（输入 472）：472/100 = 4，4%10 = 4；472/10 = 47，47%10 = 7；472%10 = 2。输出 <code>4 7 2</code>。</p>
+<h2 id="s5-2" data-t="5.2 负数与 abs"><a class="to" href="#s5-2" aria-label="这一节的链接">#</a><span class="no">5.2</span>负数与 abs</h2>
+<p class="lead"><strong class="tag">规则</strong>：负数取余结果也是负的，-472 % 10 得 -2。负数也要按各位数字计算时，先取绝对值：<code>n = abs(n);</code>。abs 求整数的绝对值，使用它要在开头加 <code>#include &lt;stdlib.h&gt;</code>。</p>
+<p class="lead"><strong class="tag">例题</strong>：输入 -472，输出各位数字之和 13。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<i class="p">#include</i> <i class="p">&lt;stdlib.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> n;
+    scanf(<i class="s">"%d"</i>, &amp;n);
+    n = abs(n);
+    printf(<i class="s">"%d\n"</i>, n / <i class="n">100</i> + n / <i class="n">10</i> % <i class="n">10</i> + n % <i class="n">10</i>);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：忘了写 <code>#include &lt;stdlib.h&gt;</code>，新版 gcc 直接报错 <code>implicit declaration of function 'abs'</code>，并提示 include '&lt;stdlib.h&gt;'；老版本只给警告。看到 implicit declaration，就去开头补头文件。</p></div>
+<h2 id="s5-3" data-t="5.3 乘方 pow"><a class="to" href="#s5-3" aria-label="这一节的链接">#</a><span class="no">5.3</span>乘方 pow</h2>
+<p class="lead"><strong class="tag">用途</strong>：计算 x 的 y 次方 <code>pow(x, y)</code>。使用它要在开头加 <code>#include &lt;math.h&gt;</code>。pow 的结果是 double。</p>
+<p class="lead"><strong class="tag">例题</strong>：2000 元存 5 年，年利率 0.03，按复利计算，输出到期本利和，保留 2 位小数。本利和 = 2000 × (1 + 0.03)⁵。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<i class="p">#include</i> <i class="p">&lt;math.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">double</i> money = <i class="n">2000</i>, rate = <i class="n">0.03</i>;
+    printf(<i class="s">"%.2f\n"</i>, money * pow(<i class="n">1</i> + rate, <i class="n">5</i>));
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>输出 <code>2318.55</code>。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
+<li>pow 的结果是小数，输出要用 <code>%f</code> 系列，不能用 <code>%d</code>。</li>
+<li>C 里没有乘方符号。数学上有时写 <code>1^3</code>、<code>(1+rate)^year</code>；代码里立方写 <code>a*a*a</code>，一般的次方用 pow。写成 <code>a^3</code> 能编译、不报错，但结果是错的（<code>^</code> 在 C 里是另一种运算）。</li>
+<li>忘了写 <code>#include &lt;math.h&gt;</code>：新版 gcc 报错 <code>implicit declaration of function 'pow'</code>，老版本只给警告。</li>
+</ul></div>
+
+<h2 id="s5-4" data-t="5.4 四舍五入 round 和小数绝对值 fabs"><a class="to" href="#s5-4" aria-label="这一节的链接">#</a><span class="no">5.4</span>四舍五入 round 和小数绝对值 fabs</h2>
+<p class="lead"><strong class="tag">用途</strong>：<code>%.2f</code> 只管显示，变量里的数不变。要先把数四舍五入、再拿去计算（比如“先四舍五入到分，再相加”）时，用 round 真正改掉这个数；求两个小数相差多少时，用 fabs 取绝对值。</p>
+<ul>
+<li><code>round(x)</code>：把 x 四舍五入成整数值，结果仍是 double，如 round(2.5) 得 3.0。</li>
+<li>四舍五入到分（保留 2 位）：<code>round(x * 100) / 100</code>。</li>
+<li><code>fabs(x)</code>：小数的绝对值（整数的绝对值用 abs）。</li>
+<li>两个函数都在 math.h 里。</li>
+</ul>
+<p class="lead"><strong class="tag">例题</strong>：x = 7.256，先四舍五入到分，再求两者之差的绝对值。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<i class="p">#include</i> <i class="p">&lt;math.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">double</i> x = <i class="n">7.256</i>, y;
+    y = round(x * <i class="n">100</i>) / <i class="n">100</i>;
+    printf(<i class="s">"%.2f %.6f\n"</i>, y, fabs(x - y));
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p class="lead"><strong class="tag">过程</strong>：7.256×100 = 725.6，round 得 726，再除以 100 得 7.26；|7.256 − 7.26| = 0.004，输出 <code>7.26 0.004000</code>。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：小数的绝对值要用 fabs。用 abs 会先把小数截成整数：<code>abs(-0.004)</code> 得 0，<code>fabs(-0.004)</code> 才得 0.004。</p></div>
+<h2 id="s5-5" data-t="5.5 字符就是整数编码"><a class="to" href="#s5-5" aria-label="这一节的链接">#</a><span class="no">5.5</span>字符就是整数编码</h2>
+<p class="lead"><strong class="tag">规则</strong>：char 里存的其实是字符的编号（ASCII 码）。'A' 是 65，'a' 是 97，'0' 是 48，同一个字母的大写比小写小 32。字符可以做加减运算、比较大小；用 <code>%c</code> 输出是字符，用 <code>%d</code> 输出是编号。</p>
+<p class="lead"><strong class="tag">例题</strong>：输入一个小写字母，输出对应的大写字母和它的编号。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">char</i> c;
+    scanf(<i class="s">" %c"</i>, &amp;c);
+    c = c - <i class="n">32</i>;
+    printf(<i class="s">"%c %d\n"</i>, c, c);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>输入 <code>b</code>，输出 <code>B 66</code>。</p>
+<p class="lead"><strong class="tag">过程</strong>：'b' 的编号是 98，减 32 得 66，正好是 'B' 的编号，所以 c 变成了 'B'。同一个 c，用 <code>%c</code> 输出是 B，用 <code>%d</code> 输出是 66。</p>
+<p class="lead"><strong class="tag">常用</strong>：字母、数字的编号都是连续的，所以判断小写字母可以写 <code>c &gt;= 'a' &amp;&amp; c &lt;= 'z'</code>（&amp;&amp; 见 <a href="06-conditions.html#s6-4">6.4</a> 节）。</p>
+<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<p>先自己写，写完再点开答案对照。</p>
+<p class="lead ex"><strong class="tag">练习 1</strong>：输入一个三位数，把百位和个位对调后输出。输入 <code>472</code>，输出 <code>274</code>；输入 <code>120</code>，输出 <code>21</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> n, h, t, o;
+    scanf(<i class="s">"%d"</i>, &amp;n);
+    h = n / <i class="n">100</i>;
+    t = n / <i class="n">10</i> % <i class="n">10</i>;
+    o = n % <i class="n">10</i>;
+    printf(<i class="s">"%d\n"</i>, o * <i class="n">100</i> + t * <i class="n">10</i> + h);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>先拆出三个数字（<a href="#s5-1">5.1</a> 节），再按新的位置乘 100、乘 10 拼回去。120 对调后是 021，作为整数就是 21。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 2</strong>：一种细菌每小时数量翻一倍。输入开始的数量和经过的小时数，输出最后有多少个。输入 <code>5 10</code>，输出 <code>5120</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<i class="p">#include</i> <i class="p">&lt;math.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> start, hours;
+    scanf(<i class="s">"%d %d"</i>, &amp;start, &amp;hours);
+    printf(<i class="s">"%.0f\n"</i>, start * pow(<i class="n">2</i>, hours));
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>翻 10 次就是乘 2 的 10 次方。pow 的结果是 double，用 <code>%.0f</code> 输出，不显示小数部分（<a href="#s5-3">5.3</a> 节）。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 3</strong>：输入一个小写字母，输出它是字母表里的第几个，再输出它后面的第 3 个字母；数到 z 以后从 a 接着数。输入 <code>c</code>，输出 <code>3 f</code>；输入 <code>y</code>，输出 <code>25 b</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">char</i> c;
+    scanf(<i class="s">" %c"</i>, &amp;c);
+    printf(<i class="s">"%d %c\n"</i>, c - <i class="s">'a'</i> + <i class="n">1</i>, (c - <i class="s">'a'</i> + <i class="n">3</i>) % <i class="n">26</i> + <i class="s">'a'</i>);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p><code>c - 'a'</code> 把 a～z 变成 0～25（<a href="#s5-5">5.5</a> 节）。加 3 以后对 26 取余，超过 25 就绕回开头，最后加上 'a' 变回字母。</p>
+</details>
+<div class="finish"><button type="button" data-ch="05" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="04-arithmetic.html"><span>上一章</span>第 4 章 算术运算</a><a rel="next" href="06-conditions.html"><span>下一章</span>第 6 章 条件判断</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s5-1">5.1 拆出个位、十位、百位</a></li><li><a href="#s5-2">5.2 负数与 abs</a></li><li><a href="#s5-3">5.3 乘方 pow</a></li><li><a href="#s5-4">5.4 四舍五入 round 和小数绝对值 fabs</a></li><li><a href="#s5-5">5.5 字符就是整数编码</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?e313a22c"></script>
+<script src="../site.js?e313a22c"></script>
+</body>
+</html>

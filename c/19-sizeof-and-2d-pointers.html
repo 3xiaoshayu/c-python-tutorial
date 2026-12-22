@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" class="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 19 章 sizeof 与二维数组的指针｜C 语言入门教程</title>
+<meta name="description" content="第 19 章 sizeof 与二维数组的指针：sizeof：占几个字节、指针、指针数组、数组指针各占几个字节、int (*p)[M]：用行指针访问二维数组、int *p[N]：用指针数组访问二维数组。每节配一道小例题，写错了会怎样也写清楚。">
+<link rel="canonical" href="https://3xiaoshayu.github.io/c-python-tutorial/c/19-sizeof-and-2d-pointers.html">
+<meta property="og:title" content="第 19 章 sizeof 与二维数组的指针｜C 语言入门教程"><meta property="og:description" content="第 19 章 sizeof 与二维数组的指针：sizeof：占几个字节、指针、指针数组、数组指针各占几个字节、int (*p)[M]：用行指针访问二维数组、int *p[N]：用指针数组访问二维数组。每节配一道小例题，写错了会怎样也写清楚。"><meta property="og:type" content="website"><meta property="og:url" content="https://3xiaoshayu.github.io/c-python-tutorial/c/19-sizeof-and-2d-pointers.html"><meta property="og:image" content="https://3xiaoshayu.github.io/c-python-tutorial/img/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17251f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="stylesheet" href="../site.css?e313a22c">
+</head>
+<body class="book" data-page="c/19-sizeof-and-2d-pointers.html">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" aria-current=page data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 19 章</small>sizeof 与二维数组的指针</h1><div data-fix="19"><noscript><p>p 指向数组 int b[5]，想知道这个数组占几个字节。写成 <code>sizeof(p)</code> 不对。p 指向数组 int b[5]，sizeof(p) 得 8，这是指针自己的大小；要数组的大小，写 sizeof(b)，得 20。</p></noscript></div>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s19-1">19.1 sizeof：占几个字节</a></li><li><a href="#s19-2">19.2 指针、指针数组、数组指针各占几个字节</a></li><li><a href="#s19-3">19.3 int (*p)[M]：用行指针访问二维数组</a></li><li><a href="#s19-4">19.4 int *p[N]：用指针数组访问二维数组</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s19-1" data-t="19.1 sizeof：占几个字节"><a class="to" href="#s19-1" aria-label="这一节的链接">#</a><span class="no">19.1</span>sizeof：占几个字节</h2>
+<p class="lead"><strong class="tag">规则</strong>：<code>sizeof(x)</code> 得到 x 占用的字节数。括号里可以写变量，也可以直接写类型：<code>sizeof(int)</code> 得 4，<code>sizeof(double)</code> 得 8，下面这张表可以这样自己验证。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>字节数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>char</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>int、float</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>double</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>数组占“元素字节数 × 元素个数”：<code>int b[5]</code> 占 20。数组名在大多数地方代表首元素的地址，但 <code>sizeof(数组名)</code> 是例外，得到的是整个数组的字节数，不是一个地址的大小（地址占几个字节见 <a href="#s19-2">19.2</a> 节）。</li>
+<li>二维数组 <code>int d[3][4]</code> 占 48；<code>d[0]</code> 是一行，4 个 int，占 16；<code>d[0][0]</code> 是一个 int，占 4。</li>
+<li>sizeof 的结果不是 int 类型，用 %d 输出时写 <code>(int)sizeof(x)</code>。</li>
+</ul>
+<p class="lead"><strong class="tag">例题</strong>：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">char</i> c[<i class="n">10</i>];
+<i class="k">double</i> d[<i class="n">3</i>][<i class="n">4</i>];
+printf(<i class="s">"%d %d %d %d\n"</i>, (<i class="k">int</i>)<i class="k">sizeof</i>(c), (<i class="k">int</i>)<i class="k">sizeof</i>(d),
+       (<i class="k">int</i>)<i class="k">sizeof</i>(d[<i class="n">0</i>]), (<i class="k">int</i>)<i class="k">sizeof</i>(d[<i class="n">0</i>][<i class="n">0</i>]));</code></pre></div>
+<p>输出 <code>10 96 32 8</code>。printf 这一句太长，在逗号后面换行接着写（<a href="01-program-structure.html#s1-2">1.2</a> 节）。</p>
+<h2 id="s19-2" data-t="19.2 指针、指针数组、数组指针各占几个字节"><a class="to" href="#s19-2" aria-label="这一节的链接">#</a><span class="no">19.2</span>指针、指针数组、数组指针各占几个字节</h2>
+<p class="lead"><strong class="tag">规则</strong>：</p>
+<ul>
+<li>地址的长度和它指向什么类型无关。64 位系统上，任何指针都占 8 个字节：char *、int *、double *、二级指针、数组指针都一样。如果用的是 32 位的编译器，这里会显示 4，这不是错。</li>
+<li><code>int *c[4]</code> 是一个数组，里面有 4 个指针，占 4 × 8 = 32。</li>
+<li><code>int (*d)[5]</code> 是一个指针，只占 8。</li>
+</ul>
+<p class="lead"><strong class="tag">读声明的方法</strong>：从名字开始看，<code>[]</code> 比 <code>*</code> 先和名字结合，括号可以改变顺序。</p>
+<ul>
+<li><code>int *c[4]</code>：c 先和 [4] 结合，c 是有 4 个元素的数组，每个元素是 int *。这叫指针数组。</li>
+<li><code>int (*d)[5]</code>：括号让 d 先和 * 结合，d 是指针，指向“有 5 个 int 的一行”。这叫数组指针，也叫行指针。</li>
+</ul>
+<p class="lead"><strong class="tag">例题</strong>：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">double</i> *a, **b, *c[<i class="n">4</i>], (*d)[<i class="n">5</i>];
+printf(<i class="s">"%d %d %d %d\n"</i>, (<i class="k">int</i>)<i class="k">sizeof</i>(a), (<i class="k">int</i>)<i class="k">sizeof</i>(b),
+       (<i class="k">int</i>)<i class="k">sizeof</i>(c), (<i class="k">int</i>)<i class="k">sizeof</i>(d));</code></pre></div>
+<p>输出 <code>8 8 32 8</code>。</p>
+<h2 id="s19-3" data-t="19.3 int (*p)[M]：用行指针访问二维数组"><a class="to" href="#s19-3" aria-label="这一节的链接">#</a><span class="no">19.3</span>int (*p)[M]：用行指针访问二维数组</h2>
+<p class="lead"><strong class="tag">规则</strong>：</p>
+<ul>
+<li>二维数组在内存里一行接一行连续存放。a[i] 代表第 i 行，也就是 a[i][0] 的地址；二维数组名 a 代表第 0 行的地址，它的一步是一整行，所以能直接交给下面的行指针。</li>
+<li><code>int (*p)[M] = a;</code> 让 p 指向第 0 行；<code>p + i</code> 指向第 i 行，一次移动一整行。方括号里的 M 必须等于二维数组的列数，p 才知道一行有多长：a 是 2 行 3 列时写 <code>int (*p)[3] = a;</code>，写成 <code>int (*p)[4] = a;</code>，gcc 14 及以后直接报错。</li>
+<li><code>*(p + i)</code> 是第 i 行，等于 a[i]；<code>*(p + i) + j</code> 是 a[i][j] 的地址；<code>*(*(p + i) + j)</code> 就是 a[i][j]。</li>
+</ul>
+<p class="lead"><strong class="tag">例题</strong>：2 行 3 列的数组，用 p 输出 a[1][2]，并求第 1 行的和。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">2</i>][<i class="n">3</i>] = {{<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>}, {<i class="n">4</i>, <i class="n">5</i>, <i class="n">6</i>}};
+<i class="k">int</i> (*p)[<i class="n">3</i>] = a;
+<i class="k">int</i> j, sum = <i class="n">0</i>;
+<i class="k">for</i> (j = <i class="n">0</i>; j &lt; <i class="n">3</i>; j++) {
+    sum += *(*(p + <i class="n">1</i>) + j);
+}
+printf(<i class="s">"%d %d\n"</i>, *(*(p + <i class="n">1</i>) + <i class="n">2</i>), sum);</code></pre></div>
+<p>输出 <code>6 15</code>。</p>
+<p class="lead"><strong class="tag">注意</strong>：部分版本的 gcc 加上 <code>-O2</code> 优化后，会把这段代码的和算成乱数。这是编译器的问题，不是写法不对，去掉 <code>-O2</code> 就正常。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>写法</th>
+<th>含义</th>
+<th>本例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code class="n">p + 1</code></td>
+<td>指向第 1 行（p 的一步是一整行）</td>
+<td>第 1 行 4、5、6 的地址</td>
+</tr>
+<tr class="even">
+<td><code class="n">*(p + 1)</code></td>
+<td>第 1 行，等于 a[1]，也就是 a[1][0] 的地址（它的一步是一个 int）</td>
+<td>&amp;a[1][0]</td>
+</tr>
+<tr class="odd">
+<td><code class="n">*(p + 1) + 2</code></td>
+<td>a[1][2] 的地址</td>
+<td>&amp;a[1][2]</td>
+</tr>
+<tr class="even">
+<td><code class="n">*(*(p + 1) + 2)</code></td>
+<td>a[1][2]</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lead"><strong class="tag">为什么要多一个星号</strong>：<code>p + 1</code> 和 <code>*(p + 1)</code> 地址的数值相同，都在第 1 行开头，但“一步走多远”不同。p 的一步是一整行，所以 <code>p + i</code> 用来选行；加上 <code>*</code> 以后，<code>*(p + i)</code> 的一步变成一个 int，再 <code>+ j</code> 就是在这一行里选列。<code>*(*(p + i) + j)</code> 也可以写成 <code>p[i][j]</code>。</p>
+<h2 id="s19-4" data-t="19.4 int *p[N]：用指针数组访问二维数组"><a class="to" href="#s19-4" aria-label="这一节的链接">#</a><span class="no">19.4</span>int *p[N]：用指针数组访问二维数组</h2>
+<p class="lead"><strong class="tag">规则</strong>：<code>int *p[N];</code> 是 N 个指针组成的数组。令 <code>p[i] = a[i];</code>，p[i] 就指向第 i 行的开头，<code>*(p[i] + j)</code> 就是 a[i][j]。如果 p[i] 已经被别的循环移动过（比如读入时写了 p[i]++），使用之前要重新写一次 <code>p[i] = a[i];</code>，把它拨回行首。</p>
+<p class="lead"><strong class="tag">例题</strong>：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">2</i>][<i class="n">3</i>] = {{<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>}, {<i class="n">4</i>, <i class="n">5</i>, <i class="n">6</i>}};
+<i class="k">int</i> *p[<i class="n">2</i>];
+<i class="k">int</i> i, j, sum;
+<i class="k">for</i> (i = <i class="n">0</i>; i &lt; <i class="n">2</i>; i++) {
+    p[i] = a[i];
+}
+<i class="k">for</i> (i = <i class="n">0</i>; i &lt; <i class="n">2</i>; i++) {
+    sum = <i class="n">0</i>;
+    <i class="k">for</i> (j = <i class="n">0</i>; j &lt; <i class="n">3</i>; j++) {
+        sum += *(p[i] + j);
+    }
+    printf(<i class="s">"row %d: %d\n"</i>, i, sum);
+}</code></pre></div>
+<p>输出 <code>row 0: 6</code> 和 <code>row 1: 15</code>。</p>
+<p class="lead"><strong class="tag">和行指针的区别</strong>：<code>int (*p)[M]</code> 只有一个指针，一步走一整行，<code>p = a;</code> 一句让它指向第 0 行，之后用 p + i 就能走到任意一行；<code>int *p[N]</code> 是 N 个普通指针，每个指向一行的开头，所以要逐行写 <code>p[i] = a[i];</code>。</p>
+<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<p>先自己写，写完再点开答案对照。</p>
+<p class="lead ex"><strong class="tag">练习 1</strong>：声明 <code>int a[3][5];</code> 和 <code>int (*p)[5] = a;</code>。在 64 位系统上，<code>sizeof(a)</code>、<code>sizeof(a[0])</code>、<code>sizeof(p)</code>、<code>sizeof(*p)</code> 各是多少？先算，再用程序验证。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> a[<i class="n">3</i>][<i class="n">5</i>];
+    <i class="k">int</i> (*p)[<i class="n">5</i>] = a;
+    printf(<i class="s">"%d %d %d %d\n"</i>, (<i class="k">int</i>)<i class="k">sizeof</i>(a), (<i class="k">int</i>)<i class="k">sizeof</i>(a[<i class="n">0</i>]),
+           (<i class="k">int</i>)<i class="k">sizeof</i>(p), (<i class="k">int</i>)<i class="k">sizeof</i>(*p));
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>输出 <code>60 20 8 20</code>。a 是 15 个 int；<code>a[0]</code> 是一行，5 个 int；p 只是一个指针，占 8（<a href="#s19-2">19.2</a> 节）；<code>*p</code> 是 p 指向的那一整行，也是 20（<a href="#s19-3">19.3</a> 节）。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 2</strong>：数组是 <code>{{1, 9, 3}, {7, 2, 8}}</code>。用行指针 <code>int (*p)[3]</code> 求每一列的最大值，输出 <code>7 9 8</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> a[<i class="n">2</i>][<i class="n">3</i>] = {{<i class="n">1</i>, <i class="n">9</i>, <i class="n">3</i>}, {<i class="n">7</i>, <i class="n">2</i>, <i class="n">8</i>}};
+    <i class="k">int</i> (*p)[<i class="n">3</i>] = a;
+    <i class="k">int</i> i, j, max;
+    <i class="k">for</i> (j = <i class="n">0</i>; j &lt; <i class="n">3</i>; j++) {
+        max = p[<i class="n">0</i>][j];
+        <i class="k">for</i> (i = <i class="n">1</i>; i &lt; <i class="n">2</i>; i++) {
+            <i class="k">if</i> (p[i][j] &gt; max) {
+                max = p[i][j];
+            }
+        }
+        <i class="k">if</i> (j &gt; <i class="n">0</i>) {
+            printf(<i class="s">" "</i>);
+        }
+        printf(<i class="s">"%d"</i>, max);
+    }
+    printf(<i class="s">"\n"</i>);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>按列处理，外层循环就管列（<a href="15-2d-arrays.html#s15-2">15.2</a> 节）。<code>p[i][j]</code> 就是 <code>*(*(p + i) + j)</code>，两种写法都可以（<a href="#s19-3">19.3</a> 节）。</p>
+</details>
+<div class="finish"><button type="button" data-ch="19" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="18-pointers-and-arrays.html"><span>上一章</span>第 18 章 指针与数组</a><a rel="next" href="20-structs.html"><span>下一章</span>第 20 章 结构体</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s19-1">19.1 sizeof：占几个字节</a></li><li><a href="#s19-2">19.2 指针、指针数组、数组指针各占几个字节</a></li><li><a href="#s19-3">19.3 int (*p)[M]：用行指针访问二维数组</a></li><li><a href="#s19-4">19.4 int *p[N]：用指针数组访问二维数组</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?e313a22c"></script>
+<script src="../site.js?e313a22c"></script>
+</body>
+</html>

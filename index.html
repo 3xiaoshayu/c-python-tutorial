@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C / Python 入门教程：一节只讲一件事，写错了会怎样也写给你看</title>
+<meta name="description" content="写给零基础的中文编程教程。C 语言 20 章 143 节，57 道练习带答案；Python 21 个知识点速查。可以直接在网页里找错、查报错。">
+<link rel="canonical" href="https://3xiaoshayu.github.io/c-python-tutorial/">
+<meta property="og:title" content="C / Python 入门教程：一节只讲一件事，写错了会怎样也写给你看"><meta property="og:description" content="写给零基础的中文编程教程。C 语言 20 章 143 节，57 道练习带答案；Python 21 个知识点速查。可以直接在网页里找错、查报错。"><meta property="og:type" content="website"><meta property="og:url" content="https://3xiaoshayu.github.io/c-python-tutorial/"><meta property="og:image" content="https://3xiaoshayu.github.io/c-python-tutorial/img/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17251f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="stylesheet" href="site.css?e313a22c">
+</head>
+<body class="home">
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><nav class="first" aria-label="两本教程"><a href="c/00-getting-started.html">C 语言</a><a href="python/index.html">Python</a></nav><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="fix.html">批改练习</a><a href="index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header>
+<main id="main">
+<div class="hero">
+<h1>C / Python 入门教程</h1>
+<p class="sub">一节只讲一件事，写错了会怎样也写给你看。</p>
+<div id="hero"><noscript><p>打开 JavaScript，就能在这里点出代码里的错误，看红笔批改。教程正文不需要它。</p></noscript></div>
+</div>
+<section class="start">
+<h2>选一本开始</h2>
+<p class="back" hidden></p>
+<div class="vols">
+<div class="vol"><a class="pic1" href="c/00-getting-started.html"><img src="img/cover-c.png" width="420" height="594" alt="C 语言入门教程的封面"></a><div><h3>没学过编程</h3><p>从第一行代码讲到指针和结构体，20 章、143 个小节，每章有练习，一共 57 道，都带答案。</p><p class="count" hidden></p><div class="go"><a class="btn main" href="c/00-getting-started.html">开始读</a><a href="pdf/c-tutorial.pdf">PDF，165 页</a></div></div></div>
+<div class="vol"><a class="pic1" href="python/index.html"><img src="img/cover-python.png" width="420" height="594" alt="Python 基础速查手册的封面"></a><div><h3>学过一点 Python</h3><p>21 个知识点，每个都讲写法、用法和易错。代码在网页里就能改、能运行；最后有 12 道自测题。</p><div class="go"><a class="btn main" href="python/index.html">翻开手册</a><a href="pdf/python-handbook.pdf">PDF，25 页</a></div></div></div>
+</div>
+</section>
+<section id="bug"><h2>程序报错看不懂</h2><div class="bug"><label for="err">把报错整段粘进来。gcc、Dev-C++、Visual Studio 和 Python 的都认得，中文的也行。</label><textarea id="err" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="hello.c:4:17: error: …"></textarea><p class="tries">没有现成的？试试 <button type=button class=quiet data-try="hello.c:4:17: error: expected &#x27;;&#x27; before &#x27;return&#x27;">少了分号</button><button type=button class=quiet data-try="hello.c:5:12: warning: format &#x27;%d&#x27; expects argument of type &#x27;int *&#x27;, but argument 2 has type &#x27;int&#x27; [-Wformat=]">scanf 警告</button><button type=button class=quiet data-try="Traceback (most recent call last):
+  File &quot;a.py&quot;, line 2, in &lt;module&gt;
+    print(age + 1)
+TypeError: can only concatenate str (not &quot;int&quot;) to str">Python 报错</button><button type=button class=quiet data-try="Process exited after 1.03 seconds with return value 3221225477">运行时闪退</button></p><div class="found" aria-live="polite"></div></div></section>
+<section><h2>全部目录</h2>
+<h3 class="name">C 语言入门教程</h3><div class="parts"><div><h3>第一部分　基础</h3><ul><li><a href="c/01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="c/02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="c/03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="c/04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="c/05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="c/06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="c/07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="c/08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="c/09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ul></div><div><h3>第二部分　进阶</h3><ul><li><a href="c/10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="c/11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="c/12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="c/13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="c/14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="c/15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ul></div><div><h3>第三部分　指针和结构体</h3><ul><li><a href="c/16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="c/17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="c/18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="c/19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="c/20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li><li><a href="c/appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="c/appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></div></div>
+<h3 class="name">Python 基础速查手册</h3><div class="parts py"><div><h3>基础</h3><ul><li><a href="python/index.html#p1"><i>1</i><span>输出 print()</span></a></li><li><a href="python/index.html#p2"><i>2</i><span>输入 input()</span></a></li><li><a href="python/index.html#p3"><i>3</i><span>变量与赋值</span></a></li><li><a href="python/index.html#p4"><i>4</i><span>数据类型与转换</span></a></li><li><a href="python/index.html#p5"><i>5</i><span>运算符</span></a></li><li><a href="python/index.html#p6"><i>6</i><span>字符串</span></a></li><li><a href="python/index.html#p7"><i>7</i><span>f-string 格式化</span></a></li></ul></div><div><h3>流程控制、数据和函数</h3><ul><li><a href="python/index.html#p8"><i>8</i><span>条件判断 if / elif / else</span></a></li><li><a href="python/index.html#p9"><i>9</i><span>for 循环和 range</span></a></li><li><a href="python/index.html#p10"><i>10</i><span>while 循环</span></a></li><li><a href="python/index.html#p11"><i>11</i><span>嵌套循环</span></a></li><li><a href="python/index.html#p12"><i>12</i><span>列表 list</span></a></li><li><a href="python/index.html#p13"><i>13</i><span>元组 tuple</span></a></li><li><a href="python/index.html#p14"><i>14</i><span>三种序列对比：列表、元组、字符串</span></a></li><li><a href="python/index.html#p15"><i>15</i><span>字典 dict</span></a></li><li><a href="python/index.html#p16"><i>16</i><span>函数</span></a></li><li><a href="python/index.html#p17"><i>17</i><span>返回多个值</span></a></li></ul></div><div><h3>工具和附录</h3><ul><li><a href="python/index.html#p18"><i>18</i><span>random 模块</span></a></li><li><a href="python/index.html#p19"><i>19</i><span>math 模块</span></a></li><li><a href="python/index.html#p20"><i>20</i><span>累加、累乘、计数</span></a></li><li><a href="python/index.html#p21"><i>21</i><span>min / max、break、for-else</span></a></li><li><a href="python/index.html#pa" class=plain><span>附录 A　常用写法汇总</span></a></li><li><a href="python/index.html#pb" class=plain><span>附录 B　输出格式检查</span></a></li><li><a href="python/index.html#pc" class=plain><span>附录 C　报错对照表</span></a></li><li><a href="python/index.html#pd" class=plain><span>附录 D　自测 12 题</span></a></li><li><a href="python/index.html#pe" class=plain><span>附录 E　学习顺序建议</span></a></li></ul></div></div>
+</section>
+</main>
+<footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="fonts/LICENSE.txt">授权说明</a>。</p></footer>
+<script src="data.js?e313a22c"></script>
+<script src="site.js?e313a22c"></script>
+</body>
+</html>

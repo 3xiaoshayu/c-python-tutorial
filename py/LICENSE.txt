@@ -1,0 +1,5 @@
+pyodide.js, pyodide.asm.js, pyodide.asm.wasm, python_stdlib.zip
+
+Pyodide 0.29.5，MPL 2.0 许可，源码在 https://github.com/pyodide/pyodide
+其中的 Python 3.13.2 按 PSF 许可发布，源码在 https://github.com/python/cpython
+这几个文件没有改动。

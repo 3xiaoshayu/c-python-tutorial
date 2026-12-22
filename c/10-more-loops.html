@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh-CN" data-root="../" class="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 10 章 循环进阶｜C 语言入门教程</title>
+<meta name="description" content="第 10 章 循环进阶：break：提前结束循环（素数判断）、continue：跳过本轮剩下的语句、辗转相除：最大公约数和最小公倍数、嵌套循环：外层走一步，内层走完一整圈、内层要用的量，在外层每轮开头重新赋初值、输出“1,2,3”：第一项单独输。每节配一道小例题，写错了会怎样也写清楚。">
+<link rel="canonical" href="https://3xiaoshayu.github.io/c-python-tutorial/c/10-more-loops.html">
+<meta property="og:title" content="第 10 章 循环进阶｜C 语言入门教程"><meta property="og:description" content="第 10 章 循环进阶：break：提前结束循环（素数判断）、continue：跳过本轮剩下的语句、辗转相除：最大公约数和最小公倍数、嵌套循环：外层走一步，内层走完一整圈、内层要用的量，在外层每轮开头重新赋初值、输出“1,2,3”：第一项单独输。每节配一道小例题，写错了会怎样也写清楚。"><meta property="og:type" content="website"><meta property="og:url" content="https://3xiaoshayu.github.io/c-python-tutorial/c/10-more-loops.html"><meta property="og:image" content="https://3xiaoshayu.github.io/c-python-tutorial/img/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17251f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="stylesheet" href="../site.css?e313a22c">
+</head>
+<body class="book" data-page="c/10-more-loops.html">
+<a class="skip" href="#main">跳到正文</a>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" aria-current=page data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 10 章</small>循环进阶</h1><div data-fix="10"><noscript><p>判断 n 是不是素数，i 从 2 开始试，这是继续试下去的条件。写成 <code>i * i &lt; n</code> 不对。判断素数时循环条件写成 i * i &lt; n，49 会被当成素数；要写 i * i &lt;= n。</p></noscript></div>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s10-1">10.1 break：提前结束循环（素数判断）</a></li><li><a href="#s10-2">10.2 continue：跳过本轮剩下的语句</a></li><li><a href="#s10-3">10.3 辗转相除：最大公约数和最小公倍数</a></li><li><a href="#s10-4">10.4 嵌套循环：外层走一步，内层走完一整圈</a></li><li><a href="#s10-5">10.5 内层要用的量，在外层每轮开头重新赋初值</a></li><li><a href="#s10-6">10.6 输出“1,2,3”：第一项单独输出</a></li><li><a href="#s10-7">10.7 多层枚举：内层范围由外层决定，最后一个量直接算</a></li><li><a href="#s10-8">10.8 找到就全部结束：return 0</a></li><li><a href="#s10-9">10.9 最优值和方案一起保存</a></li><li><a href="#s10-10">10.10 scanf 的返回值；一直读到输入结束（EOF）</a></li><li><a href="#s10-11">10.11 写在式子里的 i++、T--：先用后改</a></li><li><a href="#s10-12">10.12 getchar：一次读一个字符</a></li><li><a href="#s10-13">10.13 字符分类：字母、数字、空格、其他</a></li><li><a href="#s10-14">10.14 do-while：先做一次，再判断</a></li><li><a href="#s10-15">10.15 随机数 rand 和 srand</a></li><li><a href="#s10-16">10.16 多轮游戏：内层是一局，外层决定是否再来</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s10-1" data-t="10.1 break：提前结束循环（素数判断）"><a class="to" href="#s10-1" aria-label="这一节的链接">#</a><span class="no">10.1</span>break：提前结束循环（素数判断）</h2>
+<p class="lead"><strong class="tag">用途</strong>：已经得到结果、不必再循环时，用 break 立即跳出当前这一层循环。</p>
+<p class="lead"><strong class="tag">例题</strong>：输入一个整数，判断它是不是素数。素数是大于 1、只能被 1 和它自己整除的整数。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> n, i, isPrime = <i class="n">1</i>;
+scanf(<i class="s">"%d"</i>, &amp;n);
+<i class="k">if</i> (n &lt;= <i class="n">1</i>) {
+    isPrime = <i class="n">0</i>;
+}
+<i class="k">for</i> (i = <i class="n">2</i>; i * i &lt;= n; i++) {
+    <i class="k">if</i> (n % i == <i class="n">0</i>) {
+        isPrime = <i class="n">0</i>;
+        <i class="k">break</i>;
+    }
+}
+<i class="k">if</i> (isPrime) {
+    printf(<i class="s">"%d is prime\n"</i>, n);
+} <i class="k">else</i> {
+    printf(<i class="s">"%d is not prime\n"</i>, n);
+}</code></pre></div>
+<p class="lead"><strong class="tag">解释</strong>：</p>
+<ul>
+<li>isPrime 先假设是素数，值为 1。找到一个能整除 n 的 i，就改成 0 并 break，后面不用再试。</li>
+<li>只需试到 <code>i * i &lt;= n</code>，也就是 i 不超过 √n（写成乘法就不用开方）。因子总是成对出现：36 = 2×18 = 3×12 = 4×9 = 6×6，每一对里较小的那个都不超过 √36 = 6。所以只要 2～√n 里没有能整除 n 的数，比 √n 大的也不会有：它的“搭档”一定比 √n 小，早就试过了。</li>
+<li>n ≤ 1 不是素数。这时 <code>2 * 2 &lt;= n</code> 不成立，循环一次也不执行，isPrime 保持 0。</li>
+<li><code>if (isPrime)</code> 就是 <code>if (isPrime != 0)</code>（<a href="06-conditions.html#s6-1">6.1</a> 节：非 0 即真）。</li>
+<li>break 只认循环和 switch，不认 if。这里的 break 写在 if 里，跳出的是外面的 for。以 n = 21 为例：i = 2 时 21 % 2 不是 0，继续；i = 3 时 21 % 3 == 0，isPrime 改成 0 并 break。如果没有 break，因为 4×4 = 16 ≤ 21，还会接着白试 i = 4。</li>
+</ul>
+<p>输入 7 输出 <code>7 is prime</code>；输入 49、1、0、-3 都输出 <code>… is not prime</code>。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
+<li>条件要写 <code>i * i &lt;= n</code>，不能写成 <code>&lt;</code>。n = 49 时要试到 i = 7（7×7 = 49）才找到因子；写成 <code>&lt;</code> 会漏掉 7，输出 <code>49 is prime</code>。</li>
+<li>开头的 <code>if (n &lt;= 1)</code> 不能省。省掉后输入 1、0、-3，循环一次也不执行，isPrime 还是 1，都会输出 <code>… is prime</code>。</li>
+<li>不能一遇到“除不尽”就说是素数：9 % 2 不是 0，可 9 不是素数。要等所有 i 都试完、一个都除不尽，才能确定是素数，所以输出写在循环后面（同 <a href="08-loops.html#s8-6">8.6</a> 节）。</li>
+</ul></div>
+
+<h2 id="s10-2" data-t="10.2 continue：跳过本轮剩下的语句"><a class="to" href="#s10-2" aria-label="这一节的链接">#</a><span class="no">10.2</span>continue：跳过本轮剩下的语句</h2>
+<p class="lead"><strong class="tag">用途</strong>：这一轮剩下的语句不该再执行、但循环还要接着往下走时，用 continue。和 break 的区别：break 结束整个循环，continue 只结束这一轮。</p>
+<p class="lead"><strong class="tag">规则</strong>：continue 立即结束本轮循环，直接进入下一轮；在 for 里会先执行更新部分（如 i++）再判断条件。</p>
+<p class="lead"><strong class="tag">例题 1</strong>：输出 1～10 中不是 3 的倍数的数。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> i;
+<i class="k">for</i> (i = <i class="n">1</i>; i &lt;= <i class="n">10</i>; i++) {
+    <i class="k">if</i> (i % <i class="n">3</i> == <i class="n">0</i>) {
+        <i class="k">continue</i>;
+    }
+    printf(<i class="s">"%d "</i>, i);
+}
+printf(<i class="s">"\n"</i>);</code></pre></div>
+<p>输出 <code>1 2 4 5 7 8 10 </code>。i 是 3、6、9 时执行 continue，跳过后面的 printf，直接去执行 i++，进入下一轮。把 continue 换成 break，i = 3 时整个循环就结束了，只输出 <code>1 2 </code>。</p>
+<p class="lead"><strong class="tag">例题 2</strong>：两盏灯同时从第 0 秒开始闪。A 灯每 2 秒闪一次，共闪 2 次；B 灯每 5 秒闪一次，共闪 2 次。同一秒两盏灯都闪只算看到一次。一共看到几次闪光？</p>
+<p>先手算：A 在第 0、2 秒闪；B 在第 0、5 秒闪。第 4 秒虽然是 2 的倍数，但 A 已经闪完 2 次，不再闪。合起来是 0、2、5，共 3 次。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> t, n = <i class="n">0</i>;
+<i class="k">for</i> (t = <i class="n">0</i>; t &lt;= <i class="n">5</i>; t++) {
+    <i class="k">if</i> (t % <i class="n">2</i> == <i class="n">0</i> &amp;&amp; t &lt;= <i class="n">2</i>) {
+        n++;
+        <i class="k">continue</i>;
+    }
+    <i class="k">if</i> (t % <i class="n">5</i> == <i class="n">0</i>) {
+        n++;
+    }
+}
+printf(<i class="s">"n=%d\n"</i>, n);</code></pre></div>
+<p>输出 <code>n=3</code>。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>t</th>
+<th>A 闪吗（<code>t % 2 == 0 &amp;&amp; t &lt;= 2</code>）</th>
+<th>接着做什么</th>
+<th>n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>是</td>
+<td>n++，continue，不再检查 B</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>否</td>
+<td>检查 B：不闪</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>是</td>
+<td>n++，continue</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>否</td>
+<td>检查 B：不闪</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>否（4 &gt; 2，A 已经闪完）</td>
+<td>检查 B：不闪</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>否</td>
+<td>检查 B：闪，n++</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lead"><strong class="tag">解释</strong>：</p>
+<ul>
+<li>第 0 秒两盏灯都闪。A 先计数，continue 跳过对 B 的检查，所以这一秒只算一次。</li>
+<li>第 k 次闪在第 (k−1)×间隔 秒。A 共闪 2 次，最后一次在 1×2 = 2 秒，所以 A 的条件要加上 <code>t &lt;= 2</code>。B 的最后一次在 1×5 = 5 秒，正好是循环的终点，不用再加。</li>
+<li>次数限制不能省：去掉 <code>t &lt;= 2</code>，第 4 秒也会被当成 A 闪，输出变成 <code>n=4</code>。</li>
+</ul>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：在 while 循环里用 continue 时，写在 continue 后面的 <code>i++</code> 也会被跳过，i 不再变化，可能成为死循环。for 的 i++ 写在括号里，continue 后照样执行，不受影响。</p></div>
+<h2 id="s10-3" data-t="10.3 辗转相除：最大公约数和最小公倍数"><a class="to" href="#s10-3" aria-label="这一节的链接">#</a><span class="no">10.3</span>辗转相除：最大公约数和最小公倍数</h2>
+<p><strong>写法</strong>（a、b 是正整数，循环结束时 a 就是最大公约数）：</p>
+<div class="code c" data-kind="none"><pre><code><i class="k">while</i> (b != <i class="n">0</i>) {
+    r = a % b;
+    a = b;
+    b = r;
+}</code></pre></div>
+<p class="lead"><strong class="tag">例题</strong>：输入两个正整数，输出最大公约数和最小公倍数。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> m, n, a, b, r;
+scanf(<i class="s">"%d %d"</i>, &amp;m, &amp;n);
+a = m;
+b = n;
+<i class="k">while</i> (b != <i class="n">0</i>) {
+    r = a % b;
+    a = b;
+    b = r;
+}
+printf(<i class="s">"%d %d\n"</i>, a, m / a * n);</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>轮次</th>
+<th>a</th>
+<th>b</th>
+<th>r = a % b</th>
+<th>之后 a</th>
+<th>之后 b</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>12</td>
+<td>18</td>
+<td>12</td>
+<td>18</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>18</td>
+<td>12</td>
+<td>6</td>
+<td>12</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>12</td>
+<td>6</td>
+<td>0</td>
+<td>6</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>b 变成 0，循环结束，a = 6 是最大公约数。最小公倍数 = 12 / 6 × 18 = 36。输入 <code>12 18</code>，输出 <code>6 36</code>。</p>
+<p class="lead"><strong class="tag">解释</strong>：</p>
+<ul>
+<li>第 1 轮 12 % 18 = 12：12 不够 18 除，商 0、余 12。这一轮的效果是把两个数对调，所以输入时不用管谁大谁小。</li>
+<li>为什么最后的 a 就是最大公约数：能同时整除 a、b 的数，也一定能整除余数 a % b。所以每轮把 (a, b) 换成 (b, a % b)，最大公约数不变，数却越来越小。余数变成 0，说明当时的 b 能整除 a，它就是最大公约数；执行 <code>a = b;</code> 后它存进了 a。</li>
+<li>先把 m、n 复制到 a、b 再算，因为循环会改掉 a、b，而最小公倍数还要用原来的 m、n。</li>
+<li>两个数的乘积 = 最大公约数 × 最小公倍数（12 × 18 = 216 = 6 × 36），所以最小公倍数 = m × n ÷ 最大公约数。</li>
+<li>代码写成 <code>m / a * n</code>，先除后乘，中间结果小，不容易溢出。</li>
+</ul>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
+<li>循环结束时 b 已经是 0，答案在 a 里，输出 b 会得到 0。</li>
+<li>这个写法要求 a、b 都是正数。有负数时先取绝对值再算：<code>a = m &lt; 0 ? -m : m;</code>（<a href="06-conditions.html#s6-13">6.13</a> 节），或者用 abs（<a href="05-digits-math-chars.html#s5-2">5.2</a> 节）。直接拿 −12 和 8 去算，最后 a 是 −4，最大公约数成了负数，拿它去约分，分子分母的符号都会弄反。</li>
+</ul></div>
+
+<h2 id="s10-4" data-t="10.4 嵌套循环：外层走一步，内层走完一整圈"><a class="to" href="#s10-4" aria-label="这一节的链接">#</a><span class="no">10.4</span>嵌套循环：外层走一步，内层走完一整圈</h2>
+<p class="lead"><strong class="tag">用途</strong>：要“对每一行，再对这一行的每一列”做事时，用循环套循环：外层管行，内层管列。打印图形、处理二维数组、对每个数找它的因子，都是这种结构。</p>
+<p class="lead"><strong class="tag">例题 1</strong>：输出 3 行，每行 4 个星号。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> i, j;
+<i class="k">for</i> (i = <i class="n">1</i>; i &lt;= <i class="n">3</i>; i++) {
+    <i class="k">for</i> (j = <i class="n">1</i>; j &lt;= <i class="n">4</i>; j++) {
+        printf(<i class="s">"*"</i>);
+    }
+    printf(<i class="s">"\n"</i>);
+}</code></pre></div>
+<p>输出 3 行，每行 <code>****</code>。</p>
+<p class="lead"><strong class="tag">解释</strong>：i = 1 时，j 从 1 走到 4，输出 4 个星号，然后换行；i = 2 时，j 又从 1 开始。j = 1 写在内层 for 的初始化里，所以外层每走一轮，内层都重新开始。<code>printf("\n")</code> 在内层循环外面、外层循环里面，所以每行执行一次。</p>
+<p class="lead"><strong class="tag">例题 2</strong>：第 i 行输出 i 个星号，共 3 行。只要让内层的终点跟着 i 变：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> i, j;
+<i class="k">for</i> (i = <i class="n">1</i>; i &lt;= <i class="n">3</i>; i++) {
+    <i class="k">for</i> (j = <i class="n">1</i>; j &lt;= i; j++) {
+        printf(<i class="s">"*"</i>);
+    }
+    printf(<i class="s">"\n"</i>);
+}</code></pre></div>
+<p>输出三行：<code>*</code>、<code>**</code>、<code>***</code>。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
+<li>内外两层要用不同的循环变量。内层也写 i，内层结束时 i 已经是 5，回到外层 i++ 变成 6，<code>i &lt;= 3</code> 不成立，整个只输出一行 <code>****</code>。</li>
+<li>换行的 <code>printf("\n")</code> 要写在内层的花括号外面。写进内层，每个星号后面都换一次行，输出变成 12 行，每行一个 <code>*</code>。</li>
+</ul></div>
+
+<h2 id="s10-5" data-t="10.5 内层要用的量，在外层每轮开头重新赋初值"><a class="to" href="#s10-5" aria-label="这一节的链接">#</a><span class="no">10.5</span>内层要用的量，在外层每轮开头重新赋初值</h2>
+<p class="lead"><strong class="tag">例题</strong>：对 1～6 中的每个数，输出它除自身以外的因子之和。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> i, j, sum;
+<i class="k">for</i> (i = <i class="n">1</i>; i &lt;= <i class="n">6</i>; i++) {
+    sum = <i class="n">0</i>;
+    <i class="k">for</i> (j = <i class="n">1</i>; j &lt; i; j++) {
+        <i class="k">if</i> (i % j == <i class="n">0</i>) {
+            sum += j;
+        }
+    }
+    printf(<i class="s">"%d:%d\n"</i>, i, sum);
+}</code></pre></div>
+<p>如果把 <code>sum = 0;</code> 错放到外层循环前面：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> i, j, sum = <i class="n">0</i>;
+<i class="k">for</i> (i = <i class="n">1</i>; i &lt;= <i class="n">6</i>; i++) {
+    <i class="k">for</i> (j = <i class="n">1</i>; j &lt; i; j++) {
+        <i class="k">if</i> (i % j == <i class="n">0</i>) {
+            sum += j;
+        }
+    }
+    printf(<i class="s">"%d:%d\n"</i>, i, sum);
+}</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>数</th>
+<th>正确写法输出</th>
+<th>错误写法输出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1:0</td>
+<td>1:0</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2:1</td>
+<td>2:1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3:1</td>
+<td>3:2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>4:3</td>
+<td>4:5</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>5:1</td>
+<td>5:6</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>6:6</td>
+<td>6:12</td>
+</tr>
+</tbody>
+</table></div>
+<p>错误写法里 sum 从不清零，前面各个数的因子和一直累加下去。以 3 为例：处理完 2 时 sum 已经是 1，处理 3 时没有清零，再加上 3 的因子 1，就成了 2。</p>
+<p class="lead"><strong class="tag">规则</strong>：外层每轮都要从头算的量（和、计数、标记），写在外层循环体的开头、内层循环的前面。也可以直接在外层循环体里声明，例如 <code>int sum = 0;</code>，每轮都会重新创建并赋值。</p>
+<h2 id="s10-6" data-t="10.6 输出“1,2,3”：第一项单独输出"><a class="to" href="#s10-6" aria-label="这一节的链接">#</a><span class="no">10.6</span>输出“1,2,3”：第一项单独输出</h2>
+<p class="lead"><strong class="tag">用途</strong>：输出若干项，项与项之间要有分隔符（逗号、空格、“ + ”），但开头和结尾都不能多出分隔符。</p>
+<p class="lead"><strong class="tag">做法</strong>：第一项单独输出；后面每一项都在前面带上分隔符输出。</p>
+<p class="lead"><strong class="tag">例题</strong>：输入正整数 n，输出它的全部因子，用逗号隔开。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> n, j;
+scanf(<i class="s">"%d"</i>, &amp;n);
+printf(<i class="s">"1"</i>);
+<i class="k">for</i> (j = <i class="n">2</i>; j &lt;= n; j++) {
+    <i class="k">if</i> (n % j == <i class="n">0</i>) {
+        printf(<i class="s">",%d"</i>, j);
+    }
+}
+printf(<i class="s">"\n"</i>);</code></pre></div>
+<p>输入 12，输出 <code>1,2,3,4,6,12</code>。</p>
+<p class="lead"><strong class="tag">解释</strong>：1 一定是因子，而且一定是第一个，所以先单独输出它；后面的因子都输出成“逗号 + 数”。不知道哪一项会是第一项时，用 <a href="13-arrays.html#s13-4">13.4</a> 节的计数写法（学数组时会讲）。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：不单独输出第一项，而是让 j 从 1 开始、每一项后面都带逗号（<code>printf("%d,", j);</code>），输入 12 会输出 <code>1,2,3,4,6,12,</code>，结尾多一个逗号。</p></div>
+<h2 id="s10-7" data-t="10.7 多层枚举：内层范围由外层决定，最后一个量直接算"><a class="to" href="#s10-7" aria-label="这一节的链接">#</a><span class="no">10.7</span>多层枚举：内层范围由外层决定，最后一个量直接算</h2>
+<p class="lead"><strong class="tag">用途</strong>：找出所有满足“总量固定”的组合，比如凑钱的方案。</p>
+<p class="lead"><strong class="tag">做法</strong>：</p>
+<ol type="1">
+<li>列出未知量，以及每个量最多能取多少。</li>
+<li>外层的量确定以后，内层的量最多是“剩下的总量 ÷ 单价”。</li>
+<li>最后一个量不用循环，直接用剩余量算出来，再检查它是否满足条件。</li>
+<li>需要按指定顺序输出时，用循环方向控制（从多到少就让变量递减）。</li>
+</ol>
+<p class="lead"><strong class="tag">例题</strong>：用 3 元、2 元、1 元三种邮票凑 8 元，每种至少 1 张。按 3 元邮票从多到少列出所有方案，最后输出方案数。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a, b, c, count = <i class="n">0</i>;
+<i class="k">for</i> (a = <i class="n">8</i> / <i class="n">3</i>; a &gt;= <i class="n">1</i>; a--) {
+    <i class="k">for</i> (b = (<i class="n">8</i> - <i class="n">3</i> * a) / <i class="n">2</i>; b &gt;= <i class="n">1</i>; b--) {
+        c = <i class="n">8</i> - <i class="n">3</i> * a - <i class="n">2</i> * b;
+        <i class="k">if</i> (c &gt;= <i class="n">1</i>) {
+            printf(<i class="s">"3yuan:%d, 2yuan:%d, 1yuan:%d\n"</i>, a, b, c);
+            count++;
+        }
+    }
+}
+printf(<i class="s">"count = %d\n"</i>, count);</code></pre></div>
+<div class="code out"><pre><code>3yuan:1, 2yuan:2, 1yuan:1
+3yuan:1, 2yuan:1, 1yuan:3
+count = 2</code></pre></div>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b 的范围</th>
+<th>b</th>
+<th>c = 8 − 3a − 2b</th>
+<th>是否输出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>(8−6)/2 = 1，只有 1</td>
+<td>1</td>
+<td>0</td>
+<td>否，c &lt; 1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>(8−3)/2 = 2（整数除法），从 2 到 1</td>
+<td>2</td>
+<td>1</td>
+<td>是</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>3</td>
+<td>是</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lead"><strong class="tag">解释</strong>：a 最多 8/3 = 2 张；a 定了以后，剩下 8 − 3a 元，b 最多 (8 − 3a)/2 张；c 不循环，直接用剩下的钱算。两层循环都从大往小走，所以输出顺序是“a 从多到少，a 相同时 b 从多到少”。</p>
+<h2 id="s10-8" data-t="10.8 找到就全部结束：return 0"><a class="to" href="#s10-8" aria-label="这一节的链接">#</a><span class="no">10.8</span>找到就全部结束：return 0</h2>
+<p class="lead"><strong class="tag">规则</strong>：break 只能跳出它所在的那一层循环。在多层循环里找到答案后想让整个程序结束，最简单的办法是输出答案后直接 <code>return 0;</code>（写在 main 里面）。</p>
+<p class="lead"><strong class="tag">例题</strong>：找出满足 a×a + b×b = 25 的第一组正整数 a、b（a、b 都从 1 试到 5）。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a, b;
+<i class="k">for</i> (a = <i class="n">1</i>; a &lt;= <i class="n">5</i>; a++) {
+    <i class="k">for</i> (b = <i class="n">1</i>; b &lt;= <i class="n">5</i>; b++) {
+        <i class="k">if</i> (a * a + b * b == <i class="n">25</i>) {
+            printf(<i class="s">"a=%d, b=%d\n"</i>, a, b);
+            <i class="k">return</i> <i class="n">0</i>;
+        }
+    }
+}
+printf(<i class="s">"none\n"</i>);</code></pre></div>
+<p>输出只有 <code>a=3, b=4</code>。如果把 <code>return 0;</code> 换成 <code>break;</code>：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a, b;
+<i class="k">for</i> (a = <i class="n">1</i>; a &lt;= <i class="n">5</i>; a++) {
+    <i class="k">for</i> (b = <i class="n">1</i>; b &lt;= <i class="n">5</i>; b++) {
+        <i class="k">if</i> (a * a + b * b == <i class="n">25</i>) {
+            printf(<i class="s">"a=%d, b=%d\n"</i>, a, b);
+            <i class="k">break</i>;
+        }
+    }
+}
+printf(<i class="s">"none\n"</i>);</code></pre></div>
+<p>输出变成三行：<code>a=3, b=4</code>、<code>a=4, b=3</code>、<code>none</code>。break 只结束了内层循环，外层继续让 a 变成 4、5，又找到一组；最后的 none 也照样输出。</p>
+<h2 id="s10-9" data-t="10.9 最优值和方案一起保存"><a class="to" href="#s10-9" aria-label="这一节的链接">#</a><span class="no">10.9</span>最优值和方案一起保存</h2>
+<p class="lead"><strong class="tag">用途</strong>：枚举所有方案，找出最好的那个，还要输出它是怎么来的。</p>
+<p class="lead"><strong class="tag">做法</strong>：用 best 保存目前最好的值，再用几个变量保存这个值对应的方案。发现更好的方案时，在同一个 if 里同时更新 best 和这几个变量。</p>
+<p class="lead"><strong class="tag">例题</strong>：x + y = 10，x、y 是 0～10 的整数。求 x×y×y 的最大值，以及这时的 x、y。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> x, y, v, best = <i class="n">-1</i>, bx = <i class="n">0</i>, by = <i class="n">0</i>;
+<i class="k">for</i> (x = <i class="n">0</i>; x &lt;= <i class="n">10</i>; x++) {
+    y = <i class="n">10</i> - x;
+    v = x * y * y;
+    <i class="k">if</i> (v &gt; best) {
+        best = v;
+        bx = x;
+        by = y;
+    }
+}
+printf(<i class="s">"x=%d y=%d max=%d\n"</i>, bx, by, best);</code></pre></div>
+<p>输出 <code>x=3 y=7 max=147</code>。x 从 0 到 10，v 依次是 0、81、128、147、144、125、96、63、32、9、0。best 依次被更新成 0、81、128、147，之后再没有更大的，所以最后留下的是 x = 3、y = 7 这一组。</p>
+<p class="lead"><strong class="tag">解释</strong>：</p>
+<ul>
+<li>y 由 x 直接算出（<a href="#s10-7">10.7</a> 节的“最后一个量直接算”）。</li>
+<li>best 初值 -1，比任何可能的结果都小，所以第一个方案一定会被记下来。</li>
+<li>只在“严格大于”时更新，一样大时保留先找到的方案。</li>
+<li>只更新 best、不更新 bx、by，最后输出的方案就会对不上最大值。</li>
+</ul>
+<h2 id="s10-10" data-t="10.10 scanf 的返回值；一直读到输入结束（EOF）"><a class="to" href="#s10-10" aria-label="这一节的链接">#</a><span class="no">10.10</span>scanf 的返回值；一直读到输入结束（EOF）</h2>
+<p class="lead"><strong class="tag">规则</strong>：scanf 执行完会交回一个整数（叫返回值，<a href="11-functions.html#s11-1">11.1</a> 节讲函数时会细说），表示成功读入了几个数据，例如 <code>scanf("%d %d", &amp;a, &amp;b)</code> 两个都读到时得 2。输入已经全部读完、再也读不到时，得到 EOF。EOF 是 stdio.h 里定义好的一个特殊值，通常是 −1。</p>
+<p><strong>写法</strong>（有多组数据，一直读到输入结束）：</p>
+<div class="code c" data-kind="none"><pre><code><i class="k">while</i> (scanf(<i class="s">"%d"</i>, &amp;n) != EOF) {
+    处理这一组;
+}</code></pre></div>
+<p class="lead"><strong class="tag">例题</strong>：读入若干整数，一直读到输入结束，输出它们的和。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> x, sum = <i class="n">0</i>;
+<i class="k">while</i> (scanf(<i class="s">"%d"</i>, &amp;x) != EOF) {
+    sum += x;
+}
+printf(<i class="s">"%d\n"</i>, sum);</code></pre></div>
+<p>输入 <code>3 5</code> 和 <code>7</code>，输出 15；什么都不输入，输出 0。</p>
+<p>执行过程：while 条件里的 scanf 每判断一次就真正读一次。输入 <code>3 5</code> 和 <code>7</code> 时，前三次各读到一个数，返回 1，不等于 EOF，把这个数加进 sum；第四次已经没有数据可读，返回 EOF（−1），循环结束。</p>
+<p class="lead"><strong class="tag">补充</strong>：也可以写成 <code>while (scanf("%d", &amp;x) == 1)</code>，意思是“成功读到一个就继续”。</p>
+<p class="lead"><strong class="tag">怎样结束输入</strong>：数据来自文件时，读完就是“文件结尾”，scanf 得到 EOF。自己在窗口里运行时，输完数据后换行：Windows 在新的一行按 Ctrl+Z 再按回车；Linux、Mac 在新的一行按 Ctrl+D。这样表示输入结束，否则程序会一直等着。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
+<li>多组数据时，每组都要从头算的量，要在循环里面赋初值（同 <a href="#s10-5">10.5</a> 节）。</li>
+<li>不能只写 <code>while (scanf("%d", &amp;x))</code>。读到结尾时 scanf 返回 EOF，也就是 −1，不是 0，算作真，循环永远停不下来。要写 <code>!= EOF</code> 或 <code>== 1</code>。</li>
+</ul></div>
+
+<h2 id="s10-11" data-t="10.11 写在式子里的 i++、T--：先用后改"><a class="to" href="#s10-11" aria-label="这一节的链接">#</a><span class="no">10.11</span>写在式子里的 i++、T--：先用后改</h2>
+<p class="lead"><strong class="tag">规则</strong>：<code>i++</code> 单独成一句时就是加 1（<a href="04-arithmetic.html#s4-4">4.4</a> 节）。写在别的式子里时，先用 i 原来的值参加运算，然后 i 再加 1。<code>i--</code> 同理，先用后减。</p>
+<p class="lead"><strong class="tag">例题 1</strong>：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> i = <i class="n">5</i>, a;
+a = i++;
+printf(<i class="s">"%d %d\n"</i>, a, i);</code></pre></div>
+<p>输出 <code>5 6</code>：a 拿到的是 i 原来的 5，然后 i 才变成 6。</p>
+<p class="lead"><strong class="tag">例题 2</strong>：<code>while (T--)</code> 让循环正好执行 T 次。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> T = <i class="n">3</i>;
+<i class="k">while</i> (T--) {
+    printf(<i class="s">"go\n"</i>);
+}</code></pre></div>
+<p>输出三行 <code>go</code>。</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>判断时用的 T</th>
+<th>判断后 T 变成</th>
+<th>是否执行循环体</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>2</td>
+<td>是</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1</td>
+<td>是</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>是</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>−1</td>
+<td>否，结束</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>while (T--)</code> 判断的是 T 原来的值：不是 0 就是真，继续循环（<a href="06-conditions.html#s6-1">6.1</a> 节）。</p>
+<h2 id="s10-12" data-t="10.12 getchar：一次读一个字符"><a class="to" href="#s10-12" aria-label="这一节的链接">#</a><span class="no">10.12</span>getchar：一次读一个字符</h2>
+<p class="lead"><strong class="tag">规则</strong>：<code>getchar()</code> 读入下一个字符，任何字符都算（字母、空格、换行……），结果是这个字符的编号；输入已经读完时得到 EOF。</p>
+<p><strong>写法</strong>（读一整行，逐个处理）：</p>
+<div class="code c" data-kind="none"><pre><code><i class="k">int</i> ch;
+<i class="k">while</i> ((ch = getchar()) != <i class="s">'\n'</i> &amp;&amp; ch != EOF) {
+    处理 ch;
+}</code></pre></div>
+<p class="lead"><strong class="tag">解释</strong>：</p>
+<ul>
+<li><code>'\n'</code> 是“换行”这一个字符，和 'A' 一样用单引号括起来（<a href="02-variables-and-output.html#s2-2">2.2</a> 节）。</li>
+<li>执行顺序：先执行括号里的 <code>ch = getchar()</code>，读一个字符存进 ch；整个括号的值就是刚读到的字符，再拿它和 '\n' 比较。读到行尾的换行，或者输入结束，循环就停止。</li>
+<li>ch 声明成 int：EOF 不是普通字符，用 int 才能稳妥地把它和普通字符区分开。有的代码用 char 声明，多数电脑上也能运行，但不保险。</li>
+</ul>
+<p class="lead"><strong class="tag">例题</strong>：输入一行，统计其中大写字母的个数。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> ch, upper = <i class="n">0</i>;
+<i class="k">while</i> ((ch = getchar()) != <i class="s">'\n'</i> &amp;&amp; ch != EOF) {
+    <i class="k">if</i> (ch &gt;= <i class="s">'A'</i> &amp;&amp; ch &lt;= <i class="s">'Z'</i>) {
+        upper++;
+    }
+}
+printf(<i class="s">"%d\n"</i>, upper);</code></pre></div>
+<p>输入 <code>Hello World 2026</code>，输出 <code>2</code>。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：<code>(ch = getchar())</code> 外面的括号不能省。写成 <code>while (ch = getchar() != '\n')</code>，会先算 <code>getchar() != '\n'</code>，ch 存的是比较结果 1 或 0，不是读到的字符。上面的例题这样写，输入同一行会输出 0。</p></div>
+<h2 id="s10-13" data-t="10.13 字符分类：字母、数字、空格、其他"><a class="to" href="#s10-13" aria-label="这一节的链接">#</a><span class="no">10.13</span>字符分类：字母、数字、空格、其他</h2>
+<p class="lead"><strong class="tag">写法</strong>：</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>判断</th>
+<th>写法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>字母</td>
+<td><code>(ch &gt;= 'a' &amp;&amp; ch &lt;= 'z') || (ch &gt;= 'A' &amp;&amp; ch &lt;= 'Z')</code></td>
+</tr>
+<tr class="even">
+<td>数字字符</td>
+<td><code>ch &gt;= '0' &amp;&amp; ch &lt;= '9'</code></td>
+</tr>
+<tr class="odd">
+<td>空格</td>
+<td><code class="n">ch == ' '</code></td>
+</tr>
+<tr class="even">
+<td>回车（换行）</td>
+<td><code class="n">ch == '\n'</code></td>
+</tr>
+</tbody>
+</table></div>
+<p class="lead"><strong class="tag">例题</strong>：输入一行，分别统计字母、数字、空格和其他字符的个数。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> ch, letter = <i class="n">0</i>, digit = <i class="n">0</i>, space = <i class="n">0</i>, other = <i class="n">0</i>;
+<i class="k">while</i> ((ch = getchar()) != <i class="s">'\n'</i> &amp;&amp; ch != EOF) {
+    <i class="k">if</i> ((ch &gt;= <i class="s">'a'</i> &amp;&amp; ch &lt;= <i class="s">'z'</i>) || (ch &gt;= <i class="s">'A'</i> &amp;&amp; ch &lt;= <i class="s">'Z'</i>)) {
+        letter++;
+    } <i class="k">else</i> <i class="k">if</i> (ch &gt;= <i class="s">'0'</i> &amp;&amp; ch &lt;= <i class="s">'9'</i>) {
+        digit++;
+    } <i class="k">else</i> <i class="k">if</i> (ch == <i class="s">' '</i>) {
+        space++;
+    } <i class="k">else</i> {
+        other++;
+    }
+}
+printf(<i class="s">"%d %d %d %d\n"</i>, letter, digit, space, other);</code></pre></div>
+<p>输入 <code>ab 12+c</code>，输出 <code>3 2 1 1</code>。</p>
+<p class="lead"><strong class="tag">注意</strong>：</p>
+<ul>
+<li>'1' 是字符，编号是 49；1 是整数。判断数字字符要和 '0'、'9' 比，不能和 0、9 比。</li>
+<li>不能写成 <code>'a' &lt;= ch &lt;= 'z'</code>（<a href="06-conditions.html#s6-4">6.4</a> 节）：先算 <code>'a' &lt;= ch</code> 得 0 或 1，再拿 0 或 1 和 'z' 比，永远成立。例题这样写，输入 <code>ab 12+c</code> 会输出 <code>7 0 0 0</code>，每个字符都被算成字母。</li>
+</ul>
+<p class="lead"><strong class="tag">读固定个数</strong>：正好读 10 个字符时，写 <code>for (i = 0; i &lt; 10; i++) { ch = getchar(); 分类; }</code>。这时回车也是一个字符 '\n'，会被读进来参与分类。</p>
+<h2 id="s10-14" data-t="10.14 do-while：先做一次，再判断"><a class="to" href="#s10-14" aria-label="这一节的链接">#</a><span class="no">10.14</span>do-while：先做一次，再判断</h2>
+<p class="lead"><strong class="tag">用途</strong>：要先做一次，才知道还要不要继续时用。比如先读一个数，才知道它是不是 0；先猜一次，才知道猜没猜对。</p>
+<p class="lead"><strong class="tag">写法</strong>：</p>
+<div class="code c" data-kind="none"><pre><code><i class="k">do</i> {
+    循环体
+} <i class="k">while</i> (条件);</code></pre></div>
+<p>注意 while 后面有分号。它和 while 循环的区别是：先执行一次循环体再判断，所以循环体至少执行一次。</p>
+<p class="lead"><strong class="tag">例题</strong>：反复读入整数，读到 0 为止（0 也算一个），输出一共读了几个数。</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> x, count = <i class="n">0</i>;
+<i class="k">do</i> {
+    scanf(<i class="s">"%d"</i>, &amp;x);
+    count++;
+} <i class="k">while</i> (x != <i class="n">0</i>);
+printf(<i class="s">"%d\n"</i>, count);</code></pre></div>
+<p>输入 <code>5 3 0</code>，输出 3；只输入 <code>0</code>，输出 1。</p>
+<p>用 while 也能写，但第一次判断时 x 还没读入，只好先给 x 一个不是 0 的初值，才能进入循环：</p>
+<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> x = <i class="n">1</i>, count = <i class="n">0</i>;
+<i class="k">while</i> (x != <i class="n">0</i>) {
+    scanf(<i class="s">"%d"</i>, &amp;x);
+    count++;
+}
+printf(<i class="s">"%d\n"</i>, count);</code></pre></div>
+<p>输入相同时结果也相同。但 x = 1 只是为了凑出第一次判断，用 do-while 就不需要这一步。</p>
+<h2 id="s10-15" data-t="10.15 随机数 rand 和 srand"><a class="to" href="#s10-15" aria-label="这一节的链接">#</a><span class="no">10.15</span>随机数 rand 和 srand</h2>
+<p class="lead"><strong class="tag">规则</strong>：</p>
+<ul>
+<li><code>rand()</code> 得到一个随机的非负整数，使用它要 <code>#include &lt;stdlib.h&gt;</code>。<code>rand() % 100</code> 得 0～99，再加 1 得 1～100。</li>
+<li>计算机的“随机数”其实是按固定规则算出来的一串数。<code>srand(种子)</code> 设定这串数的起点：种子相同，得到的一串数也相同。</li>
+</ul>
+<p class="lead"><strong class="tag">例题</strong>：用种子 6 产生 3 个 1～6 之间的数（掷骰子）。</p>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<i class="p">#include</i> <i class="p">&lt;stdlib.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> i;
+    srand(<i class="n">6</i>);
+    <i class="k">for</i> (i = <i class="n">0</i>; i &lt; <i class="n">3</i>; i++) {
+        printf(<i class="s">"%d "</i>, rand() % <i class="n">6</i> + <i class="n">1</i>);
+    }
+    printf(<i class="s">"\n"</i>);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>在 Linux 上每次运行都输出下面这行（Windows 上得到的数不同，但每次运行也都一样）：</p>
+<div class="code out"><pre><code>4 2 5 </code></pre></div>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：srand 在程序开头调用一次就够了。把 <code>srand(6);</code> 写进 for 循环里，每轮都回到同一串数的开头，上面的程序会输出 <code>4 4 4 </code>。</p></div>
+<p class="lead"><strong class="tag">想让每次运行结果不同</strong>：用当前时间做种子，写 <code>srand(time(NULL));</code>，并在开头加 <code>#include &lt;time.h&gt;</code>。</p>
+<h2 id="s10-16" data-t="10.16 多轮游戏：内层是一局，外层决定是否再来"><a class="to" href="#s10-16" aria-label="这一节的链接">#</a><span class="no">10.16</span>多轮游戏：内层是一局，外层决定是否再来</h2>
+<p class="lead"><strong class="tag">做法</strong>：</p>
+<ol type="1">
+<li>先写好一局：内层 do-while 反复猜，退出条件是“猜对了”或者“次数用完”。</li>
+<li>每局开始时重新出题，次数清零。</li>
+<li>一局结束后询问是否继续，外层 do-while 的条件是回答 Y 或 y。</li>
+</ol>
+<p class="lead"><strong class="tag">例题</strong>：简化版猜数：答案固定是 7，每局最多猜 3 次；每局结束问是否继续。</p>
+<div class="code c long" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> guess, counter;
+<i class="k">char</i> reply;
+<i class="k">do</i> {
+    counter = <i class="n">0</i>;
+    <i class="k">do</i> {
+        printf(<i class="s">"guess:"</i>);
+        scanf(<i class="s">"%d"</i>, &amp;guess);
+        counter++;
+        <i class="k">if</i> (guess &gt; <i class="n">7</i>) {
+            printf(<i class="s">"too high\n"</i>);
+        } <i class="k">else</i> <i class="k">if</i> (guess &lt; <i class="n">7</i>) {
+            printf(<i class="s">"too low\n"</i>);
+        } <i class="k">else</i> {
+            printf(<i class="s">"right, %d times\n"</i>, counter);
+        }
+    } <i class="k">while</i> (guess != <i class="n">7</i> &amp;&amp; counter &lt; <i class="n">3</i>);
+    printf(<i class="s">"again?"</i>);
+    <i class="k">if</i> (scanf(<i class="s">" %c"</i>, &amp;reply) != <i class="n">1</i>) {
+        reply = <i class="s">'N'</i>;
+    }
+} <i class="k">while</i> (reply == <i class="s">'Y'</i> || reply == <i class="s">'y'</i>);
+printf(<i class="s">"over\n"</i>);</code></pre></div>
+<p>输入 <code>5 7 Y 9 8 1 N</code>，输出：</p>
+<div class="code out"><pre><code>guess:too low
+guess:right, 2 times
+again?guess:too high
+guess:too high
+guess:too low
+again?over</code></pre></div>
+<p class="lead"><strong class="tag">解释</strong>：</p>
+<ul>
+<li>内层的 <code>while (guess != 7 &amp;&amp; counter &lt; 3)</code> 写的是“继续猜”的条件：没猜对，并且还有次数。两个只要有一个不成立（猜对了，或者次数用完），内层就结束，这就是做法里说的“猜对了或者次数用完就退出”。</li>
+<li>第一局猜 5、7，第 2 次猜对，内层条件 <code>guess != 7</code> 不成立，内层结束。</li>
+<li>回答 Y，开始第二局：counter 重新从 0 开始，猜 9、8、1 都不对，第 3 次后 <code>counter &lt; 3</code> 不成立，内层结束。</li>
+<li>回答 N，外层结束。</li>
+<li><code>if (scanf(" %c", &amp;reply) != 1)</code>：如果输入已经结束，读不到回答，就当作不继续；否则 reply 的值不确定（<a href="02-variables-and-output.html#s2-3">2.3</a> 节）。</li>
+</ul>
+<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<p>先自己写，写完再点开答案对照。</p>
+<p class="lead ex"><strong class="tag">练习 1</strong>：输入 n，输出 n 行的数字三角形：第 i 行是 1 到 i，数和数之间一个空格，行尾没有空格。输入 <code>4</code>，输出：</p>
+<div class="code out"><pre><code>1
+1 2
+1 2 3
+1 2 3 4</code></pre></div>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> n, i, j;
+    scanf(<i class="s">"%d"</i>, &amp;n);
+    <i class="k">for</i> (i = <i class="n">1</i>; i &lt;= n; i++) {
+        printf(<i class="s">"1"</i>);
+        <i class="k">for</i> (j = <i class="n">2</i>; j &lt;= i; j++) {
+            printf(<i class="s">" %d"</i>, j);
+        }
+        printf(<i class="s">"\n"</i>);
+    }
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>外层管行，内层管一行里的数（<a href="#s10-4">10.4</a> 节）。每行第一个数都是 1，单独输出，后面的数都在前面带一个空格（<a href="#s10-6">10.6</a> 节）。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 2</strong>：笼子里关着鸡和兔，一共 35 个头、94 只脚。鸡和兔各有几只？</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> a, b;
+    <i class="k">for</i> (a = <i class="n">0</i>; a &lt;= <i class="n">35</i>; a++) {
+        b = <i class="n">35</i> - a;
+        <i class="k">if</i> (<i class="n">2</i> * a + <i class="n">4</i> * b == <i class="n">94</i>) {
+            printf(<i class="s">"%d %d\n"</i>, a, b);
+        }
+    }
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>输出 <code>23 12</code>，鸡 23 只，兔 12 只。只需要枚举鸡的只数，兔的只数用总数减出来（<a href="#s10-7">10.7</a> 节）。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 3</strong>：读入若干个整数，一直读到输入结束，输出有多少个数比它前面那个数大。输入 <code>1 3 2 5 8</code>，输出 <code>3</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> x, prev, count = <i class="n">0</i>;
+    <i class="k">if</i> (scanf(<i class="s">"%d"</i>, &amp;prev) == <i class="n">1</i>) {
+        <i class="k">while</i> (scanf(<i class="s">"%d"</i>, &amp;x) == <i class="n">1</i>) {
+            <i class="k">if</i> (x &gt; prev) {
+                count++;
+            }
+            prev = x;
+        }
+    }
+    printf(<i class="s">"%d\n"</i>, count);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>prev 记住前一个数，每轮最后更新。第一个数前面没有数，所以先单独读；什么都没输入时直接输出 0（<a href="#s10-10">10.10</a> 节）。</p>
+</details>
+<p class="lead ex"><strong class="tag">练习 4</strong>：输入一行英文，输出有几个单词。单词之间可能隔着好几个空格，开头和结尾也可能有空格。输入 <code>I  love   C</code>，输出 <code>3</code>。</p>
+<details>
+<summary>参考答案</summary>
+<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> ch, inWord = <i class="n">0</i>, count = <i class="n">0</i>;
+    <i class="k">while</i> ((ch = getchar()) != <i class="s">'\n'</i> &amp;&amp; ch != EOF) {
+        <i class="k">if</i> (ch == <i class="s">' '</i>) {
+            inWord = <i class="n">0</i>;
+        } <i class="k">else</i> <i class="k">if</i> (inWord == <i class="n">0</i>) {
+            inWord = <i class="n">1</i>;
+            count++;
+        }
+    }
+    printf(<i class="s">"%d\n"</i>, count);
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div>
+<p>不能数空格，因为空格的个数不固定。inWord 表示“现在是不是在单词里面”：从空格走进一个单词的那一刻，才加 1（<a href="#s10-12">10.12</a> 节）。</p>
+</details>
+<div class="finish"><button type="button" data-ch="10" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="09-solving-a-problem.html"><span>上一章</span>第 9 章 怎样把一道题写成程序</a><a rel="next" href="11-functions.html"><span>下一章</span>第 11 章 函数</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s10-1">10.1 break：提前结束循环（素数判断）</a></li><li><a href="#s10-2">10.2 continue：跳过本轮剩下的语句</a></li><li><a href="#s10-3">10.3 辗转相除：最大公约数和最小公倍数</a></li><li><a href="#s10-4">10.4 嵌套循环：外层走一步，内层走完一整圈</a></li><li><a href="#s10-5">10.5 内层要用的量，在外层每轮开头重新赋初值</a></li><li><a href="#s10-6">10.6 输出“1,2,3”：第一项单独输出</a></li><li><a href="#s10-7">10.7 多层枚举：内层范围由外层决定，最后一个量直接算</a></li><li><a href="#s10-8">10.8 找到就全部结束：return 0</a></li><li><a href="#s10-9">10.9 最优值和方案一起保存</a></li><li><a href="#s10-10">10.10 scanf 的返回值；一直读到输入结束（EOF）</a></li><li><a href="#s10-11">10.11 写在式子里的 i++、T--：先用后改</a></li><li><a href="#s10-12">10.12 getchar：一次读一个字符</a></li><li><a href="#s10-13">10.13 字符分类：字母、数字、空格、其他</a></li><li><a href="#s10-14">10.14 do-while：先做一次，再判断</a></li><li><a href="#s10-15">10.15 随机数 rand 和 srand</a></li><li><a href="#s10-16">10.16 多轮游戏：内层是一局，外层决定是否再来</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?e313a22c"></script>
+<script src="../site.js?e313a22c"></script>
+</body>
+</html>

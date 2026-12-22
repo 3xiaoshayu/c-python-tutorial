@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "dependencies": {
+    "@expo-google-fonts/long-cang": "0.4.1",
+    "@expo-google-fonts/noto-sans-sc": "0.4.4",
+    "@expo-google-fonts/noto-serif-sc": "0.4.4",
+    "@fontsource/caveat": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/long-cang": "5.3.1",
+    "@fontsource/noto-serif-sc": "5.3.2",
+    "pyodide": "0.29.5"
+  }
+}
