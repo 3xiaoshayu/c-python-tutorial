@@ -1,0 +1,27 @@
+name: 内容有错，或者看不懂
+description: 代码、结果、说明哪里不对，或者哪一节没看明白
+body:
+  - type: input
+    id: where
+    attributes:
+      label: 哪一节
+      description: 写到第几节最好，比如“C 6.4 节”“Python 第 5 节”。
+    validations:
+      required: true
+  - type: textarea
+    id: see
+    attributes:
+      label: 你看到的是什么
+      description: 哪句话、哪行代码不对，或者卡在哪里。代码和报错可以直接粘进来。
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: 你觉得应该是什么
+      description: 不确定就空着。
+  - type: input
+    id: env
+    attributes:
+      label: 用什么运行的
+      description: 和运行结果有关才需要填，比如“Dev-C++ 5.11”“Python 3.12”。
