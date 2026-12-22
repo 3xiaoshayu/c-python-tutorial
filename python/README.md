@@ -12,6 +12,13 @@
 
 <br clear="right">
 
+<p>
+<a href="#p2"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="../assets/python/top-dark.svg">
+<img src="../assets/python/top.svg" width="100%" alt="红笔批改：Python 里 &quot;3&quot; + &quot;4&quot; 得 34，带引号的是文字，只会拼起来；先用 int 转成整数再加，才得 7。见第 2 节">
+</picture></a>
+</p>
+
 ## 目录
 
 <table>
