@@ -1,3 +1,5 @@
+<a href="#p1"><img src="../assets/cover-python.png" align="right" width="230" alt="Python 基础速查手册的封面"></a>
+
 # Python 基础速查手册
 
 一份可以从头读、也可以随手查的 Python 基础语法手册。适合学过一遍、想理清重点的人，也适合写代码时忘了写法来查。看不懂报错，查[附录 C](#pc)；学完想检验一下，做[附录 D](#pd) 的 12 道题。
@@ -6,17 +8,21 @@
 
 **怎么运行这些代码**：到 [python.org](https://www.python.org/) 下载安装 Python 3，打开自带的 IDLE，新建文件，粘贴代码，保存成 `.py` 结尾，按 F5 运行。习惯命令行的，写 `python 文件名.py`（macOS、Linux 上写 `python3`）。
 
+**离线看或打印**：下载 [PDF 版](../pdf/python-handbook.pdf)。
+
+<br clear="right">
+
 ## 目录
 
-| 基础 | 流程控制 | 数据和函数 | 工具和套用 | 附录 |
-| --- | --- | --- | --- | --- |
-| [1 输出 print()](#p1) | [8 条件判断](#p8) | [12 列表](#p12) | [18 random 模块](#p18) | [A 常用写法汇总](#pa) |
-| [2 输入 input()](#p2) | [9 for 循环和 range](#p9) | [13 元组](#p13) | [19 math 模块](#p19) | [B 输出格式检查](#pb) |
-| [3 变量与赋值](#p3) | [10 while 循环](#p10) | [14 三种序列对比](#p14) | [20 累加、累乘、计数](#p20) | [C 报错对照表](#pc) |
-| [4 数据类型与转换](#p4) | [11 嵌套循环](#p11) | [15 字典](#p15) | [21 min / max、break、for-else](#p21) | [D 自测 12 题](#pd) |
-| [5 运算符](#p5) |  | [16 函数](#p16) |  | [E 学习顺序建议](#pe) |
-| [6 字符串](#p6) |  | [17 返回多个值](#p17) |  |  |
-| [7 f-string 格式化](#p7) |  |  |  |  |
+<table>
+<tr><th width="25%">基础</th><th width="25%">流程控制</th><th width="25%">数据和函数</th><th width="25%">工具和附录</th></tr>
+<tr valign="top">
+<td><a href="#p1">1 输出 print()</a><br><a href="#p2">2 输入 input()</a><br><a href="#p3">3 变量与赋值</a><br><a href="#p4">4 数据类型与转换</a><br><a href="#p5">5 运算符</a><br><a href="#p6">6 字符串</a><br><a href="#p7">7 f-string 格式化</a></td>
+<td><a href="#p8">8 条件判断 if / elif / else</a><br><a href="#p9">9 for 循环和 range</a><br><a href="#p10">10 while 循环</a><br><a href="#p11">11 嵌套循环</a></td>
+<td><a href="#p12">12 列表 list</a><br><a href="#p13">13 元组 tuple</a><br><a href="#p14">14 三种序列对比：列表、元组、字符串</a><br><a href="#p15">15 字典 dict</a><br><a href="#p16">16 函数</a><br><a href="#p17">17 返回多个值</a></td>
+<td><a href="#p18">18 random 模块</a><br><a href="#p19">19 math 模块</a><br><a href="#p20">20 累加、累乘、计数</a><br><a href="#p21">21 min / max、break、for-else</a><br><a href="#pa">附录 A 常用写法汇总</a><br><a href="#pb">附录 B 输出格式检查</a><br><a href="#pc">附录 C 报错对照表</a><br><a href="#pd">附录 D 自测 12 题</a><br><a href="#pe">附录 E 学习顺序建议</a></td>
+</tr>
+</table>
 
 ## <a id="p1"></a>1 输出 print()
 

@@ -1,8 +1,15 @@
+<a href="00-getting-started.md"><img src="../assets/cover-c.png" align="right" width="230" alt="C 语言入门教程的封面"></a>
+
 # C 语言入门教程
 
 写给没学过编程的人。20 章、143 个小节，从第一行代码讲到指针和结构体。每节只讲一件事，配一道小例题；每章末尾有练习，一共 57 道，都带答案。
 
-第一次来，先看 [开始之前](00-getting-started.md)：怎么读、怎么编译运行、结果不对时怎么查。
+- **第一次来**：先看 [开始之前](00-getting-started.md)，讲怎么读、怎么编译运行、结果不对时怎么查。
+- **看不懂报错**：到 [附录 B](appendix-errors.md) 按报错原文查。
+- **忘了写法**：翻 [附录 A 速查表](appendix-cheatsheet.md)。
+- **离线看或打印**：下载 [PDF 版](../pdf/c-tutorial.pdf)。
+
+<br clear="right">
 
 ## 第一部分 基础：从第一行代码到循环
 

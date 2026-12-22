@@ -1,38 +1,66 @@
-# C / Python 入门教程
+<p align="center">
+  <img src="assets/banner.png" width="880" alt="C / Python 入门教程。一节只讲一件事，写错了会怎样也写给你看。例如在 C 语言里，1 / 2 得 0，因为两个整数相除，小数就没了；改成 1.0 / 2 才得 0.5。">
+</p>
 
-给零基础同学的中文编程入门资料：C 语言从第一行代码讲到指针和结构体，Python 是一份随手可查的基础语法手册。
+给零基础同学写的中文编程入门资料，在线就能读，也可以下载 PDF。除了写法和例子，还会写明**写错了会看到什么**：输出变成什么样，编译器报哪一句错。真遇到的时候，你能自己认出来。
 
-| 教程 | 适合谁 | 内容 | 下载 |
+## 选一本开始
+
+<p align="center">
+  <a href="c/README.md"><img src="assets/cover-c.png" width="41%" alt="C 语言入门教程的封面，点击打开目录"></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="python/README.md"><img src="assets/cover-python.png" width="41%" alt="Python 基础速查手册的封面，点击打开手册"></a>
+</p>
+
+- **没学过编程**，读 [C 语言入门教程](c/README.md)，从第一行代码讲到指针和结构体。[现在开始读](c/00-getting-started.md)，或者下载 [PDF](pdf/c-tutorial.pdf)（178 页）。
+- **学过一点 Python**，用 [Python 基础速查手册](python/README.md) 理清重点，每个知识点都讲写法、用法和易错。[现在开始读](python/README.md#p1)，或者下载 [PDF](pdf/python-handbook.pdf)（27 页）。
+- **程序报错看不懂**，把报错里的英文拿到 [C 报错对照表](c/appendix-errors.md)或 [Python 报错对照表](python/README.md#pc)里找，就知道多半错在哪、该看第几节。
+
+## 你以为的，和实际的
+
+| 代码 | 以为 | 实际 | 为什么 |
 | --- | --- | --- | --- |
-| [C 语言入门教程](c/README.md) | 没学过编程，想从头学 C | 20 章 143 节，57 道练习带答案 | [PDF](pdf/c-tutorial.pdf) |
-| [Python 基础速查手册](python/README.md) | 学过一点 Python，想理清重点、随时查写法 | 21 个知识点，12 道自测题带答案 | [PDF](pdf/python-handbook.pdf) |
+| C　`100 <= n <= 999` | n 是三位数才成立 | **永远成立** | [6.4 节](c/06-conditions.md#s6-4) |
+| C　`100000 * 100000` | 10000000000 | **1410065408** | [4.5 节](c/04-arithmetic.md#s4-5) |
+| C　读完数字，再用 `%c` 读字母 | 读到字母 | **读到回车** | [3.4 节](c/03-input.md#s3-4) |
+| Python　`48 / 2` | 24 | **24.0** | [第 5 节](python/README.md#p5) |
+| Python　`round(2.5)` | 3 | **2** | [第 4 节](python/README.md#p4) |
+| Python　`lst = lst.append(10)` | 列表里多了个 10 | **lst 变成 None** | [第 12 节](python/README.md#p12) |
 
-## 特点
+这样的地方，教程里都单独标成“易错”。
 
-- **一节只讲一件事。** 每节一个小知识，配一段很短的代码，看完马上能自己敲。
-- **写明错了会怎样。** 常见的错误写法会输出什么、编译器会报什么错，都写出来，遇到了能认得。
-- **报错能反查。** 看到一条报错，到对照表里找到它，就知道多半错在哪、该看第几节（[C](c/appendix-errors.md)、[Python](python/README.md#pc)）。
-- **有练习，有答案。** C 每章末尾都有练习，先自己写，再点开答案对照。
-- **代码都运行过。** 例题和练习答案都实际编译运行，和文中写的结果逐一核对（C 用 gcc 14，Python 用 3.13）。
+## 翻开看看
 
-## 看一个例子
+<p align="center">
+  <img src="assets/preview.png" width="880" alt="三张内页：C 教程的 4.2 节、C 的报错对照表、Python 手册的字典一节">
+</p>
 
-华氏 98.6 度换算成摄氏度，三种写法只差一点点：
+例题和练习答案都实际编译运行过，和文中写的结果逐一核对（C 用 gcc 14，Python 用 3.13）。练习的答案默认折叠，先自己写，再点开对照。
 
-```c
-double f = 98.6;
-printf("%.2f\n", 5 / 9 * (f - 32));      /* 输出 0.00  */
-printf("%.2f\n", (f - 32) * 5 / 9);      /* 输出 37.00 */
-printf("%.2f\n", 5.0 / 9 * (f - 32));    /* 输出 37.00 */
-```
+## 全部目录
 
-第一种为什么是 0？因为先算 `5 / 9`，两个整数相除，小数部分直接舍去，得 0，0 乘任何数都是 0。完整讲解见 [4.2 节](c/04-arithmetic.md#s4-2)。
+**C 语言入门教程**
 
-## 怎么用
+<table>
+<tr><th width="33%">第一部分　基础</th><th width="33%">第二部分　进阶</th><th width="33%">第三部分　指针和结构体</th></tr>
+<tr valign="top">
+<td><a href="c/01-program-structure.md">1　程序的骨架</a><br><a href="c/02-variables-and-output.md">2　变量与输出</a><br><a href="c/03-input.md">3　输入</a><br><a href="c/04-arithmetic.md">4　算术运算</a><br><a href="c/05-digits-math-chars.md">5　拆数位、数学函数和字符</a><br><a href="c/06-conditions.md">6　条件判断</a><br><a href="c/07-switch.md">7　switch</a><br><a href="c/08-loops.md">8　循环</a><br><a href="c/09-solving-a-problem.md">9　怎样把一道题写成程序</a></td>
+<td><a href="c/10-more-loops.md">10　循环进阶</a><br><a href="c/11-functions.md">11　函数</a><br><a href="c/12-recursion.md">12　递归</a><br><a href="c/13-arrays.md">13　一维数组</a><br><a href="c/14-strings.md">14　字符串</a><br><a href="c/15-2d-arrays.md">15　二维数组</a></td>
+<td><a href="c/16-pointers.md">16　指针基础</a><br><a href="c/17-pointer-parameters.md">17　指针作函数参数</a><br><a href="c/18-pointers-and-arrays.md">18　指针与数组</a><br><a href="c/19-sizeof-and-2d-pointers.md">19　sizeof 与二维数组的指针</a><br><a href="c/20-structs.md">20　结构体</a><br><br><a href="c/appendix-cheatsheet.md">附录 A　速查表</a><br><a href="c/appendix-errors.md">附录 B　报错对照表</a></td>
+</tr>
+</table>
 
-- **零基础学 C**：从[开始之前](c/00-getting-started.md)看起，按章往下读。小节是按顺序排好的，不会遇到没讲过的写法。例题自己敲一遍，再做章末的练习。
-- **只想查某个写法**：C 看[速查表](c/appendix-cheatsheet.md)，Python 直接看[手册目录](python/README.md#目录)。
-- **离线看或打印**：下载上面的 PDF。
+**Python 基础速查手册**
+
+<table>
+<tr><th width="25%">基础</th><th width="25%">流程控制</th><th width="25%">数据和函数</th><th width="25%">工具和附录</th></tr>
+<tr valign="top">
+<td><a href="python/README.md#p1">1 输出 print()</a><br><a href="python/README.md#p2">2 输入 input()</a><br><a href="python/README.md#p3">3 变量与赋值</a><br><a href="python/README.md#p4">4 数据类型与转换</a><br><a href="python/README.md#p5">5 运算符</a><br><a href="python/README.md#p6">6 字符串</a><br><a href="python/README.md#p7">7 f-string 格式化</a></td>
+<td><a href="python/README.md#p8">8 条件判断 if / elif / else</a><br><a href="python/README.md#p9">9 for 循环和 range</a><br><a href="python/README.md#p10">10 while 循环</a><br><a href="python/README.md#p11">11 嵌套循环</a></td>
+<td><a href="python/README.md#p12">12 列表 list</a><br><a href="python/README.md#p13">13 元组 tuple</a><br><a href="python/README.md#p14">14 三种序列对比：列表、元组、字符串</a><br><a href="python/README.md#p15">15 字典 dict</a><br><a href="python/README.md#p16">16 函数</a><br><a href="python/README.md#p17">17 返回多个值</a></td>
+<td><a href="python/README.md#p18">18 random 模块</a><br><a href="python/README.md#p19">19 math 模块</a><br><a href="python/README.md#p20">20 累加、累乘、计数</a><br><a href="python/README.md#p21">21 min / max、break、for-else</a><br><a href="python/README.md#pa">附录 A 常用写法汇总</a><br><a href="python/README.md#pb">附录 B 输出格式检查</a><br><a href="python/README.md#pc">附录 C 报错对照表</a><br><a href="python/README.md#pd">附录 D 自测 12 题</a><br><a href="python/README.md#pe">附录 E 学习顺序建议</a></td>
+</tr>
+</table>
 
 ## 学到什么程度
 
@@ -46,5 +74,3 @@ printf("%.2f\n", 5.0 / 9 * (f - 32));    /* 输出 37.00 */
 ## 许可证
 
 教程内容采用 [CC BY-NC-SA 4.0](LICENSE.md)：可以转发和修改，但要注明出处、不能用于商业用途，修改后的版本也要用同样的许可证发布。例题里的代码可以随意用在自己的程序里。
-
-如果对你有帮助，点个 Star，让更多人看到。
