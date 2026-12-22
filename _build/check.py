@@ -22,7 +22,7 @@ for f in sorted(glob.glob(REPO + '/c/*.md')) + [REPO + '/python/README.md']:
     page = squeeze(a.get_text())
     for p in B.pandoc(re.sub(r'```.*?```', '', md, flags=re.S)).split('\n'):
         t = BeautifulSoup(p, 'lxml').get_text().strip()
-        if not t or 'picture' in p or t.startswith(('本章内容：', '每章开头都有一张这样的图', '←', '离线看或打印')): continue
+        if not t or 'picture' in p or t.startswith(('本章内容：', '每章开头都有一张这样的图', '←', '离线看或打印', '想边看边运行')): continue
         lines += 1
         if squeeze(t) not in page and not re.match(r'(?:目录|C 语言|上一|下一|回到)', t): miss.append((u, t[:60]))
 say(not miss, f'{lines} lines and {codes} code blocks are the same as in the Markdown {miss[:8]}')

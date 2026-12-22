@@ -75,7 +75,7 @@ article{min-width:0}
 h1{font-size:clamp(32px,4.6vw,46px);margin:18px 0 26px;line-height:1.25}
 h1 small{display:block;font-size:.44em;color:var(--dye);margin-bottom:4px}
 article h2{font-size:25px;margin:58px 0 18px;scroll-margin-top:22px;position:relative}
-article h2 .no{color:var(--dye);margin-right:.35em;font-variant-numeric:tabular-nums}
+article h2 .no{color:var(--dye);margin-right:.1em;font-variant-numeric:tabular-nums}
 article h2 .to{position:absolute;right:100%;top:0;padding:0 .4em 0 1em;color:var(--line);text-decoration:none;opacity:0;font-family:var(--mono);font-weight:500}
 article h2:hover .to,article h2 .to:focus-visible{opacity:1}
 article h3{font-size:20px;margin:36px 0 12px}
@@ -85,7 +85,7 @@ article li{margin:.35em 0}
 article li::marker{color:var(--dye)}
 .tag{color:var(--dye)}
 .tag.hand{color:var(--red)}
-code{font-family:var(--mono);font-size:.9em;font-weight:500;background:var(--code);padding:.12em .34em;white-space:break-spaces;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+code{font-family:var(--mono);font-size:.9em;font-weight:500;background:var(--code);padding:.12em .34em;white-space:pre-wrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .trap{border-left:3px solid var(--red);padding:3px 0 3px 20px;margin:26px 0 26px -3px}
 .trap>:last-child{margin-bottom:0}
 .hot{font-family:var(--hand);color:var(--red);font-size:1.75em;line-height:0;margin-right:.28em;vertical-align:-.1em}
@@ -124,7 +124,8 @@ code{font-family:var(--mono);font-size:.9em;font-weight:500;background:var(--cod
 table{border-collapse:collapse;font-size:16px;line-height:1.7;min-width:min(100%,24rem)}
 th,td{border:1px solid var(--line);padding:7px 13px;text-align:left;vertical-align:top}
 th{background:var(--code);font-weight:700;white-space:nowrap}
-td code.n{white-space:nowrap}
+code.n{white-space:pre}
+@media (min-width:721px){code.m{white-space:pre}}
 details{margin:0 0 1.4em}
 summary{cursor:pointer;color:var(--dye);font-weight:700;padding:3px 0;width:max-content;max-width:100%}
 summary::marker{color:var(--line)}

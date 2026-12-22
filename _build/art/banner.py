@@ -61,5 +61,13 @@ def banner(pal, animate=True, w=W, h=H, sign=False):
     return s.out(ALT)
 
 
+def button(fill, ink, text='打开网站', w=208, h=54, size=25):
+    """the link to the website, drawn with the same type as the banner"""
+    x = (w - width(SERIF9, text, size, 1.2) + 1.2) / 2; d, _ = line(SERIF9, text, x, h / 2 + size * .36, size, 1.2)
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img"><title>{text}</title><path fill="{fill}" d="M0 0h{w}v{h}h-{w}z"/><path fill="{ink}" d="{d}"/></svg>\n'
+
+
 if __name__ == '__main__':
-    for pal, suf in (('light', ''), ('dark', '-dark')): open(f'{os.path.abspath(sys.argv[1])}/assets/banner{suf}.svg', 'w').write(banner(pal))
+    out = os.path.abspath(sys.argv[1]) + '/assets/'
+    for pal, suf in (('light', ''), ('dark', '-dark')): open(f'{out}banner{suf}.svg', 'w').write(banner(pal))
+    open(out + 'open.svg', 'w').write(button('#17503c', '#ffffff')); open(out + 'open-dark.svg', 'w').write(button('#bfe3cd', '#17251f'))

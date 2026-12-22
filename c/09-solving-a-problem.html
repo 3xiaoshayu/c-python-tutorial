@@ -11,12 +11,12 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<link rel="stylesheet" href="../site.css?e313a22c">
+<link rel="stylesheet" href="../site.css?536695d5">
 </head>
 <body class="book" data-page="c/09-solving-a-problem.html">
 <a class="skip" href="#main">跳到正文</a>
 <aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" aria-current=page data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 9 章</small>怎样把一道题写成程序</h1><a class="pic" style="display:block" href="#s9-1"><img class="day" src="../img/09.svg" width="880" height="262" alt="老师圈题目：输入正整数 n，输出 1～n 中所有能同时被 3 和 5 整除的数。先圈出读入什么、重复什么、判断什么、输出什么。见 9.1 节"><img class="night" src="../img/09-dark.svg" width="880" height="262" alt=""></a>
-<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s9-1">9.1 动手前先问四个问题</a></li><li><a href="#s9-2">9.2 综合练习：统计成绩</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s9-1" data-t="9.1 动手前先问四个问题"><a class="to" href="#s9-1" aria-label="这一节的链接">#</a><span class="no">9.1</span>动手前先问四个问题</h2>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s9-1">9.1 动手前先问四个问题</a></li><li><a href="#s9-2">9.2 综合练习：统计成绩</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s9-1" data-t="9.1 动手前先问四个问题"><span class="no">9.1</span> 动手前先问四个问题<a class="to" href="#s9-1" aria-label="本节链接">#</a></h2>
 <p>看到一道题，先按顺序回答四个问题，每个问题都对应前面的几节：</p>
 <ol type="1">
 <li><strong>读入什么？</strong> 有几个数据、什么类型、用什么格式读？对应第 3 章。</li>
@@ -24,7 +24,7 @@
 <li><strong>判断什么？</strong> 每次要检查什么条件？有几种情况？对应第 6、7 章。</li>
 <li><strong>输出什么、有什么特殊情况？</strong> 按要求的格式输出；想一想 0、负数、一个都没有、并列（几个数一样大时取哪一个）这些情况。对应 <a href="02-variables-and-output.html#s2-4">2.4</a>、<a href="02-variables-and-output.html#s2-5">2.5</a>、<a href="08-loops.html#s8-6">8.6</a>、<a href="08-loops.html#s8-7">8.7</a> 节。</li>
 </ol>
-<p class="lead"><strong class="tag">示范</strong>：输入正整数 n，输出 1～n 中所有能同时被 3 和 5 整除的数，每个占一行。n 不在 1～1000 时输出 <code>Invalid</code>；一个都没有时输出 <code>None</code>。</p>
+<p class="lead"><strong class="tag">示范</strong>：输入正整数 n，输出 1～n 中所有能同时被 3 和 5 整除的数，每个占一行。n 不在 1～1000 时输出 <code class="n">Invalid</code>；一个都没有时输出 <code class="n">None</code>。</p>
 <ol type="1">
 <li>读入：一个整数 n（<a href="03-input.html#s3-1">3.1</a> 节）。</li>
 <li>重复：从 1 逐个试到 n（<a href="08-loops.html#s8-2">8.2</a>、<a href="08-loops.html#s8-11">8.11</a> 节）。</li>
@@ -52,8 +52,8 @@
     }
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输入 30 输出 15 和 30（各占一行）；输入 10 输出 None；输入 2000 输出 <code>Invalid</code>。</p>
-<h2 id="s9-2" data-t="9.2 综合练习：统计成绩"><a class="to" href="#s9-2" aria-label="这一节的链接">#</a><span class="no">9.2</span>综合练习：统计成绩</h2>
+<p>输入 30 输出 15 和 30（各占一行）；输入 10 输出 None；输入 2000 输出 <code class="n">Invalid</code>。</p>
+<h2 id="s9-2" data-t="9.2 综合练习：统计成绩"><span class="no">9.2</span> 综合练习：统计成绩<a class="to" href="#s9-2" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">要求</strong>：输入人数 n，再输入 n 个整数成绩（0～100）。输出最高分、最低分、平均分（保留 1 位小数）和及格（≥ 60）人数，用空格隔开。n ≤ 0 时只输出 No data。</p>
 <p>先自己按上一节的四个问题拆，再看下面的拆法：</p>
 <ol type="1">
@@ -94,12 +94,12 @@
     printf(<i class="s">"%d %d %.1f %d\n"</i>, max, min, (<i class="k">double</i>)sum / n, pass);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输入 <code>5</code> 和 <code>77 54 92 73 60</code>，输出 <code>92 54 71.2 4</code>。</p>
+<p>输入 <code class="n">5</code> 和 <code class="m">77 54 92 73 60</code>，输出 <code class="n">92 54 71.2 4</code>。</p>
 <p class="lead"><strong class="tag">注意</strong>：第一个成绩也要算进总和、也要判断是否及格。</p>
-<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<h2 id="exercises" data-t="本章练习">本章练习<a class="to" href="#exercises" aria-label="本节链接">#</a></h2>
 <p>先自己写，写完再点开答案对照。</p>
 <p class="lead ex"><strong class="tag">练习 1</strong>：步数统计：输入天数 n（n ≥ 1）和这 n 天每天的步数。输出总步数、达标的天数（8000 步及以上算达标），以及最长连续达标了几天，用空格隔开。先按 <a href="#s9-1">9.1</a> 节的四个问题拆一遍，再动手写。</p>
-<p>输入 <code>7</code> 和 <code>9000 8500 3000 8000 12000 8100 500</code>，输出 <code>49100 5 3</code>。</p>
+<p>输入 <code class="n">7</code> 和 <code>9000 8500 3000 8000 12000 8100 500</code>，输出 <code class="n">49100 5 3</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -125,8 +125,8 @@
 }</code></pre></div>
 <p>难点是“最长连续”。run 记录到今天为止已经连续达标几天：达标就加 1，不达标就清零。best 记录 run 出现过的最大值。总步数和达标天数用 <a href="08-loops.html#s8-4">8.4</a> 节的累加和计数。</p>
 </details>
-<div class="finish"><button type="button" data-ch="09" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="08-loops.html"><span>上一章</span>第 8 章 循环</a><a rel="next" href="10-more-loops.html"><span>下一章</span>第 10 章 循环进阶</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s9-1">9.1 动手前先问四个问题</a></li><li><a href="#s9-2">9.2 综合练习：统计成绩</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
-<script src="../data.js?e313a22c"></script>
-<script src="../site.js?e313a22c"></script>
+<div class="finish"><button type="button" data-ch="09" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="08-loops.html"><span>上一章</span>第 8 章 循环</a><a rel="next" href="10-more-loops.html"><span>下一章</span>第 10 章 循环进阶</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s9-1">9.1 动手前先问四个问题</a></li><li><a href="#s9-2">9.2 综合练习：统计成绩</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，在 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues/new?template=error.yml&amp;where=C%20%E7%AC%AC%209%20%E7%AB%A0%20%E6%80%8E%E6%A0%B7%E6%8A%8A%E4%B8%80%E9%81%93%E9%A2%98%E5%86%99%E6%88%90%E7%A8%8B%E5%BA%8F">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?536695d5"></script>
+<script src="../site.js?536695d5"></script>
 </body>
 </html>

@@ -11,12 +11,12 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<link rel="stylesheet" href="../site.css?e313a22c">
+<link rel="stylesheet" href="../site.css?536695d5">
 </head>
 <body class="book" data-page="c/01-program-structure.html">
 <a class="skip" href="#main">跳到正文</a>
 <aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" aria-current=page data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 1 章</small>程序的骨架</h1><div data-fix="01"><noscript><p>想输出 Hi，拼写都对，编译却报错。写成 <code>printf(&quot;Hi\n&quot;)</code> 不对。printf(&quot;Hi\n&quot;) 末尾少了分号，编译报错；补上英文分号。</p></noscript></div>
-<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s1-1">1.1 最小的完整程序</a></li><li><a href="#s1-2">1.2 语句、空白、大小写和注释</a></li><li><a href="#s1-3">1.3 动手须知：半角符号、分号和编译报错</a></li><li><a href="#s1-4">1.4 printf 不会自动换行</a></li><li><a href="#s1-5">1.5 转义字符和 %%</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s1-1" data-t="1.1 最小的完整程序"><a class="to" href="#s1-1" aria-label="这一节的链接">#</a><span class="no">1.1</span>最小的完整程序</h2>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s1-1">1.1 最小的完整程序</a></li><li><a href="#s1-2">1.2 语句、空白、大小写和注释</a></li><li><a href="#s1-3">1.3 动手须知：半角符号、分号和编译报错</a></li><li><a href="#s1-4">1.4 printf 不会自动换行</a></li><li><a href="#s1-5">1.5 转义字符和 %%</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s1-1" data-t="1.1 最小的完整程序"><span class="no">1.1</span> 最小的完整程序<a class="to" href="#s1-1" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">用途</strong>：每个 C 程序都从这个骨架开始。</p>
 <p class="lead"><strong class="tag">例题</strong>：在屏幕上输出一行 Hello, World!</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -25,22 +25,22 @@
     printf(<i class="s">"Hello, World!\n"</i>);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输出 <code>Hello, World!</code>。</p>
+<p>输出 <code class="m">Hello, World!</code>。</p>
 <p>逐行解释：</p>
 <ul>
-<li><code>#include &lt;stdio.h&gt;</code>：stdio.h 是“标准输入输出”函数的说明文件，叫头文件。写上这一行，程序才能使用输出函数 printf 和输入函数 scanf。以 # 开头的这种行，末尾不加分号。</li>
-<li><code>int main(void)</code>：main 叫主函数。程序从 main 的左花括号开始执行，执行到 <code>return 0;</code> 结束。函数就是一段有名字、可以执行的代码。main 前面的 int 表示 main 结束时交回一个整数；括号里的 void 表示 main 不需要接收数据。写成 <code>int main()</code> 效果相同。</li>
-<li><code>{ }</code>：花括号把属于 main 的语句括在一起。</li>
-<li><code>printf("Hello, World!\n");</code>：printf 把双引号里的内容输出到屏幕。函数名后面的圆括号里放交给这个函数的东西，这里交给 printf 的是一个字符串（用双引号括起来的一串字符）。<code>\n</code> 表示换行，它本身不会显示出来。</li>
-<li><code>return 0;</code>：main 到这里结束，交回 0，表示程序正常结束。</li>
+<li><code class="m">#include &lt;stdio.h&gt;</code>：stdio.h 是“标准输入输出”函数的说明文件，叫头文件。写上这一行，程序才能使用输出函数 printf 和输入函数 scanf。以 # 开头的这种行，末尾不加分号。</li>
+<li><code class="m">int main(void)</code>：main 叫主函数。程序从 main 的左花括号开始执行，执行到 <code class="n">return 0;</code> 结束。函数就是一段有名字、可以执行的代码。main 前面的 int 表示 main 结束时交回一个整数；括号里的 void 表示 main 不需要接收数据。写成 <code class="n">int main()</code> 效果相同。</li>
+<li><code class="n">{ }</code>：花括号把属于 main 的语句括在一起。</li>
+<li><code>printf("Hello, World!\n");</code>：printf 把双引号里的内容输出到屏幕。函数名后面的圆括号里放交给这个函数的东西，这里交给 printf 的是一个字符串（用双引号括起来的一串字符）。<code class="n">\n</code> 表示换行，它本身不会显示出来。</li>
+<li><code class="n">return 0;</code>：main 到这里结束，交回 0，表示程序正常结束。</li>
 </ul>
-<h2 id="s1-2" data-t="1.2 语句、空白、大小写和注释"><a class="to" href="#s1-2" aria-label="这一节的链接">#</a><span class="no">1.2</span>语句、空白、大小写和注释</h2>
+<h2 id="s1-2" data-t="1.2 语句、空白、大小写和注释"><span class="no">1.2</span> 语句、空白、大小写和注释<a class="to" href="#s1-2" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">用途</strong>：看懂一段 C 代码由哪些部分组成，知道哪些地方怎么写都行，哪些地方一个字符都不能错。</p>
 <ul>
-<li><strong>语句</strong>：一条语句就是一个完整的操作，比如一次输出、一次赋值，末尾用分号 <code>;</code> 结束。单独一个分号也算一条语句，叫空语句，什么都不做。</li>
+<li><strong>语句</strong>：一条语句就是一个完整的操作，比如一次输出、一次赋值，末尾用分号 <code class="n">;</code> 结束。单独一个分号也算一条语句，叫空语句，什么都不做。</li>
 <li><strong>空白</strong>：空格、空行和缩进只是为了好看，不影响运行。左花括号可以放在行尾，也可以单独占一行，两种写法都很常见。一条很长的语句可以在逗号或运算符后面换行接着写，分号才表示这条语句结束；但双引号里的字符串不能拆成两行。</li>
 <li><strong>大小写</strong>：C 区分大小写，printf 不能写成 Printf，main 不能写成 Main。</li>
-<li><strong>注释</strong>：写给人看的说明，运行时被忽略。<code>//</code> 到行尾是注释；<code>/*</code> 和 <code>*/</code> 之间也是注释，可以跨多行。</li>
+<li><strong>注释</strong>：写给人看的说明，运行时被忽略。<code class="n">//</code> 到行尾是注释；<code class="n">/*</code> 和 <code class="n">*/</code> 之间也是注释，可以跨多行。</li>
 </ul>
 <p class="lead"><strong class="tag">例题</strong>：左花括号单独占一行，再加两处注释，看运行结果会不会变。</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -51,19 +51,19 @@
     printf(<i class="s">"Hello\n"</i>);    <i class="c">/* 这也是注释 */</i>
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输出 <code>Hello</code>。排版变了、多了注释，运行结果和不加时一样。</p>
+<p>输出 <code class="n">Hello</code>。排版变了、多了注释，运行结果和不加时一样。</p>
 <p>看别人的代码时，还会遇到这几种写法：</p>
 <ul>
-<li>老代码写 <code>main()</code>，前面没有 int。这是旧写法：较早的 gcc 只给警告，gcc 14 及以后的版本会直接报错（gcc 见下一节）。自己写时用 <code>int main(void)</code>。</li>
-<li>有的程序 main 末尾没有 <code>return 0;</code>。main 执行到结尾会自动当作 return 0，写不写都对。</li>
-<li>有的程序写 <code>#include "stdio.h"</code>（用双引号），对 stdio.h 这类标准头文件，效果和尖括号相同。</li>
+<li>老代码写 <code class="n">main()</code>，前面没有 int。这是旧写法：较早的 gcc 只给警告，gcc 14 及以后的版本会直接报错（gcc 见下一节）。自己写时用 <code class="m">int main(void)</code>。</li>
+<li>有的程序 main 末尾没有 <code class="n">return 0;</code>。main 执行到结尾会自动当作 return 0，写不写都对。</li>
+<li>有的程序写 <code class="m">#include "stdio.h"</code>（用双引号），对 stdio.h 这类标准头文件，效果和尖括号相同。</li>
 </ul>
-<h2 id="s1-3" data-t="1.3 动手须知：半角符号、分号和编译报错"><a class="to" href="#s1-3" aria-label="这一节的链接">#</a><span class="no">1.3</span>动手须知：半角符号、分号和编译报错</h2>
+<h2 id="s1-3" data-t="1.3 动手须知：半角符号、分号和编译报错"><span class="no">1.3</span> 动手须知：半角符号、分号和编译报错<a class="to" href="#s1-3" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">用途</strong>：自己敲代码时，最容易卡住的往往不是语法，而是下面这几件小事。</p>
 <ul>
-<li><strong>符号一律半角</strong>：代码里的标点和符号都在英文输入法下输入，<code>;</code> <code>,</code> <code>(</code> <code>)</code> <code>"</code> <code>'</code> <code>{</code> <code>}</code> 都是半角。只有双引号里要输出的中文可以用中文标点。</li>
-<li><strong>数学式写成代码</strong>：× 写成 <code>*</code>，÷ 写成 <code>/</code>，− 写成 <code>-</code>，≤ 写成 <code>&lt;=</code>，≥ 写成 <code>&gt;=</code>（后两个见 <a href="06-conditions.html#s6-1">6.1</a> 节）。</li>
-<li><strong>哪些行末尾不加分号</strong>：<code>#include</code> 开头的行、<code>int main(void)</code>、单独的 <code>{</code> 和 <code>}</code>，以及后面要学的 <code>if (…)</code>、<code>else</code>、<code>for (…)</code>、<code>while (…)</code>、<code>switch (…)</code> 这些行；<code>case 1:</code>、<code>default:</code> 以冒号结尾，也不加分号。以后会遇到两个例外，到时再讲：do-while 末尾的 <code>} while (…);</code> 和结构体定义末尾的 <code>};</code> 要加分号。</li>
+<li><strong>符号一律半角</strong>：代码里的标点和符号都在英文输入法下输入，<code class="n">;</code> <code class="n">,</code> <code class="n">(</code> <code class="n">)</code> <code class="n">"</code> <code class="n">'</code> <code class="n">{</code> <code class="n">}</code> 都是半角。只有双引号里要输出的中文可以用中文标点。</li>
+<li><strong>数学式写成代码</strong>：× 写成 <code class="n">*</code>，÷ 写成 <code class="n">/</code>，− 写成 <code class="n">-</code>，≤ 写成 <code class="n">&lt;=</code>，≥ 写成 <code class="n">&gt;=</code>（后两个见 <a href="06-conditions.html#s6-1">6.1</a> 节）。</li>
+<li><strong>哪些行末尾不加分号</strong>：<code class="n">#include</code> 开头的行、<code class="m">int main(void)</code>、单独的 <code class="n">{</code> 和 <code class="n">}</code>，以及后面要学的 <code class="n">if (…)</code>、<code class="n">else</code>、<code class="n">for (…)</code>、<code class="n">while (…)</code>、<code class="n">switch (…)</code> 这些行；<code class="n">case 1:</code>、<code class="n">default:</code> 以冒号结尾，也不加分号。以后会遇到两个例外，到时再讲：do-while 末尾的 <code class="n">} while (…);</code> 和结构体定义末尾的 <code class="n">};</code> 要加分号。</li>
 <li><strong>编译和报错</strong>：写好的代码要先编译（翻译成电脑能运行的程序）才能运行。gcc 是最常用的 C 编译器之一，本教程里的报错信息都以它为准。代码有语法错误时编译失败，叫编译错误，报错信息里会写出出错的行号；警告表示程序能运行，但可能有问题。</li>
 <li><strong>中文乱码</strong>：在 Windows 上运行时，printf 输出的中文可能显示成乱码，这是窗口的编码问题，不是代码写错了。</li>
 </ul>
@@ -74,10 +74,10 @@
     printf(<i class="s">"Hello\n"</i>)；
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p class="lead"><strong class="tag">解释</strong>：第 4 行末尾的分号是中文输入法打出的全角“；”，编译器不把它当分号。报错的写法和 gcc 的版本有关：老版本（比如 Dev-C++ 自带的）报 <code>stray '\357' in program</code>，\ 后面的数字可能不同；新版报 <code>expected ';' before '；'</code>，意思是“在‘；’前面缺一个分号”。两种都会指出第 4 行，报错里也能看到那个全角符号。改成英文的 <code>;</code> 就能运行，输出 Hello。</p>
-<p class="lead"><strong class="tag">看报错的方法</strong>：先看报错指出的行号，在那一行找；没找到问题，再看它的上一行。报错开头的 <code>4:22</code> 表示第 4 行第 22 列。比如第 4 行漏写分号，新版 gcc 报 <code>文件名.c:4:22: error: expected ';' before 'return'</code>，意思是下一行的 return 前面缺了分号；老版本常把行号报成第 5 行，因为编译器读到下一行才发现上一句没有结束。报错里出现中文符号时（比如中文括号会报成 <code>'printf（' undeclared</code>，中文引号会报 stray），先查标点。</p>
-<h2 id="s1-4" data-t="1.4 printf 不会自动换行"><a class="to" href="#s1-4" aria-label="这一节的链接">#</a><span class="no">1.4</span>printf 不会自动换行</h2>
-<p class="lead"><strong class="tag">用途</strong>：一行内容可以分几条 printf 输出；要换行，必须自己写 <code>\n</code>。</p>
+<p class="lead"><strong class="tag">解释</strong>：第 4 行末尾的分号是中文输入法打出的全角“；”，编译器不把它当分号。报错的写法和 gcc 的版本有关：老版本（比如 Dev-C++ 自带的）报 <code class="m">stray '\357' in program</code>，\ 后面的数字可能不同；新版报 <code class="m">expected ';' before '；'</code>，意思是“在‘；’前面缺一个分号”。两种都会指出第 4 行，报错里也能看到那个全角符号。改成英文的 <code class="n">;</code> 就能运行，输出 Hello。</p>
+<p class="lead"><strong class="tag">看报错的方法</strong>：先看报错指出的行号，在那一行找；没找到问题，再看它的上一行。报错开头的 <code class="n">4:22</code> 表示第 4 行第 22 列。比如第 4 行漏写分号，新版 gcc 报 <code>文件名.c:4:22: error: expected ';' before 'return'</code>，意思是下一行的 return 前面缺了分号；老版本常把行号报成第 5 行，因为编译器读到下一行才发现上一句没有结束。报错里出现中文符号时（比如中文括号会报成 <code class="m">'printf（' undeclared</code>，中文引号会报 stray），先查标点。</p>
+<h2 id="s1-4" data-t="1.4 printf 不会自动换行"><span class="no">1.4</span> printf 不会自动换行<a class="to" href="#s1-4" aria-label="本节链接">#</a></h2>
+<p class="lead"><strong class="tag">用途</strong>：一行内容可以分几条 printf 输出；要换行，必须自己写 <code class="n">\n</code>。</p>
 <p class="lead"><strong class="tag">例题</strong>：用三条 printf 输出两行，第一行 AB，第二行 C。</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
@@ -90,14 +90,14 @@
 <p>输出：</p>
 <div class="code out"><pre><code>AB
 C</code></pre></div>
-<p class="lead"><strong class="tag">解释</strong>：printf 只输出你给它的字符。第一条输出 A 后没有换行，所以第二条的 B 紧接在同一行；B 后面的 <code>\n</code> 才换行。</p>
+<p class="lead"><strong class="tag">解释</strong>：printf 只输出你给它的字符。第一条输出 A 后没有换行，所以第二条的 B 紧接在同一行；B 后面的 <code class="n">\n</code> 才换行。</p>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li>换行和空格也是输出的一部分。在线判题系统通常会逐个字符比对输出，中间少一个 <code>\n</code> 或多一个空格，就可能判错。</li>
-<li><code>\n</code> 是反斜杠 <code>\</code> 加 n（反斜杠在回车键附近）。写成正斜杠 <code>/n</code> 不报错，但会原样输出：<code>printf("A/n"); printf("B\n");</code> 输出 <code>A/nB</code>。</li>
+<li>换行和空格也是输出的一部分。在线判题系统通常会逐个字符比对输出，中间少一个 <code class="n">\n</code> 或多一个空格，就可能判错。</li>
+<li><code class="n">\n</code> 是反斜杠 <code class="n">\</code> 加 n（反斜杠在回车键附近）。写成正斜杠 <code class="n">/n</code> 不报错，但会原样输出：<code>printf("A/n"); printf("B\n");</code> 输出 <code class="n">A/nB</code>。</li>
 </ul></div>
 
-<h2 id="s1-5" data-t="1.5 转义字符和 %%"><a class="to" href="#s1-5" aria-label="这一节的链接">#</a><span class="no">1.5</span>转义字符和 %%</h2>
-<p class="lead"><strong class="tag">用途</strong>：有些字符不能直接写进双引号里，要用转义字符表示。转义字符是以 <code>\</code> 开头的两个字符，合起来代表一个特殊字符。</p>
+<h2 id="s1-5" data-t="1.5 转义字符和 %%"><span class="no">1.5</span> 转义字符和 %%<a class="to" href="#s1-5" aria-label="本节链接">#</a></h2>
+<p class="lead"><strong class="tag">用途</strong>：有些字符不能直接写进双引号里，要用转义字符表示。转义字符是以 <code class="n">\</code> 开头的两个字符，合起来代表一个特殊字符。</p>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -120,7 +120,7 @@ C</code></pre></div>
 </tr>
 </tbody>
 </table></div>
-<p>另外，printf 里要输出 % 本身，写 <code>%%</code>。它不是转义字符，是 printf 自己的规定，原因见 <a href="02-variables-and-output.html#s2-1">2.1</a> 节。</p>
+<p>另外，printf 里要输出 % 本身，写 <code class="n">%%</code>。它不是转义字符，是 printf 自己的规定，原因见 <a href="02-variables-and-output.html#s2-1">2.1</a> 节。</p>
 <p class="lead"><strong class="tag">例题</strong>：输出 He said "OK" 100%</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
@@ -128,9 +128,9 @@ C</code></pre></div>
     printf(<i class="s">"He said \"OK\" 100%%\n"</i>);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p class="lead"><strong class="tag">解释</strong>：字符串本身用双引号括起来，要在里面输出双引号，就写 <code>\"</code>。printf 里的 % 有特殊用途，要输出 % 本身就写 <code>%%</code>。</p>
-<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：只写一个 <code>%</code> 是错的，结果要看它后面跟的是什么：<code>printf("100%\n");</code> 碰巧照常输出 100%，<code>printf("5% discount\n");</code> 却会把 <code>% d</code> 当成格式符（% 和 d 中间允许夹一个空格，仍算 %d），输出 <code>5 263711048iscount</code> 这样的乱数（数字每次可能不同）。要输出 % 一律写 <code>%%</code>。</p></div>
-<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<p class="lead"><strong class="tag">解释</strong>：字符串本身用双引号括起来，要在里面输出双引号，就写 <code class="n">\"</code>。printf 里的 % 有特殊用途，要输出 % 本身就写 <code class="n">%%</code>。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：只写一个 <code class="n">%</code> 是错的，结果要看它后面跟的是什么：<code class="m">printf("100%\n");</code> 碰巧照常输出 100%，<code class="m">printf("5% discount\n");</code> 却会把 <code class="n">% d</code> 当成格式符（% 和 d 中间允许夹一个空格，仍算 %d），输出 <code class="m">5 263711048iscount</code> 这样的乱数（数字每次可能不同）。要输出 % 一律写 <code class="n">%%</code>。</p></div>
+<h2 id="exercises" data-t="本章练习">本章练习<a class="to" href="#exercises" aria-label="本节链接">#</a></h2>
 <p>先自己写，写完再点开答案对照。</p>
 <p class="lead ex"><strong class="tag">练习 1</strong>：只用<strong>一条</strong> printf 输出下面三行，引号和百分号都要原样显示：</p>
 <div class="code out"><pre><code>Name: Li Hua
@@ -144,7 +144,7 @@ Level: 100%</code></pre></div>
     printf(<i class="s">"Name: Li Hua\nCity: \"Xi'an\"\nLevel: 100%%\n"</i>);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>双引号写 <code>\"</code>，百分号写 <code>%%</code>，每行末尾写 <code>\n</code>（<a href="#s1-5">1.5</a> 节）。单引号夹在双引号里，直接写就行。</p>
+<p>双引号写 <code class="n">\"</code>，百分号写 <code class="n">%%</code>，每行末尾写 <code class="n">\n</code>（<a href="#s1-5">1.5</a> 节）。单引号夹在双引号里，直接写就行。</p>
 </details>
 <p class="lead ex"><strong class="tag">练习 2</strong>：下面的程序有三处问题。先用眼睛找，再编译，看看编译器指出了哪几处：</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i><i class="c">;</i>
@@ -155,7 +155,7 @@ Level: 100%</code></pre></div>
 }</code></pre></div>
 <details>
 <summary>参考答案</summary>
-<p>① 第 1 行末尾多了分号，gcc 给出警告 <code>extra tokens at end of #include directive</code>。② <code>Printf</code> 的 P 要小写，C 区分大小写（<a href="#s1-2">1.2</a> 节）。③ 第 4 行末尾漏了分号，gcc 报错 <code>expected ';' before 'return'</code>。改好以后输出 <code>Good</code>：</p>
+<p>① 第 1 行末尾多了分号，gcc 给出警告 <code>extra tokens at end of #include directive</code>。② <code class="n">Printf</code> 的 P 要小写，C 区分大小写（<a href="#s1-2">1.2</a> 节）。③ 第 4 行末尾漏了分号，gcc 报错 <code>expected ';' before 'return'</code>。改好以后输出 <code class="n">Good</code>：</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
@@ -163,7 +163,7 @@ Level: 100%</code></pre></div>
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
 </details>
-<p class="lead ex"><strong class="tag">练习 3</strong>：只用一条 printf，借助 <code>\t</code> 和 <code>\n</code> 输出下面的小表格，列与列之间是制表符：</p>
+<p class="lead ex"><strong class="tag">练习 3</strong>：只用一条 printf，借助 <code class="n">\t</code> 和 <code class="n">\n</code> 输出下面的小表格，列与列之间是制表符：</p>
 <div class="code out"><pre><code>x	y	z
 1	2	3</code></pre></div>
 <details>
@@ -174,10 +174,10 @@ Level: 100%</code></pre></div>
     printf(<i class="s">"x\ty\tz\n1\t2\t3\n"</i>);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p><code>\t</code> 跳到下一个对齐位置，所以两行的列能对齐（<a href="#s1-5">1.5</a> 节）。</p>
+<p><code class="n">\t</code> 跳到下一个对齐位置，所以两行的列能对齐（<a href="#s1-5">1.5</a> 节）。</p>
 </details>
-<div class="finish"><button type="button" data-ch="01" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="00-getting-started.html"><span>上一篇</span>开始之前</a><a rel="next" href="02-variables-and-output.html"><span>下一章</span>第 2 章 变量与输出</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s1-1">1.1 最小的完整程序</a></li><li><a href="#s1-2">1.2 语句、空白、大小写和注释</a></li><li><a href="#s1-3">1.3 动手须知：半角符号、分号和编译报错</a></li><li><a href="#s1-4">1.4 printf 不会自动换行</a></li><li><a href="#s1-5">1.5 转义字符和 %%</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
-<script src="../data.js?e313a22c"></script>
-<script src="../site.js?e313a22c"></script>
+<div class="finish"><button type="button" data-ch="01" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="00-getting-started.html"><span>上一篇</span>开始之前</a><a rel="next" href="02-variables-and-output.html"><span>下一章</span>第 2 章 变量与输出</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s1-1">1.1 最小的完整程序</a></li><li><a href="#s1-2">1.2 语句、空白、大小写和注释</a></li><li><a href="#s1-3">1.3 动手须知：半角符号、分号和编译报错</a></li><li><a href="#s1-4">1.4 printf 不会自动换行</a></li><li><a href="#s1-5">1.5 转义字符和 %%</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，在 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues/new?template=error.yml&amp;where=C%20%E7%AC%AC%201%20%E7%AB%A0%20%E7%A8%8B%E5%BA%8F%E7%9A%84%E9%AA%A8%E6%9E%B6">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?536695d5"></script>
+<script src="../site.js?536695d5"></script>
 </body>
 </html>

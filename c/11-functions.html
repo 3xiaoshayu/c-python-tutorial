@@ -11,19 +11,19 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<link rel="stylesheet" href="../site.css?e313a22c">
+<link rel="stylesheet" href="../site.css?536695d5">
 </head>
 <body class="book" data-page="c/11-functions.html">
 <a class="skip" href="#main">跳到正文</a>
 <aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" aria-current=page data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 11 章</small>函数</h1><div data-fix="11"><noscript><p>想定义一个函数，求两个数里较大的那个。写成 <code>int max(int a, b)</code> 不对。int max(int a, b) 编译报错，每个形参都要单独写类型，写成 int a, int b。</p></noscript></div>
-<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s11-1">11.1 函数：定义、调用和 return</a></li><li><a href="#s11-2">11.2 void：不交回结果的函数</a></li><li><a href="#s11-3">11.3 形参是实参的复制品；函数里的变量各管各的</a></li><li><a href="#s11-4">11.4 函数声明：函数定义写在 main 后面时</a></li><li><a href="#s11-5">11.5 判断函数返回 1 或 0；return 立即结束函数</a></li><li><a href="#s11-6">11.6 函数里用 switch，每个 case 直接 return</a></li><li><a href="#s11-7">11.7 返回小数的函数</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s11-1" data-t="11.1 函数：定义、调用和 return"><a class="to" href="#s11-1" aria-label="这一节的链接">#</a><span class="no">11.1</span>函数：定义、调用和 return</h2>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s11-1">11.1 函数：定义、调用和 return</a></li><li><a href="#s11-2">11.2 void：不交回结果的函数</a></li><li><a href="#s11-3">11.3 形参是实参的复制品；函数里的变量各管各的</a></li><li><a href="#s11-4">11.4 函数声明：函数定义写在 main 后面时</a></li><li><a href="#s11-5">11.5 判断函数返回 1 或 0；return 立即结束函数</a></li><li><a href="#s11-6">11.6 函数里用 switch，每个 case 直接 return</a></li><li><a href="#s11-7">11.7 返回小数的函数</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s11-1" data-t="11.1 函数：定义、调用和 return"><span class="no">11.1</span> 函数：定义、调用和 return<a class="to" href="#s11-1" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">用途</strong>：把一段功能写成函数，起个名字，需要时“调用”它。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code c" data-kind="none"><pre><code>返回类型 函数名(类型 参数1, 类型 参数2) {
     ...
     <i class="k">return</i> 结果;
 }</code></pre></div>
-<p>函数写在 main 的前面。在 main 里写 <code>函数名(值1, 值2)</code> 就是调用，这个调用式本身就代表函数交回的结果。</p>
+<p>函数写在 main 的前面。在 main 里写 <code class="m">函数名(值1, 值2)</code> 就是调用，这个调用式本身就代表函数交回的结果。</p>
 <p class="lead"><strong class="tag">例题</strong>：写函数 cube 求立方，在 main 里输出 3 的立方和 4 的立方。</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
@@ -37,7 +37,7 @@
     printf(<i class="s">"%d %d\n"</i>, r, cube(a + <i class="n">1</i>));
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输出 <code>27 64</code>。</p>
+<p>输出 <code class="n">27 64</code>。</p>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -66,12 +66,12 @@
 </table></div>
 <p class="lead"><strong class="tag">术语</strong>：定义函数时括号里的变量（这里的 x）叫形参；调用时写的值（a、a + 1）叫实参。返回类型 int 表示函数交回一个整数，交回的值叫返回值。</p>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li>有几个形参，就要分别写几个类型。<code>int max(int a, int b)</code> 正确，<code>int max(int a, b)</code> 编译报错。调用时实参按顺序一一交给形参：第 1 个实参给第 1 个形参，第 2 个给第 2 个。</li>
-<li>算出结果后一定要 return。cube 里只写 <code>int r = x * x * x;</code> 却不写 <code>return r;</code>，交回的值不可预料：同一段代码，gcc 不开优化时碰巧输出 27，加 <code>-O2</code> 优化后输出 0。</li>
+<li>有几个形参，就要分别写几个类型。<code class="m">int max(int a, int b)</code> 正确，<code class="m">int max(int a, b)</code> 编译报错。调用时实参按顺序一一交给形参：第 1 个实参给第 1 个形参，第 2 个给第 2 个。</li>
+<li>算出结果后一定要 return。cube 里只写 <code class="m">int r = x * x * x;</code> 却不写 <code class="n">return r;</code>，交回的值不可预料：同一段代码，gcc 不开优化时碰巧输出 27，加 <code class="n">-O2</code> 优化后输出 0。</li>
 </ul></div>
 
-<h2 id="s11-2" data-t="11.2 void：不交回结果的函数"><a class="to" href="#s11-2" aria-label="这一节的链接">#</a><span class="no">11.2</span>void：不交回结果的函数</h2>
-<p class="lead"><strong class="tag">规则</strong>：返回类型写 void，表示函数只做事、不交回结果。函数体里不写 <code>return 值;</code>，调用时单独写成一句。</p>
+<h2 id="s11-2" data-t="11.2 void：不交回结果的函数"><span class="no">11.2</span> void：不交回结果的函数<a class="to" href="#s11-2" aria-label="本节链接">#</a></h2>
+<p class="lead"><strong class="tag">规则</strong>：返回类型写 void，表示函数只做事、不交回结果。函数体里不写 <code class="n">return 值;</code>，调用时单独写成一句。</p>
 <p class="lead"><strong class="tag">例题</strong>：写函数 line(n)，输出 n 个减号再换行。</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
@@ -88,10 +88,10 @@
     line(<i class="n">3</i>);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输出两行：<code>-----</code> 和 <code>---</code>。</p>
+<p>输出两行：<code class="n">-----</code> 和 <code class="n">---</code>。</p>
 <p class="lead"><strong class="tag">输出和返回不是一回事</strong>：printf 是把内容显示到屏幕上；return 是把一个值交给调用它的地方，调用处还能拿它赋值、参加计算。要求函数“返回”某个结果时，用 return 交回，由 main 输出；只有要求函数自己“输出”时，才在函数里 printf。</p>
-<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：void 函数没有结果可交，不能写 <code>int x = line(5);</code>，也不能放进 printf 当参数。前一种 gcc 报错 <code>void value not ignored as it ought to be</code>，后一种报错 <code>invalid use of void expression</code>。</p></div>
-<h2 id="s11-3" data-t="11.3 形参是实参的复制品；函数里的变量各管各的"><a class="to" href="#s11-3" aria-label="这一节的链接">#</a><span class="no">11.3</span>形参是实参的复制品；函数里的变量各管各的</h2>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：void 函数没有结果可交，不能写 <code class="m">int x = line(5);</code>，也不能放进 printf 当参数。前一种 gcc 报错 <code>void value not ignored as it ought to be</code>，后一种报错 <code>invalid use of void expression</code>。</p></div>
+<h2 id="s11-3" data-t="11.3 形参是实参的复制品；函数里的变量各管各的"><span class="no">11.3</span> 形参是实参的复制品；函数里的变量各管各的<a class="to" href="#s11-3" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">规则</strong>：调用时，实参的值被复制一份交给形参。函数里改形参，改的只是复制品，main 里的变量不受影响。函数里声明的变量（包括形参）叫局部变量，只在这个函数里存在，函数结束就消失；不同函数里的同名变量互不相干。</p>
 <p class="lead"><strong class="tag">例题</strong>：</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -107,9 +107,9 @@
     printf(<i class="s">"in main: %d\n"</i>, x);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输出 <code>in function: 6</code> 和 <code>in main: 5</code>。执行过程：</p>
+<p>输出 <code class="m">in function: 6</code> 和 <code class="n">in main: 5</code>。执行过程：</p>
 <ol type="1">
-<li><code>addOne(x);</code> 把 main 里 x 的值 5 复制一份，交给 addOne 的形参 x。</li>
+<li><code class="n">addOne(x);</code> 把 main 里 x 的值 5 复制一份，交给 addOne 的形参 x。</li>
 <li>addOne 把自己的 x 改成 6 并输出。</li>
 <li>addOne 结束，它的 x 跟着消失；回到 main，main 的 x 从来没被改过，还是 5。</li>
 </ol>
@@ -130,8 +130,8 @@
     printf(<i class="s">"%d %d\n"</i>, a, b);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输入 <code>3 8</code>，输出 <code>3 8</code>，没有交换。swap 换的是自己那两个复制品，函数一结束它们就消失了，main 的 a、b 原封不动。想让函数改到 main 里的变量，要用指针（<a href="17-pointer-parameters.html#s17-1">17.1</a> 节会把这个 swap 改对）。</p>
-<h2 id="s11-4" data-t="11.4 函数声明：函数定义写在 main 后面时"><a class="to" href="#s11-4" aria-label="这一节的链接">#</a><span class="no">11.4</span>函数声明：函数定义写在 main 后面时</h2>
+<p>输入 <code class="n">3 8</code>，输出 <code class="n">3 8</code>，没有交换。swap 换的是自己那两个复制品，函数一结束它们就消失了，main 的 a、b 原封不动。想让函数改到 main 里的变量，要用指针（<a href="17-pointer-parameters.html#s17-1">17.1</a> 节会把这个 swap 改对）。</p>
+<h2 id="s11-4" data-t="11.4 函数声明：函数定义写在 main 后面时"><span class="no">11.4</span> 函数声明：函数定义写在 main 后面时<a class="to" href="#s11-4" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">规则</strong>：编译器从上往下读代码，调用一个函数之前必须先知道它的样子。如果函数定义写在 main 后面，就要在 main 前面写一行函数声明（也叫原型）：函数头加分号。</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
@@ -145,9 +145,9 @@
 <i class="k">int</i> add(<i class="k">int</i> a, <i class="k">int</i> b) {
     <i class="k">return</i> a + b;
 }</code></pre></div>
-<p>输出 <code>8</code>。第 3 行 <code>int add(int a, int b);</code> 是声明，末尾有分号；main 后面的才是带函数体的定义。声明里的形参名可以省略，写成 <code>int add(int, int);</code> 也一样。</p>
+<p>输出 <code class="n">8</code>。第 3 行 <code class="m">int add(int a, int b);</code> 是声明，末尾有分号；main 后面的才是带函数体的定义。声明里的形参名可以省略，写成 <code class="m">int add(int, int);</code> 也一样。</p>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：删掉第 3 行的声明，gcc 14 及以后的版本直接报错 <code>implicit declaration of function 'add'</code>，意思是用到 add 时还没见过它。解决办法是补上声明，或者把 add 的定义整个挪到 main 前面。</p></div>
-<h2 id="s11-5" data-t="11.5 判断函数返回 1 或 0；return 立即结束函数"><a class="to" href="#s11-5" aria-label="这一节的链接">#</a><span class="no">11.5</span>判断函数返回 1 或 0；return 立即结束函数</h2>
+<h2 id="s11-5" data-t="11.5 判断函数返回 1 或 0；return 立即结束函数"><span class="no">11.5</span> 判断函数返回 1 或 0；return 立即结束函数<a class="to" href="#s11-5" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">规则</strong>：return 一执行，函数马上结束并交回结果，后面的语句都不执行。判断类的函数常写成：符合返回 1，不符合返回 0；调用处直接写在 if 里。</p>
 <p class="lead"><strong class="tag">例题</strong>：写函数 isPrime(x)，输出 10～30 中的素数。</p>
 <div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -175,12 +175,12 @@
     printf(<i class="s">"\n"</i>);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输出 <code>11 13 17 19 23 29 </code>。</p>
-<p class="lead"><strong class="tag">解释</strong>：找到一个因子就 <code>return 0;</code>，函数直接结束，不需要 break；循环全部试完都没有返回，说明没有因子，执行最后的 <code>return 1;</code>。</p>
-<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：不能在循环里写 <code>else return 1;</code>。那样 i = 2 除不尽就立刻返回 1，3、4…… 都没试。上面的程序这样写会输出 <code>11 13 15 17 19 21 23 25 27 29 </code>，15、21、25、27 也被当成了素数。</p></div>
-<h2 id="s11-6" data-t="11.6 函数里用 switch，每个 case 直接 return"><a class="to" href="#s11-6" aria-label="这一节的链接">#</a><span class="no">11.6</span>函数里用 switch，每个 case 直接 return</h2>
+<p>输出 <code class="m">11 13 17 19 23 29 </code>。</p>
+<p class="lead"><strong class="tag">解释</strong>：找到一个因子就 <code class="n">return 0;</code>，函数直接结束，不需要 break；循环全部试完都没有返回，说明没有因子，执行最后的 <code class="n">return 1;</code>。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：不能在循环里写 <code class="m">else return 1;</code>。那样 i = 2 除不尽就立刻返回 1，3、4…… 都没试。上面的程序这样写会输出 <code>11 13 15 17 19 21 23 25 27 29 </code>，15、21、25、27 也被当成了素数。</p></div>
+<h2 id="s11-6" data-t="11.6 函数里用 switch，每个 case 直接 return"><span class="no">11.6</span> 函数里用 switch，每个 case 直接 return<a class="to" href="#s11-6" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">规则</strong>：case 里写 return 时，函数直接结束，所以后面不用再写 break。</p>
-<p class="lead"><strong class="tag">例题</strong>：写函数 calc(a, op, b)，op 是 '+' 返回 a+b，是 '*' 返回 a*b，其他返回 0。main 读入形如 <code>3*4</code> 的式子并输出结果，运算符前后可能有空格。</p>
+<p class="lead"><strong class="tag">例题</strong>：写函数 calc(a, op, b)，op 是 '+' 返回 a+b，是 '*' 返回 a*b，其他返回 0。main 读入形如 <code class="n">3*4</code> 的式子并输出结果，运算符前后可能有空格。</p>
 <div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">int</i> calc(<i class="k">int</i> a, <i class="k">char</i> op, <i class="k">int</i> b) {
@@ -198,11 +198,11 @@
     printf(<i class="s">"%d\n"</i>, calc(a, op, b));
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输入 <code>3*4</code> 输出 12；输入 <code>3   +  4</code> 输出 7。</p>
-<p class="lead"><strong class="tag">解释</strong>：<code>"%d %c%d"</code> 中，第一个 <code>%d</code> 读 3；空格跳过运算符前面的所有空格（<a href="03-input.html#s3-4">3.4</a> 节）；<code>%c</code> 读运算符；最后的 <code>%d</code> 会自动跳过运算符后面的空格（<a href="03-input.html#s3-3">3.3</a> 节）。所以有没有空格、有几个空格都能读对。如果写成 <code>"%d%c%d"</code>（%c 前面没有空格），输入 <code>3 + 4</code> 时 %c 读到的是 3 后面的空格，运算符不对，程序输出 0。</p>
-<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：case 后面的运算符用单引号，写 <code>'+'</code>。写成双引号 <code>"+"</code> 是字符串，不是字符，编译报错。</p></div>
-<h2 id="s11-7" data-t="11.7 返回小数的函数"><a class="to" href="#s11-7" aria-label="这一节的链接">#</a><span class="no">11.7</span>返回小数的函数</h2>
-<p class="lead"><strong class="tag">用途</strong>：函数的结果是小数时，返回类型写 double；形参和函数里参与计算的变量也用 double。调用处用 <code>%f</code> 系列输出（<a href="02-variables-and-output.html#s2-4">2.4</a> 节）。</p>
+<p>输入 <code class="n">3*4</code> 输出 12；输入 <code class="n">3   +  4</code> 输出 7。</p>
+<p class="lead"><strong class="tag">解释</strong>：<code class="n">"%d %c%d"</code> 中，第一个 <code class="n">%d</code> 读 3；空格跳过运算符前面的所有空格（<a href="03-input.html#s3-4">3.4</a> 节）；<code class="n">%c</code> 读运算符；最后的 <code class="n">%d</code> 会自动跳过运算符后面的空格（<a href="03-input.html#s3-3">3.3</a> 节）。所以有没有空格、有几个空格都能读对。如果写成 <code class="n">"%d%c%d"</code>（%c 前面没有空格），输入 <code class="n">3 + 4</code> 时 %c 读到的是 3 后面的空格，运算符不对，程序输出 0。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：case 后面的运算符用单引号，写 <code class="n">'+'</code>。写成双引号 <code class="n">"+"</code> 是字符串，不是字符，编译报错。</p></div>
+<h2 id="s11-7" data-t="11.7 返回小数的函数"><span class="no">11.7</span> 返回小数的函数<a class="to" href="#s11-7" aria-label="本节链接">#</a></h2>
+<p class="lead"><strong class="tag">用途</strong>：函数的结果是小数时，返回类型写 double；形参和函数里参与计算的变量也用 double。调用处用 <code class="n">%f</code> 系列输出（<a href="02-variables-and-output.html#s2-4">2.4</a> 节）。</p>
 <p class="lead"><strong class="tag">例题</strong>：写函数 c2f，把摄氏度换算成华氏度（F = C × 9 / 5 + 32），输出原值和结果，各保留 2 位小数。</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
@@ -216,16 +216,16 @@
     printf(<i class="s">"%.2f %.2f\n"</i>, c, c2f(c));
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输入 37.5，输出 <code>37.50 99.50</code>。</p>
-<p class="lead"><strong class="tag">解释</strong>：调用 c2f(37.5) 时，先算 37.5 × 9 = 337.5，再除以 5 得 67.5，加 32 得 99.5。返回类型是 double，99.5 原样交回，用 <code>%.2f</code> 输出 99.50。</p>
+<p>输入 37.5，输出 <code class="n">37.50 99.50</code>。</p>
+<p class="lead"><strong class="tag">解释</strong>：调用 c2f(37.5) 时，先算 37.5 × 9 = 337.5，再除以 5 得 67.5，加 32 得 99.5。返回类型是 double，99.5 原样交回，用 <code class="n">%.2f</code> 输出 99.50。</p>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
 <li>返回类型错写成 int，return 时小数部分被直接舍去，c2f(37.5) 交回 99。</li>
-<li>公式不能写成 <code>9 / 5 * c + 32</code>：先算 9 / 5，两个整数相除得 1（<a href="04-arithmetic.html#s4-2">4.2</a> 节），结果变成 c + 32，输入 37.5 输出 <code>37.50 69.50</code>。</li>
+<li>公式不能写成 <code class="m">9 / 5 * c + 32</code>：先算 9 / 5，两个整数相除得 1（<a href="04-arithmetic.html#s4-2">4.2</a> 节），结果变成 c + 32，输入 37.5 输出 <code class="n">37.50 69.50</code>。</li>
 </ul></div>
 
-<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<h2 id="exercises" data-t="本章练习">本章练习<a class="to" href="#exercises" aria-label="本节链接">#</a></h2>
 <p>先自己写，写完再点开答案对照。</p>
-<p class="lead ex"><strong class="tag">练习 1</strong>：写函数 <code>int digits(int n)</code>，返回正整数 n 有几位。main 读入两个正整数，输出位数多的那个；位数一样就输出 same。输入 <code>345 12</code> 输出 345，输入 <code>12 34</code> 输出 same。</p>
+<p class="lead ex"><strong class="tag">练习 1</strong>：写函数 <code class="m">int digits(int n)</code>，返回正整数 n 有几位。main 读入两个正整数，输出位数多的那个；位数一样就输出 same。输入 <code class="n">345 12</code> 输出 345，输入 <code class="n">12 34</code> 输出 same。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -255,7 +255,7 @@
 }</code></pre></div>
 <p>函数里把 n 一直除到 0，main 的 a、b 却没有变，因为函数改的是自己那份复制品（<a href="#s11-3">11.3</a> 节）。</p>
 </details>
-<p class="lead ex"><strong class="tag">练习 2</strong>：写函数 <code>void line(char side, char mid, int n)</code>，输出一行 n 个字符：两端是 side，中间全是 mid。用它画一个宽 w、高 h 的方框（w、h 都不小于 2）。输入 <code>5 3</code>，输出：</p>
+<p class="lead ex"><strong class="tag">练习 2</strong>：写函数 <code>void line(char side, char mid, int n)</code>，输出一行 n 个字符：两端是 side，中间全是 mid。用它画一个宽 w、高 h 的方框（w、h 都不小于 2）。输入 <code class="n">5 3</code>，输出：</p>
 <div class="code out"><pre><code>+---+
 |   |
 +---+</code></pre></div>
@@ -297,7 +297,7 @@
 }</code></pre></div>
 <details>
 <summary>参考答案</summary>
-<p><code>x / 2.0</code> 算出来的确实是 3.5，但返回类型是 int，return 时小数部分被舍去了（<a href="#s11-7">11.7</a> 节）。把返回类型改成 double，输出改用 <code>%.1f</code>：</p>
+<p><code class="n">x / 2.0</code> 算出来的确实是 3.5，但返回类型是 int，return 时小数部分被舍去了（<a href="#s11-7">11.7</a> 节）。把返回类型改成 double，输出改用 <code class="n">%.1f</code>：</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">double</i> half(<i class="k">int</i> x) {
@@ -309,8 +309,8 @@
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
 </details>
-<div class="finish"><button type="button" data-ch="11" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="10-more-loops.html"><span>上一章</span>第 10 章 循环进阶</a><a rel="next" href="12-recursion.html"><span>下一章</span>第 12 章 递归</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s11-1">11.1 函数：定义、调用和 return</a></li><li><a href="#s11-2">11.2 void：不交回结果的函数</a></li><li><a href="#s11-3">11.3 形参是实参的复制品；函数里的变量各管各的</a></li><li><a href="#s11-4">11.4 函数声明：函数定义写在 main 后面时</a></li><li><a href="#s11-5">11.5 判断函数返回 1 或 0；return 立即结束函数</a></li><li><a href="#s11-6">11.6 函数里用 switch，每个 case 直接 return</a></li><li><a href="#s11-7">11.7 返回小数的函数</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
-<script src="../data.js?e313a22c"></script>
-<script src="../site.js?e313a22c"></script>
+<div class="finish"><button type="button" data-ch="11" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="10-more-loops.html"><span>上一章</span>第 10 章 循环进阶</a><a rel="next" href="12-recursion.html"><span>下一章</span>第 12 章 递归</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s11-1">11.1 函数：定义、调用和 return</a></li><li><a href="#s11-2">11.2 void：不交回结果的函数</a></li><li><a href="#s11-3">11.3 形参是实参的复制品；函数里的变量各管各的</a></li><li><a href="#s11-4">11.4 函数声明：函数定义写在 main 后面时</a></li><li><a href="#s11-5">11.5 判断函数返回 1 或 0；return 立即结束函数</a></li><li><a href="#s11-6">11.6 函数里用 switch，每个 case 直接 return</a></li><li><a href="#s11-7">11.7 返回小数的函数</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，在 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues/new?template=error.yml&amp;where=C%20%E7%AC%AC%2011%20%E7%AB%A0%20%E5%87%BD%E6%95%B0">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?536695d5"></script>
+<script src="../site.js?536695d5"></script>
 </body>
 </html>

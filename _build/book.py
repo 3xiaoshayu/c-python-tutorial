@@ -127,5 +127,13 @@ class Page:
             for x in take: w.append(x.extract())
 
 
+def tidy(h):
+    """short pieces of code stay on one line: class n always, class m where there is room"""
+    w = lambda t: sum(2 if ord(x) > 0x2e7f else 1 for x in html.unescape(t))
+    def go(m, cell):
+        k = 'n' if w(m[1]) <= (16 if cell else 12) else 'm' if w(m[1]) <= 24 and not cell else ''; return f'<code class="{k}">{m[1]}</code>' if k else m[0]
+    return ''.join(re.sub(r'(?<!<pre>)<code>([^<]*)</code>', lambda m: go(m, x.startswith('<td')), x) for x in re.split(r'(<td.*?</td>)', h, flags=re.S))
+
+
 def out(nodes): return ''.join(str(n) for n in nodes)
 def text(nodes): return re.sub(r'[ \t]*\n\s*', '\n', ''.join(n.get_text() if hasattr(n, 'get_text') else str(n) for n in nodes)).strip()

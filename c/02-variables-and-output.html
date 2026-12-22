@@ -11,12 +11,12 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<link rel="stylesheet" href="../site.css?e313a22c">
+<link rel="stylesheet" href="../site.css?536695d5">
 </head>
 <body class="book" data-page="c/02-variables-and-output.html">
 <a class="skip" href="#main">跳到正文</a>
 <aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" aria-current=page data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 2 章</small>变量与输出</h1><div data-fix="02"><noscript><p>想把 9.8 存进 x。写成 <code>int x = 9.8;</code> 不对。int x = 9.8; 存进去的只有 9，小数部分丢了；存小数要用 double。</p></noscript></div>
-<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s2-1">2.1 变量与 %d</a></li><li><a href="#s2-2">2.2 小数和字符：double、float、char</a></li><li><a href="#s2-3">2.3 声明时赋初值；没赋值的变量不能直接用</a></li><li><a href="#s2-4">2.4 保留几位小数：%.2f、%f、%.0f</a></li><li><a href="#s2-5">2.5 宽度与对齐：%4d、%-4d、%04d、%15.6f</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s2-1" data-t="2.1 变量与 %d"><a class="to" href="#s2-1" aria-label="这一节的链接">#</a><span class="no">2.1</span>变量与 %d</h2>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s2-1">2.1 变量与 %d</a></li><li><a href="#s2-2">2.2 小数和字符：double、float、char</a></li><li><a href="#s2-3">2.3 声明时赋初值；没赋值的变量不能直接用</a></li><li><a href="#s2-4">2.4 保留几位小数：%.2f、%f、%.0f</a></li><li><a href="#s2-5">2.5 宽度与对齐：%4d、%-4d、%04d、%15.6f</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s2-1" data-t="2.1 变量与 %d"><span class="no">2.1</span> 变量与 %d<a class="to" href="#s2-1" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">用途</strong>：变量用来存数据。C 的变量必须先声明类型和名字，才能使用。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code c" data-kind="none"><pre><code><b class="z" style="--z:2">类型</b> <b class="z" style="--z:3">变量名</b>1, <b class="z" style="--z:3">变量名</b>2;    <i class="c">/* 声明 */</i>
@@ -32,20 +32,20 @@
     printf(<i class="s">"area=%d\n"</i>, area);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输出 <code>area=12</code>。</p>
+<p>输出 <code class="n">area=12</code>。</p>
 <p class="lead"><strong class="tag">解释</strong>：</p>
 <ul>
-<li><code>int length, width, area;</code> 声明三个 int 变量，int 表示整数。变量名由字母、数字、下划线组成，不能以数字开头，也不能和 int、return 这类关键字（C 语言自己要用的单词）同名。</li>
-<li><code>=</code> 叫赋值：先算右边，再把结果存进左边的变量。<code>area = length * width;</code> 先算 3×4 得 12，再存进 area。<code>=</code> 不是“相等”，判断相等要用 <code>==</code>（<a href="06-conditions.html#s6-1">6.1</a> 节）。</li>
-<li><code>+ - * /</code> 是加减乘除，先乘除后加减，可以用括号改变顺序。能算出一个值的式子叫表达式，比如 <code>length * width</code>、<code>a + 5</code>。</li>
-<li>printf 双引号里的普通字符原样输出。<code>%d</code> 叫格式符（也叫占位符），输出时被后面变量的值替换，以整数形式显示。双引号里的 <code>area=</code> 只是要显示的文字，和变量 area 没有关系，换成 <code>S=</code> 照样能运行；真正取值的是逗号后面的 area。有几个占位符，后面就按顺序给几个值，例如 <code>printf("%d %d\n", a, b);</code>。占位符都以 % 开头，所以要输出 % 本身，得写 <code>%%</code>。</li>
+<li><code class="m">int length, width, area;</code> 声明三个 int 变量，int 表示整数。变量名由字母、数字、下划线组成，不能以数字开头，也不能和 int、return 这类关键字（C 语言自己要用的单词）同名。</li>
+<li><code class="n">=</code> 叫赋值：先算右边，再把结果存进左边的变量。<code class="m">area = length * width;</code> 先算 3×4 得 12，再存进 area。<code class="n">=</code> 不是“相等”，判断相等要用 <code class="n">==</code>（<a href="06-conditions.html#s6-1">6.1</a> 节）。</li>
+<li><code class="n">+ - * /</code> 是加减乘除，先乘除后加减，可以用括号改变顺序。能算出一个值的式子叫表达式，比如 <code class="m">length * width</code>、<code class="n">a + 5</code>。</li>
+<li>printf 双引号里的普通字符原样输出。<code class="n">%d</code> 叫格式符（也叫占位符），输出时被后面变量的值替换，以整数形式显示。双引号里的 <code class="n">area=</code> 只是要显示的文字，和变量 area 没有关系，换成 <code class="n">S=</code> 照样能运行；真正取值的是逗号后面的 area。有几个占位符，后面就按顺序给几个值，例如 <code class="m">printf("%d %d\n", a, b);</code>。占位符都以 % 开头，所以要输出 % 本身，得写 <code class="n">%%</code>。</li>
 </ul>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li>少给一个值：<code>printf("%d %d\n", a);</code> 能运行，但第二个 <code>%d</code> 输出乱数。</li>
-<li>双引号和变量之间漏了逗号：<code>printf("%d\n" a);</code> 编译报错，新版 gcc 报 <code>expected ')' before 'a'</code>。</li>
+<li>少给一个值：<code class="m">printf("%d %d\n", a);</code> 能运行，但第二个 <code class="n">%d</code> 输出乱数。</li>
+<li>双引号和变量之间漏了逗号：<code class="m">printf("%d\n" a);</code> 编译报错，新版 gcc 报 <code class="m">expected ')' before 'a'</code>。</li>
 </ul></div>
 
-<h2 id="s2-2" data-t="2.2 小数和字符：double、float、char"><a class="to" href="#s2-2" aria-label="这一节的链接">#</a><span class="no">2.2</span>小数和字符：double、float、char</h2>
+<h2 id="s2-2" data-t="2.2 小数和字符：double、float、char"><span class="no">2.2</span> 小数和字符：double、float、char<a class="to" href="#s2-2" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">用途</strong>：整数用 int，小数用 double 或 float，单个字符用 char。</p>
 <p class="lead"><strong class="tag">例题</strong>：存一个价格 12.5 和一个等级字符 A，输出它们。</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -60,8 +60,8 @@
 }</code></pre></div>
 <p class="lead"><strong class="tag">解释</strong>：</p>
 <ul>
-<li>double 存小数，用 <code>%f</code> 输出。<code>%f</code> 默认显示 6 位小数，所以整行输出 <code>12.500000 A</code>（控制小数位数见 <a href="#s2-4">2.4</a> 节）。</li>
-<li>char 存一个字符。字符要用单引号括起来：'A'、'+'、' '（空格）。用 <code>%c</code> 输出。</li>
+<li>double 存小数，用 <code class="n">%f</code> 输出。<code class="n">%f</code> 默认显示 6 位小数，所以整行输出 <code class="n">12.500000 A</code>（控制小数位数见 <a href="#s2-4">2.4</a> 节）。</li>
+<li>char 存一个字符。字符要用单引号括起来：'A'、'+'、' '（空格）。用 <code class="n">%c</code> 输出。</li>
 <li>双引号括起来的是字符串，单引号括起来的是一个字符，"A" 和 'A' 不是一回事。</li>
 </ul>
 <p>类型与格式符对照表（scanf 一列在 <a href="03-input.html#s3-1">3.1</a>、<a href="03-input.html#s3-2">3.2</a> 节讲）：</p>
@@ -114,14 +114,14 @@
 </tbody>
 </table></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li>double 输出用 <code>%f</code>，输入用 <code>%lf</code>。这是最容易混的地方。</li>
-<li>小数存进 int 变量，小数部分直接丢掉，不报错：<code>int price = 9.8;</code> 存的是 9。</li>
-<li>char 只能存单引号括起来的一个字符。<code>char grade = "A";</code> 新版 gcc 直接报错；老版本只给警告，存进去的是一个乱字符。</li>
+<li>double 输出用 <code class="n">%f</code>，输入用 <code class="n">%lf</code>。这是最容易混的地方。</li>
+<li>小数存进 int 变量，小数部分直接丢掉，不报错：<code class="m">int price = 9.8;</code> 存的是 9。</li>
+<li>char 只能存单引号括起来的一个字符。<code class="m">char grade = "A";</code> 新版 gcc 直接报错；老版本只给警告，存进去的是一个乱字符。</li>
 </ul></div>
 
 <p>自己写程序时，小数没有特别要求就一律用 double。</p>
-<h2 id="s2-3" data-t="2.3 声明时赋初值；没赋值的变量不能直接用"><a class="to" href="#s2-3" aria-label="这一节的链接">#</a><span class="no">2.3</span>声明时赋初值；没赋值的变量不能直接用</h2>
-<p class="lead"><strong class="tag">写法</strong>：<code>int sum = 0;</code>、<code>double rate = 0.05;</code>、<code>char c = 'm';</code></p>
+<h2 id="s2-3" data-t="2.3 声明时赋初值；没赋值的变量不能直接用"><span class="no">2.3</span> 声明时赋初值；没赋值的变量不能直接用<a class="to" href="#s2-3" aria-label="本节链接">#</a></h2>
+<p class="lead"><strong class="tag">写法</strong>：<code class="n">int sum = 0;</code>、<code class="m">double rate = 0.05;</code>、<code class="m">char c = 'm';</code></p>
 <p>变量声明后如果一直没赋值，里面是一个不确定的数，俗称“垃圾值”。拿它去计算或输出，结果不可预料。运行时可能碰巧看到 0，换一台电脑就可能是别的数，所以不能指望它。“用来累加的 sum”这类变量，一定要先赋初值（<a href="08-loops.html#s8-4">8.4</a> 节）。</p>
 <p class="lead"><strong class="tag">例题</strong>：a 的初值是 10，加 5 后输出。</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -132,12 +132,12 @@
     printf(<i class="s">"%d\n"</i>, a);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输出 <code>15</code>。</p>
-<p class="lead"><strong class="tag">解释</strong>：<code>a = a + 5;</code> 先算右边 10+5 得 15，再存回 a。赋值语句可以用变量自己的旧值算出新值。</p>
-<p class="lead"><strong class="tag">声明的位置</strong>：变量一般在 main 的开头集中声明；也可以在语句中间声明，只要写在第一次使用之前，例如先算出 sum，再写 <code>double avg = sum / 3.0;</code>。</p>
-<p class="lead"><strong class="tag">一行声明几个变量</strong>：<code>=</code> 只给紧挨着它的那一个变量赋初值。<code>int a, b, c = 0;</code> 只有 c 是 0，a、b 仍是垃圾值；要都为 0，写 <code>int a = 0, b = 0, c = 0;</code>。</p>
-<h2 id="s2-4" data-t="2.4 保留几位小数：%.2f、%f、%.0f"><a class="to" href="#s2-4" aria-label="这一节的链接">#</a><span class="no">2.4</span>保留几位小数：%.2f、%f、%.0f</h2>
-<p class="lead"><strong class="tag">用途</strong>：要“保留 n 位小数”“精确到小数点后 n 位”时，用 <code>%.nf</code> 控制显示几位。</p>
+<p>输出 <code class="n">15</code>。</p>
+<p class="lead"><strong class="tag">解释</strong>：<code class="n">a = a + 5;</code> 先算右边 10+5 得 15，再存回 a。赋值语句可以用变量自己的旧值算出新值。</p>
+<p class="lead"><strong class="tag">声明的位置</strong>：变量一般在 main 的开头集中声明；也可以在语句中间声明，只要写在第一次使用之前，例如先算出 sum，再写 <code class="m">double avg = sum / 3.0;</code>。</p>
+<p class="lead"><strong class="tag">一行声明几个变量</strong>：<code class="n">=</code> 只给紧挨着它的那一个变量赋初值。<code class="m">int a, b, c = 0;</code> 只有 c 是 0，a、b 仍是垃圾值；要都为 0，写 <code class="m">int a = 0, b = 0, c = 0;</code>。</p>
+<h2 id="s2-4" data-t="2.4 保留几位小数：%.2f、%f、%.0f"><span class="no">2.4</span> 保留几位小数：%.2f、%f、%.0f<a class="to" href="#s2-4" aria-label="本节链接">#</a></h2>
+<p class="lead"><strong class="tag">用途</strong>：要“保留 n 位小数”“精确到小数点后 n 位”时，用 <code class="n">%.nf</code> 控制显示几位。</p>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -182,17 +182,17 @@
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
 <p>输出 <code>78.54 78.5 78.540 78.539750 79</code>。五个格式符用的是同一个 x，互不影响：printf 只决定怎么显示，不会改动 x 里存的数。</p>
-<p class="lead"><strong class="tag">注意</strong>：两种特殊情况。一是恰好处在“一半”时，printf 取偶数的一边：2.5 用 <code>%.0f</code> 显示 2，3.5 显示 4。二是很多小数在计算机里存的是近似值，比如 2.675 实际存成 2.67499…，所以 <code>%.2f</code> 显示 2.67。只是想显示成 n 位小数，直接用 <code>%.nf</code>；要先把数值四舍五入、再拿去参加计算时，才用 <a href="05-digits-math-chars.html#s5-4">5.4</a> 节的 round。</p>
-<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：格式符要和数的类型对上。把 int 变量直接配 <code>%f</code> 输出，结果是乱的，解决办法见 <a href="04-arithmetic.html#s4-3">4.3</a> 节；反过来，把 double 配 <code>%d</code> 也是乱数，比如 3.14 用 <code>%d</code> 输出，得到的是 -1047244888 这样的数。</p></div>
-<h2 id="s2-5" data-t="2.5 宽度与对齐：%4d、%-4d、%04d、%15.6f"><a class="to" href="#s2-5" aria-label="这一节的链接">#</a><span class="no">2.5</span>宽度与对齐：%4d、%-4d、%04d、%15.6f</h2>
+<p class="lead"><strong class="tag">注意</strong>：两种特殊情况。一是恰好处在“一半”时，printf 取偶数的一边：2.5 用 <code class="n">%.0f</code> 显示 2，3.5 显示 4。二是很多小数在计算机里存的是近似值，比如 2.675 实际存成 2.67499…，所以 <code class="n">%.2f</code> 显示 2.67。只是想显示成 n 位小数，直接用 <code class="n">%.nf</code>；要先把数值四舍五入、再拿去参加计算时，才用 <a href="05-digits-math-chars.html#s5-4">5.4</a> 节的 round。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：格式符要和数的类型对上。把 int 变量直接配 <code class="n">%f</code> 输出，结果是乱的，解决办法见 <a href="04-arithmetic.html#s4-3">4.3</a> 节；反过来，把 double 配 <code class="n">%d</code> 也是乱数，比如 3.14 用 <code class="n">%d</code> 输出，得到的是 -1047244888 这样的数。</p></div>
+<h2 id="s2-5" data-t="2.5 宽度与对齐：%4d、%-4d、%04d、%15.6f"><span class="no">2.5</span> 宽度与对齐：%4d、%-4d、%04d、%15.6f<a class="to" href="#s2-5" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">用途</strong>：需要“占 4 位右对齐”“左对齐占 15 位”“不足补 0”时使用。</p>
 <p class="lead"><strong class="tag">规则</strong>：</p>
 <ul>
 <li>% 后面的数字表示“至少占几列”。内容不够宽时补空格，默认补在左边，也就是右对齐。</li>
-<li>数字前加 <code>-</code> 表示左对齐，空格补在右边。</li>
-<li>数字前加 <code>0</code> 表示左边用 0 补。</li>
+<li>数字前加 <code class="n">-</code> 表示左对齐，空格补在右边。</li>
+<li>数字前加 <code class="n">0</code> 表示左边用 0 补。</li>
 <li>内容比宽度长时照原样完整输出，不会截断。</li>
-<li>小数的宽度包括小数点：<code>%15.6f</code> 表示一共至少占 15 列，其中 6 位小数。</li>
+<li>小数的宽度包括小数点：<code class="n">%15.6f</code> 表示一共至少占 15 列，其中 6 位小数。</li>
 </ul>
 <p class="lead"><strong class="tag">例题</strong>：用方括号把每个输出框起来，看清补的空格在哪里。方括号只是为了看清，平时不用加。</p>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -209,14 +209,14 @@
 [ 95.00][2026]</code></pre></div>
 <p class="lead"><strong class="tag">解释</strong>：</p>
 <ul>
-<li><code>%4d</code> 输出 7 占 4 列，左边补 3 个空格；<code>%-4d</code> 把空格补在右边；<code>%04d</code> 用 0 补；<code>%02d</code> 输出 3 得到 03。</li>
-<li>2026.125000 一共 11 个字符，<code>%-15.6f</code> 在右边补 4 个空格；3.250000 一共 8 个字符，<code>%15.6f</code> 在左边补 7 个空格。</li>
-<li><code>%2d</code> 输出 2026：内容比宽度长，原样输出。</li>
+<li><code class="n">%4d</code> 输出 7 占 4 列，左边补 3 个空格；<code class="n">%-4d</code> 把空格补在右边；<code class="n">%04d</code> 用 0 补；<code class="n">%02d</code> 输出 3 得到 03。</li>
+<li>2026.125000 一共 11 个字符，<code class="n">%-15.6f</code> 在右边补 4 个空格；3.250000 一共 8 个字符，<code class="n">%15.6f</code> 在左边补 7 个空格。</li>
+<li><code class="n">%2d</code> 输出 2026：内容比宽度长，原样输出。</li>
 </ul>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：左对齐的数如果在行尾，右边补的空格也是输出的一部分，只是屏幕上看不出来。</p></div>
-<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<h2 id="exercises" data-t="本章练习">本章练习<a class="to" href="#exercises" aria-label="本节链接">#</a></h2>
 <p>先自己写，写完再点开答案对照。</p>
-<p class="lead ex"><strong class="tag">练习 1</strong>：电影票每张 35.5 元，买 4 张。用变量存单价和张数，算出总价，输出 <code>total=142.00</code>。</p>
+<p class="lead ex"><strong class="tag">练习 1</strong>：电影票每张 35.5 元，买 4 张。用变量存单价和张数，算出总价，输出 <code class="n">total=142.00</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -227,9 +227,9 @@
     printf(<i class="s">"total=%.2f\n"</i>, price * count);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>单价带小数，用 double；张数是整数，用 int。小数乘整数，结果还是小数，所以用 <code>%.2f</code>（<a href="#s2-4">2.4</a> 节）。</p>
+<p>单价带小数，用 double；张数是整数，用 int。小数乘整数，结果还是小数，所以用 <code class="n">%.2f</code>（<a href="#s2-4">2.4</a> 节）。</p>
 </details>
-<p class="lead ex"><strong class="tag">练习 2</strong>：用三个 int 变量存 9、5、7，输出成电子表的样子：<code>09:05:07</code>。</p>
+<p class="lead ex"><strong class="tag">练习 2</strong>：用三个 int 变量存 9、5、7，输出成电子表的样子：<code class="n">09:05:07</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -239,7 +239,7 @@
     printf(<i class="s">"%02d:%02d:%02d\n"</i>, h, m, s);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p><code>%02d</code> 表示至少占 2 列，不够就在左边补 0（<a href="#s2-5">2.5</a> 节）。冒号是普通字符，原样输出。</p>
+<p><code class="n">%02d</code> 表示至少占 2 列，不够就在左边补 0（<a href="#s2-5">2.5</a> 节）。冒号是普通字符，原样输出。</p>
 </details>
 <p class="lead ex"><strong class="tag">练习 3</strong>：x = 3.14159。分三行输出 x：分别保留 1 位、2 位、4 位小数，每个都占 10 列、右对齐。</p>
 <details>
@@ -257,7 +257,7 @@
 <div class="code out"><pre><code>       3.1
       3.14
     3.1416</code></pre></div>
-<p>宽度和小数位数可以一起写：<code>%10.2f</code> 是一共占 10 列、其中 2 位小数（<a href="#s2-5">2.5</a> 节）。</p>
+<p>宽度和小数位数可以一起写：<code class="n">%10.2f</code> 是一共占 10 列、其中 2 位小数（<a href="#s2-5">2.5</a> 节）。</p>
 </details>
 <p class="lead ex"><strong class="tag">练习 4</strong>：先不运行，写出下面程序的两行输出，再运行核对：</p>
 <div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a, b = <i class="n">3</i>;
@@ -268,10 +268,10 @@ a = b;
 printf(<i class="s">"%d %d\n"</i>, a, b);</code></pre></div>
 <details>
 <summary>参考答案</summary>
-<p>输出 <code>3 4</code> 和 <code>4 4</code>。<code>a = b;</code> 只是把 b 当时的值抄一份给 a，之后 b 再变，a 不会跟着变；要让 a 也变，得再赋值一次（<a href="#s2-1">2.1</a>、<a href="#s2-3">2.3</a> 节）。</p>
+<p>输出 <code class="n">3 4</code> 和 <code class="n">4 4</code>。<code class="n">a = b;</code> 只是把 b 当时的值抄一份给 a，之后 b 再变，a 不会跟着变；要让 a 也变，得再赋值一次（<a href="#s2-1">2.1</a>、<a href="#s2-3">2.3</a> 节）。</p>
 </details>
-<div class="finish"><button type="button" data-ch="02" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="01-program-structure.html"><span>上一章</span>第 1 章 程序的骨架</a><a rel="next" href="03-input.html"><span>下一章</span>第 3 章 输入</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s2-1">2.1 变量与 %d</a></li><li><a href="#s2-2">2.2 小数和字符：double、float、char</a></li><li><a href="#s2-3">2.3 声明时赋初值；没赋值的变量不能直接用</a></li><li><a href="#s2-4">2.4 保留几位小数：%.2f、%f、%.0f</a></li><li><a href="#s2-5">2.5 宽度与对齐：%4d、%-4d、%04d、%15.6f</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
-<script src="../data.js?e313a22c"></script>
-<script src="../site.js?e313a22c"></script>
+<div class="finish"><button type="button" data-ch="02" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="01-program-structure.html"><span>上一章</span>第 1 章 程序的骨架</a><a rel="next" href="03-input.html"><span>下一章</span>第 3 章 输入</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s2-1">2.1 变量与 %d</a></li><li><a href="#s2-2">2.2 小数和字符：double、float、char</a></li><li><a href="#s2-3">2.3 声明时赋初值；没赋值的变量不能直接用</a></li><li><a href="#s2-4">2.4 保留几位小数：%.2f、%f、%.0f</a></li><li><a href="#s2-5">2.5 宽度与对齐：%4d、%-4d、%04d、%15.6f</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，在 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues/new?template=error.yml&amp;where=C%20%E7%AC%AC%202%20%E7%AB%A0%20%E5%8F%98%E9%87%8F%E4%B8%8E%E8%BE%93%E5%87%BA">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?536695d5"></script>
+<script src="../site.js?536695d5"></script>
 </body>
 </html>

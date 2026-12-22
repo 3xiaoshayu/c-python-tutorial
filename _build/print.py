@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(sys.ar
 BODY = os.environ.get('BODY', 'serif')
 COLOR = {'c': dict(cover='#cfe6d6', dye='#17503c', line='#9cc9b1', hair='#d3e2d9', code='#f3f8f4', com='#5f7168'), 'python': dict(cover='#cddff2', dye='#1c3f70', line='#93b4d9', hair='#d3dfec', code='#f3f7fc', com='#5d6d80')}
 LONG = {'基础': '基础：从第一行代码到循环', '进阶': '进阶：函数、数组和字符串'}
-LIC = '本教程采用 CC BY-NC-SA 4.0 许可协议：转发和修改请注明出处，不能用于商业用途，修改后的版本用同样的协议发布。'
+LIC = '内容采用 CC BY-NC-SA 4.0 许可：转发和修改要注明出处，不能用于商业用途，<br>修改后的版本用同样的许可发布。网站：<a href="https://3xiaoshayu.github.io/c-python-tutorial/">3xiaoshayu.github.io/c-python-tutorial</a>'
 
 
 # ---------------------------------------------------------------- content
@@ -28,8 +28,7 @@ def anchors(h, own):
         if a == 'exercises': a = ''
         if a: return f'href="#{a}"'
         k = {'appendix-cheatsheet.md': 'a', 'appendix-errors.md': 'b'}.get(f, f[:2]); return f'href="#c{k}"' if f else f'href="#{own}"'
-    h = re.sub(r'<td.*?</td>', lambda m: re.sub(r'<code>([^<]*)</code>', lambda c: f'<code class="n">{c[1]}</code>' if len(html.unescape(c[1])) <= 16 else c[0], m[0]), h, flags=re.S)
-    return re.sub(r'href="([^"]*)"', go, h)
+    return B.tidy(re.sub(r'href="([^"]*)"', go, h))
 
 
 def pull(nodes):
@@ -127,10 +126,10 @@ h1.big{{font-size:25pt;margin-bottom:6mm}} h1.big.in{{margin-top:14mm;break-afte
 h2{{font-size:25pt;margin-bottom:6mm}} h2 small{{display:block;font-size:12.5pt;color:{k["dye"]}}}
 h2.mid,h1.big~h2,h3{{font-size:14.5pt;margin:8.5mm 0 3mm}} h2.mid span,h3 span{{color:{k["dye"]};margin-right:.18em}}
 h4,.in~h3{{font-size:12pt;margin:5mm 0 2mm}}
-.fig{{display:block;width:100%;margin:0 0 6mm;break-inside:avoid}}
+.fig{{display:block;width:calc(100% - 1.2pt);margin:0 0 6mm;break-inside:avoid}}
 p{{margin:0 0 2.3mm;orphans:2;widows:2;text-align:justify}}
 p:has(+ .code),p:has(+ .table),p:has(+ ul),p:has(+ ol){{break-after:avoid}}
-ul,ol{{margin:0 0 2.6mm;padding-left:5.4mm}} li{{margin:0 0 1.1mm;text-align:justify}} li::marker{{color:{k["dye"]}}}
+ul,ol{{margin:0 0 2.6mm;padding-left:5.4mm}} li{{margin:0 0 1.1mm;text-align:justify}} .rag{{text-align:left}} li::marker{{color:{k["dye"]}}}
 b,strong{{font-weight:700}} .tag{{color:{k["dye"]}}}
 sup{{font-size:.68em;line-height:0}} a{{color:inherit;text-decoration:none}} section a{{color:{k["dye"]}}}
 code{{font:500 .89em Mono,Hei;background:{k["code"]};padding:.3pt 2.6pt;white-space:break-spaces;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
@@ -141,11 +140,11 @@ code{{font:500 .89em Mono,Hei;background:{k["code"]};padding:.3pt 2.6pt;white-sp
 .code i{{font-style:normal}} .code .k{{color:{k["dye"]};font-weight:700}} .code .s{{color:#8a4a12}} .code .c{{color:{k["com"]}}} .code .p{{color:#586374}} .code .z{{font:inherit;font-family:Hei;display:inline-block;width:calc(var(--z)*1.2em);letter-spacing:.2em}}
 .trap{{border-left:1.7pt solid #d3222a;padding-left:4.6mm;margin:3.6mm 0 3.8mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}} .trap>:last-child{{margin-bottom:0}} .trap:not(:has(.code)){{break-inside:avoid}}
 .hand{{font:400 1.72em/1 HandL,Hand;color:#d3222a;vertical-align:-.13em}} .hot{{font:400 1.75em/0 HandL;color:#d3222a;margin-right:.25em;vertical-align:-.1em}}
-.table{{margin:1mm 0 3.6mm}} table{{border-collapse:collapse;font-size:.945em;line-height:1.62;min-width:62mm;max-width:calc(100% - 1.2pt)}} td code.n{{white-space:nowrap}} tr{{break-inside:avoid}} table:not(:has(tbody tr:nth-child(6))){{break-inside:avoid}}
+.table{{margin:1mm 0 3.6mm}} table{{border-collapse:collapse;font-size:.945em;line-height:1.62;min-width:62mm;max-width:calc(100% - 1.2pt)}} code.n,code.m{{white-space:pre}} tr{{break-inside:avoid}} table:not(:has(tbody tr:nth-child(6))){{break-inside:avoid}}
 th,td{{border:.6pt solid {k["line"]};padding:1.25mm 2.6mm;text-align:left;vertical-align:top}} th{{background:{k["code"]};white-space:nowrap}}
 .ex{{margin-top:4.6mm}} .from{{font-size:.92em;color:#586374;break-after:avoid}} .ans{{margin-bottom:4.4mm}} .ans>p:first-child{{break-after:avoid;margin-bottom:1.4mm}}
 section.tight{{line-height:1.69}} section.tight p{{margin-bottom:2mm}} section.tight .code code{{line-height:1.5}} section.tight .code{{padding-top:2.2mm;padding-bottom:2.2mm;margin-bottom:3mm}} section.tight h3{{margin-top:7.4mm}} section.tight .ex{{margin-top:3.6mm}} section.tight th,section.tight td{{padding-top:1mm;padding-bottom:1mm}}
-.cover{{height:297mm;position:relative;break-after:page}} .cover p{{position:absolute;left:34mm;right:34mm;bottom:14.5mm;margin:0;text-align:center;text-wrap:balance;font:400 8.6pt/1.7 Book;color:{k["dye"]}}}
+.cover{{height:297mm;position:relative;break-after:page}} .cover p{{position:absolute;left:0;right:0;bottom:18.6mm;margin:0;text-align:center;white-space:nowrap;font:400 8.6pt/1.7 Book;color:{k["dye"]}}} .cover a{{color:inherit;text-decoration:none}}
 .toc{{page:toc}} .toc h1{{font-size:25pt;margin-bottom:5mm}} .toc>div{{columns:2;column-gap:11mm;font-size:9.6pt;line-height:1.62}}
 .toc a{{display:block;position:relative;overflow:hidden;padding-right:2.6em;break-inside:avoid}} .toc a span::after{{content:"";position:absolute;width:100%;margin-left:1.4mm;height:1em;border-bottom:.7pt dotted {k["line"]}}} .toc a b{{position:absolute;right:0;bottom:0;width:2.1em;text-align:right;background:#fff;font-weight:400}}
 .toc .t1{{font:900 11.5pt/1.5 Song;color:{k["dye"]};margin-top:3.6mm;break-after:avoid}} .toc .t2{{font-weight:700;margin-top:1.7mm;break-after:avoid}} .toc .t2 b{{font-weight:700}} .toc .t3{{padding-left:1.1em}} .toc a:first-child{{margin-top:0}} .toc.flat .t2{{font-weight:400;margin-top:0;break-after:auto}} .toc.flat .t2 b{{font-weight:400}}
@@ -171,10 +170,26 @@ def gaps(pdf):
     return o
 
 
+RAG = """() => {
+  document.body.style.width = '172mm'; const out = [];
+  for (const x of document.querySelectorAll('[data-i]')) {
+    const c = getComputedStyle(x); if (c.textAlign !== 'justify' || [...x.children].some(k => /^(P|UL|OL|DIV|PRE)$/.test(k.tagName))) continue;
+    x.style.textAlign = 'left'; const right = x.getBoundingClientRect().right - parseFloat(c.paddingRight) - parseFloat(c.borderRightWidth), em = parseFloat(c.fontSize), L = [], r = document.createRange(); r.selectNodeContents(x);
+    for (const q of r.getClientRects()) {
+      if (!q.width) continue; const m = (q.top + q.bottom) / 2, l = L.find(l => Math.abs(l.m - m) < em * .7);
+      if (l) { l.a = Math.min(l.a, q.left); l.z = Math.max(l.z, q.right); } else L.push({ m, a: q.left, z: q.right });
+    }
+    const k = Math.max(0, ...L.slice(0, -1).map(l => (right - l.z) / (l.z - l.a))); if (k > .04) out.push([+x.dataset.i, k, x.textContent.slice(0, 40)]); x.style.textAlign = '';
+  }
+  return out; }"""
+
+
 def make(kind):
     body, heads, pages = (c_book if kind == 'c' else py_book)(); title = {'c': 'C 语言入门教程', 'python': 'Python 基础速查手册'}[kind]; out = f'{W}/{ {"c": "c-tutorial", "python": "python-handbook"}[kind]}.pdf'
     body = re.sub('[⁰¹²³⁴⁵⁶⁷⁸⁹]+', lambda m: '<sup>' + ''.join(str('⁰¹²³⁴⁵⁶⁷⁸⁹'.index(c)) for c in m[0]) + '</sup>', body); s = soup(body); blocks = s.select('.code')
     for i, b in enumerate(blocks): b['id'] = f'k{i}'
+    para = s.select('p,li')
+    for i, x in enumerate(para): x['data-i'] = i
     cut = set(); tight = set(); tried = set(); lines = [b.get_text().count('\n') + 1 for b in blocks]; fonts(s.get_text() + LIC + title + '目录0123456789第页附' + ''.join(t for _, _, t in heads) + ''.join(t for _, t in pages)); css = sheet(kind, pages)
     def doc(num, probe):
         for i, b in enumerate(blocks): b['class'] = [c for c in b['class'] if c not in ('cut', 'long')] + (['cut'] if i in cut else [])
@@ -184,6 +199,8 @@ def make(kind):
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium')); g = b.new_page(); num = {}; was = {}
         def go(path, probe): open(W + '/book.html', 'w').write(doc(num, probe)); g.goto(f'file://{W}/book.html', wait_until='load'); g.evaluate('document.fonts.ready.then(()=>1)'); g.pdf(path=path, prefer_css_page_size=True, print_background=True, outline=True, tagged=True); return PdfReader(path)
+        go(W + '/probe.pdf', False); rag = g.evaluate(RAG); print(kind, '行尾不强行对齐的段落', len(rag), '/', len(para))   # lines that would be pulled apart to reach the margin
+        for i, _, _ in rag: para[i]['class'] = para[i].get('class', []) + ['rag']
         for turn in range(24):
             r = go(W + '/probe.pdf', True); D = r.named_destinations; at = {k.lstrip('/'): (r.get_destination_page_number(v) + 1, float(v.top or 0)) for k, v in D.items()}; new = {i: at[i][0] for _, i, _ in heads}; G = gaps(W + '/probe.pdf'); last = len(r.pages) - 1; more = set()
             for pg in range(3, last):

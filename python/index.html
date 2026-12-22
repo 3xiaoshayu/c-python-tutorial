@@ -11,15 +11,15 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<link rel="stylesheet" href="../site.css?e313a22c">
+<link rel="stylesheet" href="../site.css?536695d5">
 </head>
 <body class="book" data-page="python/index.html">
 <a class="skip" href="#main">跳到正文</a>
 <aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>Python</b><span>基础速查手册</span></a><nav aria-label="目录"><h2>基础</h2><ol><li><a href="#p1"><i>1</i><span>输出 print()</span></a></li><li><a href="#p2"><i>2</i><span>输入 input()</span></a></li><li><a href="#p3"><i>3</i><span>变量与赋值</span></a></li><li><a href="#p4"><i>4</i><span>数据类型与转换</span></a></li><li><a href="#p5"><i>5</i><span>运算符</span></a></li><li><a href="#p6"><i>6</i><span>字符串</span></a></li><li><a href="#p7"><i>7</i><span>f-string 格式化</span></a></li></ol><h2>流程控制</h2><ol><li><a href="#p8"><i>8</i><span>条件判断 if / elif / else</span></a></li><li><a href="#p9"><i>9</i><span>for 循环和 range</span></a></li><li><a href="#p10"><i>10</i><span>while 循环</span></a></li><li><a href="#p11"><i>11</i><span>嵌套循环</span></a></li></ol><h2>数据和函数</h2><ol><li><a href="#p12"><i>12</i><span>列表 list</span></a></li><li><a href="#p13"><i>13</i><span>元组 tuple</span></a></li><li><a href="#p14"><i>14</i><span>三种序列对比：列表、元组、字符串</span></a></li><li><a href="#p15"><i>15</i><span>字典 dict</span></a></li><li><a href="#p16"><i>16</i><span>函数</span></a></li><li><a href="#p17"><i>17</i><span>返回多个值</span></a></li></ol><h2>工具</h2><ol><li><a href="#p18"><i>18</i><span>random 模块</span></a></li><li><a href="#p19"><i>19</i><span>math 模块</span></a></li><li><a href="#p20"><i>20</i><span>累加、累乘、计数</span></a></li><li><a href="#p21"><i>21</i><span>min / max、break、for-else</span></a></li></ol><h2>附录</h2><ul><li><a href="#pa" class=plain><span>附录 A　常用写法汇总</span></a></li><li><a href="#pb" class=plain><span>附录 B　输出格式检查</span></a></li><li><a href="#pc" class=plain><span>附录 C　报错对照表</span></a></li><li><a href="#pd" class=plain><span>附录 D　自测 12 题</span></a></li><li><a href="#pe" class=plain><span>附录 E　学习顺序建议</span></a></li></ul></nav><p class="books"><a href="../c/00-getting-started.html">C 语言教程</a>，<a href="../pdf/python-handbook.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1>Python 基础速查手册</h1>
 <p>一份可以从头读、也可以随手查的 Python 基础语法手册。适合学过一遍、想理清重点的人，也适合写代码时忘了写法来查。看不懂报错，查<a href="#pc">附录 C</a>；学完想检验一下，做<a href="#pd">附录 D</a> 的 12 道题。</p>
 <p>每个知识点按同一个顺序写：<strong>是什么 → 写法 → 常见用法 → 易错 → 什么时候用</strong>。代码注释里的结果都实际运行过。</p>
-<p class="lead"><strong class="tag">怎么运行这些代码</strong>：到 <a href="https://www.python.org/">python.org</a> 下载安装 Python 3，打开自带的 IDLE，新建文件，粘贴代码，保存成 <code>.py</code> 结尾，按 F5 运行。习惯命令行的，写 <code>python 文件名.py</code>（macOS、Linux 上写 <code>python3</code>）。</p>
-<p class="lead"><strong class="tag">不装也能试</strong>：点代码旁边的“运行”，结果就出在下面。代码可以直接改，改坏了点“还原”。</p><div data-fix="py"><noscript><p>想算 3 加 4。写成 <code>&quot;3&quot; + &quot;4&quot;</code> 不对。&quot;3&quot; + &quot;4&quot; 得 34，带引号的是文字，只会拼起来；先用 int 转成整数再加，才得 7。</p></noscript></div><h2 id="p1" data-t="1 输出 print()"><a class="to" href="#p1" aria-label="这一节的链接">#</a><span class="no">1</span>输出 print()</h2>
+<p class="lead"><strong class="tag">怎么运行这些代码</strong>：到 <a href="https://www.python.org/">python.org</a> 下载安装 Python 3，打开自带的 IDLE，新建文件，粘贴代码，保存成 <code class="n">.py</code> 结尾，按 F5 运行。习惯命令行的，写 <code class="m">python 文件名.py</code>（macOS、Linux 上写 <code class="n">python3</code>）。</p>
+<p class="lead"><strong class="tag">不装也能试</strong>：点代码旁边的“运行”，结果就出在下面。代码可以直接改，改坏了点“还原”。</p><div data-fix="py"><noscript><p>想算 3 加 4。写成 <code>&quot;3&quot; + &quot;4&quot;</code> 不对。&quot;3&quot; + &quot;4&quot; 得 34，带引号的是文字，只会拼起来；先用 int 转成整数再加，才得 7。</p></noscript></div><h2 id="p1" data-t="1 输出 print()"><span class="no">1</span> 输出 print()<a class="to" href="#p1" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：把内容显示到屏幕。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code>name = <i class="s">"小明"</i>
@@ -32,16 +32,16 @@ print(<i class="s">"<b class="z" style="--z:4">……完成</b>"</i>)           
 <p class="lead"><strong class="tag">常见用法</strong>：</p>
 <ul>
 <li>直接输出一句话，或者输出拼好的 f-string（<a href="#p7">第 7 节</a>）。</li>
-<li>几个值之间要用固定的符号隔开，用 <code>sep</code>：<code>print("a", "b", "c", sep=" | ")</code> 输出 <code>a | b | c</code>。</li>
-<li>每行输出一个值，连续写几个 <code>print</code> 就行，它会自动换行。</li>
+<li>几个值之间要用固定的符号隔开，用 <code class="n">sep</code>：<code>print("a", "b", "c", sep=" | ")</code> 输出 <code class="n">a | b | c</code>。</li>
+<li>每行输出一个值，连续写几个 <code class="n">print</code> 就行，它会自动换行。</li>
 </ul>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li><code>sep</code> 只出现在值与值之间，开头和结尾不会加：<code>print("a", "b", sep="|")</code> 输出 <code>a|b</code>。</li>
-<li>用逗号隔开多个值时，中间会自动补一个空格。不想要空格，就用 f-string 拼成一个字符串，或者写 <code>sep=""</code>。</li>
+<li><code class="n">sep</code> 只出现在值与值之间，开头和结尾不会加：<code class="m">print("a", "b", sep="|")</code> 输出 <code class="n">a|b</code>。</li>
+<li>用逗号隔开多个值时，中间会自动补一个空格。不想要空格，就用 f-string 拼成一个字符串，或者写 <code class="n">sep=""</code>。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：任何要把结果显示出来的地方。</p>
-<h2 id="p2" data-t="2 输入 input()"><a class="to" href="#p2" aria-label="这一节的链接">#</a><span class="no">2</span>输入 input()</h2>
+<h2 id="p2" data-t="2 输入 input()"><span class="no">2</span> 输入 input()<a class="to" href="#p2" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：从键盘读一行，得到的永远是字符串。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-in="你好
@@ -55,22 +55,22 @@ n = int(input())                   <i class="c"># 读一个整数</i>
 x = float(input())                 <i class="c"># 读一个小数</i>
 a, b = input().split()             <i class="c"># 一行读两个，用空格隔开，得到两个字符串</i>
 c, d = map(int, input().split())   <i class="c"># 一行读两个整数</i></code></pre></div>
-<p>最后一句里，<code>split()</code> 先把一行拆开，<code>map(int, …)</code> 再把拆出来的每一个都转成整数。</p>
+<p>最后一句里，<code class="n">split()</code> 先把一行拆开，<code class="n">map(int, …)</code> 再把拆出来的每一个都转成整数。</p>
 <p class="lead"><strong class="tag">常见用法</strong>：</p>
 <ul>
-<li>名字、编号、一段文字，直接 <code>input()</code>，本来就要字符串。</li>
-<li>价格、身高、温度这类可能带小数的，用 <code>float(input())</code>。</li>
-<li>个数、年龄这类整数，用 <code>int(input())</code>。</li>
-<li>输入分成几行，就写几个 <code>input()</code>，顺序和输入一致。</li>
+<li>名字、编号、一段文字，直接 <code class="n">input()</code>，本来就要字符串。</li>
+<li>价格、身高、温度这类可能带小数的，用 <code class="m">float(input())</code>。</li>
+<li>个数、年龄这类整数，用 <code class="n">int(input())</code>。</li>
+<li>输入分成几行，就写几个 <code class="n">input()</code>，顺序和输入一致。</li>
 </ul>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li><b class="hot" title="特别容易错">!</b>得到的是字符串。做数学运算前要先转成 <code>int</code> 或 <code>float</code>，否则会报错，或者变成拼接：<code>"3" + "4"</code> 是 <code>"34"</code>。</li>
-<li>编号前面带 0 时不要转成整数：<code>int("007")</code> 是 <code>7</code>，前面的 0 就没了。</li>
+<li><b class="hot" title="特别容易错">!</b>得到的是字符串。做数学运算前要先转成 <code class="n">int</code> 或 <code class="n">float</code>，否则会报错，或者变成拼接：<code class="n">"3" + "4"</code> 是 <code class="n">"34"</code>。</li>
+<li>编号前面带 0 时不要转成整数：<code class="n">int("007")</code> 是 <code class="n">7</code>，前面的 0 就没了。</li>
 <li>几个输入的顺序写反了，程序不会报错，但结果全错。</li>
 </ul></div>
 
-<p class="lead"><strong class="tag">什么时候用</strong>：需要用户提供数据时。后面要计算，就套上 <code>int()</code> 或 <code>float()</code>。</p>
-<h2 id="p3" data-t="3 变量与赋值"><a class="to" href="#p3" aria-label="这一节的链接">#</a><span class="no">3</span>变量与赋值</h2>
+<p class="lead"><strong class="tag">什么时候用</strong>：需要用户提供数据时。后面要计算，就套上 <code class="n">int()</code> 或 <code class="n">float()</code>。</p>
+<h2 id="p3" data-t="3 变量与赋值"><span class="no">3</span> 变量与赋值<a class="to" href="#p3" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：给一个值起名字，后面用名字来取它。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code>name = <i class="s">"小明"</i>
@@ -80,14 +80,14 @@ a, b = b, a       <i class="c"># 交换两个变量，现在 a 是 2，b 是 1</
 a, b = b, a + b   <i class="c"># 右边先全部算完，再一起赋给左边</i>
 print(a, b)       <i class="c"># 1 3</i></code></pre></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li>变量名区分大小写，<code>Age</code> 和 <code>age</code> 是两个变量。</li>
-<li><code>a, b = b, a + b</code> 不等于先写 <code>a = b</code> 再写 <code>b = a + b</code>。分两句写，第二句用到的 a 已经变了。</li>
-<li>变量要先赋值再使用，否则报 <code>NameError</code>。</li>
+<li>变量名区分大小写，<code class="n">Age</code> 和 <code class="n">age</code> 是两个变量。</li>
+<li><code class="m">a, b = b, a + b</code> 不等于先写 <code class="n">a = b</code> 再写 <code class="n">b = a + b</code>。分两句写，第二句用到的 a 已经变了。</li>
+<li>变量要先赋值再使用，否则报 <code class="n">NameError</code>。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：计算之前，先把已知的量都存成变量，式子更清楚，也不容易写错。</p>
-<h2 id="p4" data-t="4 数据类型与转换"><a class="to" href="#p4" aria-label="这一节的链接">#</a><span class="no">4</span>数据类型与转换</h2>
-<p class="lead"><strong class="tag">是什么</strong>：最常用的三种是 <code>int</code>（整数）、<code>float</code>（小数）、<code>str</code>（字符串）。判断的结果是第四种 <code>bool</code>，只有 <code>True</code> 和 <code>False</code> 两个值。</p>
+<h2 id="p4" data-t="4 数据类型与转换"><span class="no">4</span> 数据类型与转换<a class="to" href="#p4" aria-label="本节链接">#</a></h2>
+<p class="lead"><strong class="tag">是什么</strong>：最常用的三种是 <code class="n">int</code>（整数）、<code class="n">float</code>（小数）、<code class="n">str</code>（字符串）。判断的结果是第四种 <code class="n">bool</code>，只有 <code class="n">True</code> 和 <code class="n">False</code> 两个值。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code>int(<i class="s">"123"</i>)          <i class="c"># 123，字符串转整数</i>
 int(<i class="n">3.9</i>)            <i class="c"># 3，直接去掉小数部分，不四舍五入</i>
@@ -97,15 +97,15 @@ type(<i class="s">"abc"</i>)         <i class="c"># &lt;class 'str'&gt;，查看
 len(<i class="s">"36.5<b class="z" style="--z:1">℃</b>"</i>)       <i class="c"># 5，字符个数</i>
 round(<i class="n">3.14159</i>, <i class="n">2</i>)   <i class="c"># 3.14，保留 2 位小数，得到的还是数字</i></code></pre></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li><code>type()</code> 打印出来是 <code>&lt;class 'str'&gt;</code> 这样完整的一串。</li>
-<li>汉字、<code>℃</code>、<code>°</code> 在 <code>len()</code> 里都算 1 个字符。</li>
-<li><code>int("3.5")</code> 会报错。字符串里是小数时，先转 <code>float</code>，再转 <code>int</code>：<code>int(float("3.5"))</code>。</li>
-<li><code>round()</code> 得到的是数字，末尾的 0 会省掉：<code>round(2.50, 2)</code> 显示 <code>2.5</code>。要固定显示几位小数，用 f-string 的 <code>:.2f</code>（<a href="#p7">第 7 节</a>）。</li>
-<li>恰好在正中间时，<code>round()</code> 取偶数的一边：<code>round(2.5)</code> 是 <code>2</code>，<code>round(3.5)</code> 是 <code>4</code>。</li>
+<li><code class="n">type()</code> 打印出来是 <code class="m">&lt;class 'str'&gt;</code> 这样完整的一串。</li>
+<li>汉字、<code class="n">℃</code>、<code class="n">°</code> 在 <code class="n">len()</code> 里都算 1 个字符。</li>
+<li><code class="n">int("3.5")</code> 会报错。字符串里是小数时，先转 <code class="n">float</code>，再转 <code class="n">int</code>：<code class="m">int(float("3.5"))</code>。</li>
+<li><code class="n">round()</code> 得到的是数字，末尾的 0 会省掉：<code class="m">round(2.50, 2)</code> 显示 <code class="n">2.5</code>。要固定显示几位小数，用 f-string 的 <code class="n">:.2f</code>（<a href="#p7">第 7 节</a>）。</li>
+<li>恰好在正中间时，<code class="n">round()</code> 取偶数的一边：<code class="n">round(2.5)</code> 是 <code class="n">2</code>，<code class="n">round(3.5)</code> 是 <code class="n">4</code>。</li>
 </ul></div>
 
-<p class="lead"><strong class="tag">什么时候用</strong>：<code>input()</code> 之后要计算，或者想知道一个值是什么类型、有多长。</p>
-<h2 id="p5" data-t="5 运算符"><a class="to" href="#p5" aria-label="这一节的链接">#</a><span class="no">5</span>运算符</h2>
+<p class="lead"><strong class="tag">什么时候用</strong>：<code class="n">input()</code> 之后要计算，或者想知道一个值是什么类型、有多长。</p>
+<h2 id="p5" data-t="5 运算符"><span class="no">5</span> 运算符<a class="to" href="#p5" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：加减乘除、取余和乘方。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="table"><table>
@@ -152,18 +152,18 @@ round(<i class="n">3.14159</i>, <i class="n">2</i>)   <i class="c"># 3.14，保�
 </table></div>
 <p class="lead"><strong class="tag">常见用法</strong>：</p>
 <ul>
-<li>判断奇偶：<code>n % 2 == 0</code> 成立就是偶数。判断能不能被 5 整除：<code>n % 5 == 0</code>。</li>
-<li>取个位：<code>n % 10</code>。去掉个位：<code>n // 10</code>。</li>
-<li>在原来的值上改：<code>total += x</code> 等于 <code>total = total + x</code>，<code>-=</code>、<code>*=</code>、<code>/=</code> 同理。</li>
+<li>判断奇偶：<code class="n">n % 2 == 0</code> 成立就是偶数。判断能不能被 5 整除：<code class="n">n % 5 == 0</code>。</li>
+<li>取个位：<code class="n">n % 10</code>。去掉个位：<code class="n">n // 10</code>。</li>
+<li>在原来的值上改：<code class="n">total += x</code> 等于 <code class="m">total = total + x</code>，<code class="n">-=</code>、<code class="n">*=</code>、<code class="n">/=</code> 同理。</li>
 </ul>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li><b class="hot" title="特别容易错">!</b><code>/</code> 的结果一定是小数，能除尽也一样：<code>48 / 2</code> 是 <code>24.0</code>，不是 <code>24</code>。想要整数就用 <code>//</code>。</li>
-<li>乘方是 <code>**</code>，不是 <code>^</code>。<code>3 ^ 2</code> 不报错，但结果是 <code>1</code>，因为 <code>^</code> 是另一种运算。</li>
-<li>负数整除往小的方向取：<code>-7 // 2</code> 是 <code>-4</code>。</li>
+<li><b class="hot" title="特别容易错">!</b><code class="n">/</code> 的结果一定是小数，能除尽也一样：<code class="n">48 / 2</code> 是 <code class="n">24.0</code>，不是 <code class="n">24</code>。想要整数就用 <code class="n">//</code>。</li>
+<li>乘方是 <code class="n">**</code>，不是 <code class="n">^</code>。<code class="n">3 ^ 2</code> 不报错，但结果是 <code class="n">1</code>，因为 <code class="n">^</code> 是另一种运算。</li>
+<li>负数整除往小的方向取：<code class="n">-7 // 2</code> 是 <code class="n">-4</code>。</li>
 </ul></div>
 
-<p class="lead"><strong class="tag">什么时候用</strong>：所有计算。看到“平均分成几份”用 <code>/</code>，“每几个一组、分成几组、剩几个”用 <code>//</code> 和 <code>%</code>。</p>
-<h2 id="p6" data-t="6 字符串"><a class="to" href="#p6" aria-label="这一节的链接">#</a><span class="no">6</span>字符串</h2>
+<p class="lead"><strong class="tag">什么时候用</strong>：所有计算。看到“平均分成几份”用 <code class="n">/</code>，“每几个一组、分成几组、剩几个”用 <code class="n">//</code> 和 <code class="n">%</code>。</p>
+<h2 id="p6" data-t="6 字符串"><span class="no">6</span> 字符串<a class="to" href="#p6" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：一串字符。可以按编号取，可以切一段，可以查找、拆分。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code>s = <i class="s">"hello, python"</i>
@@ -181,22 +181,22 @@ s + <i class="s">"!"</i>              <i class="c"># 'hello, python!'，拼接</
 <i class="s">"7"</i>.isdigit()        <i class="c"># True，是不是数字</i></code></pre></div>
 <p class="lead"><strong class="tag">常见用法</strong>：</p>
 <ul>
-<li>取出一段：<code>"20261225"[0:4]</code> 是年份 <code>'2026'</code>，<code>"20261225"[4:6]</code> 是月份 <code>'12'</code>。</li>
-<li>编号补零：<code>"NO-" + "42".zfill(6)</code> 是 <code>'NO-000042'</code>。</li>
-<li>拆开一行输入：<code>a, b = input().split()</code>。</li>
-<li>数一段文字里有几个字母、几个数字：<code>for ch in s</code> 配合 <code>isalpha()</code>、<code>isdigit()</code>，<a href="#p20">第 20 节</a>有完整例子。</li>
+<li>取出一段：<code class="m">"20261225"[0:4]</code> 是年份 <code class="n">'2026'</code>，<code class="m">"20261225"[4:6]</code> 是月份 <code class="n">'12'</code>。</li>
+<li>编号补零：<code class="m">"NO-" + "42".zfill(6)</code> 是 <code class="n">'NO-000042'</code>。</li>
+<li>拆开一行输入：<code class="m">a, b = input().split()</code>。</li>
+<li>数一段文字里有几个字母、几个数字：<code class="n">for ch in s</code> 配合 <code class="n">isalpha()</code>、<code class="n">isdigit()</code>，<a href="#p20">第 20 节</a>有完整例子。</li>
 </ul>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li><b class="hot" title="特别容易错">!</b>切片包含开头、不包含结尾：<code>s[1:5]</code> 是编号 1、2、3、4，一共 4 个字符。</li>
-<li><b class="hot" title="特别容易错">!</b>编号从 0 开始，第 1 个字符是 <code>s[0]</code>。</li>
-<li>字符串不能就地修改，<code>s[0] = "H"</code> 会报错。要改就拼一个新的：<code>"H" + s[1:]</code>。</li>
-<li><code>split()</code> 得到的是列表，里面每一项还是字符串，要计算得再转一次。</li>
-<li><code>isalpha()</code> 对汉字也返回 <code>True</code>。文字里有汉字、又只想数英文字母时，写 <code>ch.isascii() and ch.isalpha()</code>。</li>
+<li><b class="hot" title="特别容易错">!</b>切片包含开头、不包含结尾：<code class="n">s[1:5]</code> 是编号 1、2、3、4，一共 4 个字符。</li>
+<li><b class="hot" title="特别容易错">!</b>编号从 0 开始，第 1 个字符是 <code class="n">s[0]</code>。</li>
+<li>字符串不能就地修改，<code class="n">s[0] = "H"</code> 会报错。要改就拼一个新的：<code class="n">"H" + s[1:]</code>。</li>
+<li><code class="n">split()</code> 得到的是列表，里面每一项还是字符串，要计算得再转一次。</li>
+<li><code class="n">isalpha()</code> 对汉字也返回 <code class="n">True</code>。文字里有汉字、又只想数英文字母时，写 <code>ch.isascii() and ch.isalpha()</code>。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：提取某几位、补零、拆分、查是否包含、逐个字符统计。</p>
-<h2 id="p7" data-t="7 f-string 格式化"><a class="to" href="#p7" aria-label="这一节的链接">#</a><span class="no">7</span>f-string 格式化</h2>
-<p class="lead"><strong class="tag">是什么</strong>：在字符串前面加 <code>f</code>，用 <code>{}</code> 把变量放进去，还能控制小数位数。</p>
+<h2 id="p7" data-t="7 f-string 格式化"><span class="no">7</span> f-string 格式化<a class="to" href="#p7" aria-label="本节链接">#</a></h2>
+<p class="lead"><strong class="tag">是什么</strong>：在字符串前面加 <code class="n">f</code>，用 <code class="n">{}</code> 把变量放进去，还能控制小数位数。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code>name = <i class="s">"小明"</i>
 x = <i class="n">3.14159</i>
@@ -218,15 +218,15 @@ print(text)</code></pre></div>
 单价：4.50 元
 合计：13.50 元</code></pre></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li>位数不够时会补零：用 <code>:.2f</code>，<code>227.5</code> 显示 <code>227.50</code>，<code>50.0</code> 显示 <code>50.00</code>；用 <code>:.1f</code>，<code>50.0</code> 才显示 <code>50.0</code>。</li>
+<li>位数不够时会补零：用 <code class="n">:.2f</code>，<code class="n">227.5</code> 显示 <code class="n">227.50</code>，<code class="n">50.0</code> 显示 <code class="n">50.00</code>；用 <code class="n">:.1f</code>，<code class="n">50.0</code> 才显示 <code class="n">50.0</code>。</li>
 <li>大括号里直接写变量名，不加引号。</li>
-<li>忘了写前面的 <code>f</code>，大括号会原样打印出来。</li>
+<li>忘了写前面的 <code class="n">f</code>，大括号会原样打印出来。</li>
 <li>三引号里的缩进会原样输出，所以里面各行要顶格写，不能跟着代码缩进。</li>
 </ul></div>
 
-<p>看别人的代码时还会遇到旧写法 <code>"{0:.2f}".format(x)</code>，效果和 <code>f"{x:.2f}"</code> 相同。</p>
+<p>看别人的代码时还会遇到旧写法 <code class="m">"{0:.2f}".format(x)</code>，效果和 <code class="n">f"{x:.2f}"</code> 相同。</p>
 <p class="lead"><strong class="tag">什么时候用</strong>：要按固定格式输出，或者要固定显示几位小数。</p>
-<h2 id="p8" data-t="8 条件判断 if / elif / else"><a class="to" href="#p8" aria-label="这一节的链接">#</a><span class="no">8</span>条件判断 if / elif / else</h2>
+<h2 id="p8" data-t="8 条件判断 if / elif / else"><span class="no">8</span> 条件判断 if / elif / else<a class="to" href="#p8" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：条件成立才执行某段代码。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code>score = <i class="n">85</i>
@@ -236,7 +236,7 @@ print(text)</code></pre></div>
     print(<i class="s">"及格"</i>)
 <i class="k">else</i>:
     print(<i class="s">"不及格"</i>)</code></pre></div>
-<p>输出 <code>及格</code>。从上往下依次判断，只执行第一个成立的分支。</p>
+<p>输出 <code class="n">及格</code>。从上往下依次判断，只执行第一个成立的分支。</p>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -265,21 +265,21 @@ print(text)</code></pre></div>
 </table></div>
 <p class="lead"><strong class="tag">常见用法</strong>：</p>
 <ul>
-<li>只在成立时做一件事，单独写 <code>if</code>，不用写 <code>else</code>。</li>
-<li>二选一，用 <code>if … else</code>；分成好几档，中间加 <code>elif</code>。</li>
+<li>只在成立时做一件事，单独写 <code class="n">if</code>，不用写 <code class="n">else</code>。</li>
+<li>二选一，用 <code class="n">if … else</code>；分成好几档，中间加 <code class="n">elif</code>。</li>
 <li>两个条件满足一个就行：<code>if day == "周六" or day == "周日":</code>。</li>
 </ul>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
 <li><b class="hot" title="特别容易错">!</b>行尾的冒号不能漏。</li>
 <li><b class="hot" title="特别容易错">!</b>同一层的代码缩进要对齐，统一用 4 个空格。</li>
-<li><b class="hot" title="特别容易错">!</b>分支按从大到小（或从小到大）的顺序写。先判断 <code>score &gt;= 60</code>，95 分就会停在“及格”，走不到“优秀”。</li>
-<li>判断相等用 <code>==</code>。一个 <code>=</code> 是赋值，写在 <code>if</code> 里会报语法错误。</li>
-<li>和文字比较要加引号：<code>== "是"</code>。</li>
-<li><code>if day == "周六" or "周日":</code> 是错的，这样写永远成立。<code>or</code> 两边都要写成完整的条件。</li>
+<li><b class="hot" title="特别容易错">!</b>分支按从大到小（或从小到大）的顺序写。先判断 <code class="n">score &gt;= 60</code>，95 分就会停在“及格”，走不到“优秀”。</li>
+<li>判断相等用 <code class="n">==</code>。一个 <code class="n">=</code> 是赋值，写在 <code class="n">if</code> 里会报语法错误。</li>
+<li>和文字比较要加引号：<code class="n">== "是"</code>。</li>
+<li><code>if day == "周六" or "周日":</code> 是错的，这样写永远成立。<code class="n">or</code> 两边都要写成完整的条件。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：是或否、分档、落在哪个区间。</p>
-<h2 id="p9" data-t="9 for 循环和 range"><a class="to" href="#p9" aria-label="这一节的链接">#</a><span class="no">9</span>for 循环和 range</h2>
+<h2 id="p9" data-t="9 for 循环和 range"><span class="no">9</span> for 循环和 range<a class="to" href="#p9" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：把一段代码重复执行，每次换一个值。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code><i class="k">for</i> i <i class="k">in</i> range(<i class="n">1</i>, <i class="n">6</i>):            <i class="c"># i 依次是 1、2、3、4、5</i>
@@ -300,13 +300,13 @@ total = <i class="n">0</i>
         total += i
 print(total)   <i class="c"># 30</i></code></pre></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li><b class="hot" title="特别容易错">!</b><code>range</code> 取不到右端：<code>range(1, 11)</code> 是 1～10。要包含 n，就写 <code>range(1, n + 1)</code>。</li>
-<li>倒着数时第三个参数写 <code>-1</code>，终点要比最后一个数再小 1：数到 1，写 <code>range(10, 0, -1)</code>。</li>
+<li><b class="hot" title="特别容易错">!</b><code class="n">range</code> 取不到右端：<code class="n">range(1, 11)</code> 是 1～10。要包含 n，就写 <code class="m">range(1, n + 1)</code>。</li>
+<li>倒着数时第三个参数写 <code class="n">-1</code>，终点要比最后一个数再小 1：数到 1，写 <code class="m">range(10, 0, -1)</code>。</li>
 <li>遍历列表和字符串，拿到的是元素本身，不是编号。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：知道要重复几次，或者要对一组数据逐个处理。</p>
-<h2 id="p10" data-t="10 while 循环"><a class="to" href="#p10" aria-label="这一节的链接">#</a><span class="no">10</span>while 循环</h2>
+<h2 id="p10" data-t="10 while 循环"><span class="no">10</span> while 循环<a class="to" href="#p10" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：只要条件成立就一直重复。</p>
 <p class="lead"><strong class="tag">写法</strong>：1000 元每年涨 10%，几年后能翻倍？</p>
 <div class="code python" data-kind="py"><pre><code>money = <i class="n">1000</i>
@@ -317,12 +317,12 @@ year = <i class="n">0</i>
 print(year, <i class="s">f"{</i>money<i class="s">:.2f}"</i>)   <i class="c"># 8 2143.59</i></code></pre></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
 <li><b class="hot" title="特别容易错">!</b>循环体里必须改变条件用到的变量，否则永远停不下来，叫死循环。真遇到了，按 Ctrl+C 强行停止。</li>
-<li>条件写的是“继续”的条件。要“涨到 2000 就停”，写的是 <code>while money &lt; 2000</code>。</li>
+<li>条件写的是“继续”的条件。要“涨到 2000 就停”，写的是 <code class="m">while money &lt; 2000</code>。</li>
 <li>累加和计数要写在循环体里，注意缩进。</li>
 </ul></div>
 
-<p class="lead"><strong class="tag">什么时候用</strong>：不知道要重复几次，只知道什么时候停。知道次数就用 <code>for</code>。</p>
-<h2 id="p11" data-t="11 嵌套循环"><a class="to" href="#p11" aria-label="这一节的链接">#</a><span class="no">11</span>嵌套循环</h2>
+<p class="lead"><strong class="tag">什么时候用</strong>：不知道要重复几次，只知道什么时候停。知道次数就用 <code class="n">for</code>。</p>
+<h2 id="p11" data-t="11 嵌套循环"><span class="no">11</span> 嵌套循环<a class="to" href="#p11" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：循环里面再套循环。外层走一步，内层从头走完一圈。</p>
 <p class="lead"><strong class="tag">写法</strong>：九九乘法表。</p>
 <div class="code python" data-kind="py"><pre><code><i class="k">for</i> i <i class="k">in</i> range(<i class="n">1</i>, <i class="n">10</i>):          <i class="c"># 外层：第几行</i>
@@ -335,13 +335,13 @@ print(year, <i class="s">f"{</i>money<i class="s">:.2f}"</i>)   <i class="c"># 8
 1×2=2	2×2=4
 1×3=3	2×3=6	3×3=9</code></pre></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li>内层的范围是 <code>range(1, i + 1)</code>，第 i 行只有 i 个算式，不是固定 9 个。</li>
-<li>输出整行的 <code>print</code> 要和内层的 <code>for</code> 对齐。缩进多了，每算一个就会输出一次。</li>
-<li><code>"\t".join(列表)</code> 只能连接字符串。列表里是数字时，要先转成字符串再放进去。</li>
+<li>内层的范围是 <code class="m">range(1, i + 1)</code>，第 i 行只有 i 个算式，不是固定 9 个。</li>
+<li>输出整行的 <code class="n">print</code> 要和内层的 <code class="n">for</code> 对齐。缩进多了，每算一个就会输出一次。</li>
+<li><code class="m">"\t".join(列表)</code> 只能连接字符串。列表里是数字时，要先转成字符串再放进去。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：按行按列输出，或者要把两组数据两两搭配。</p>
-<h2 id="p12" data-t="12 列表 list"><a class="to" href="#p12" aria-label="这一节的链接">#</a><span class="no">12</span>列表 list</h2>
+<h2 id="p12" data-t="12 列表 list"><span class="no">12</span> 列表 list<a class="to" href="#p12" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：按顺序存放一组数据，可以随时添加和修改。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code>lst = [<i class="n">3</i>, <i class="n">8</i>, <i class="n">5</i>]       <i class="c"># 创建</i>
@@ -357,16 +357,16 @@ lst[<i class="n">1</i>:]               <i class="c"># [7, 5, 10]，切片</i>
 <p class="lead"><strong class="tag">常见用法</strong>：一行输入一组数，个数不定，一次全读进列表。</p>
 <div class="code python" data-in="3 8 5" data-kind="py"><pre><code>nums = list(map(int, input().split()))
 print(len(nums), sum(nums))</code></pre></div>
-<p>输入 <code>3 8 5</code>，输出 <code>3 16</code>。</p>
+<p>输入 <code class="n">3 8 5</code>，输出 <code class="n">3 16</code>。</p>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li><b class="hot" title="特别容易错">!</b>编号从 0 开始，第 2 个是 <code>lst[1]</code>。编号超出范围会报 <code>IndexError</code>。</li>
-<li><code>append</code> 直接改原来的列表。写成 <code>lst = lst.append(10)</code>，<code>lst</code> 会变成 <code>None</code>。</li>
-<li>列表是空的时候 <code>len(lst)</code> 是 0，不能拿来求平均。</li>
-<li>列表的 <code>in</code> 要求有一个元素和它完全相等：<code>"苹" in ["苹果"]</code> 是 <code>False</code>。</li>
+<li><b class="hot" title="特别容易错">!</b>编号从 0 开始，第 2 个是 <code class="n">lst[1]</code>。编号超出范围会报 <code class="n">IndexError</code>。</li>
+<li><code class="n">append</code> 直接改原来的列表。写成 <code class="m">lst = lst.append(10)</code>，<code class="n">lst</code> 会变成 <code class="n">None</code>。</li>
+<li>列表是空的时候 <code class="n">len(lst)</code> 是 0，不能拿来求平均。</li>
+<li>列表的 <code class="n">in</code> 要求有一个元素和它完全相等：<code class="m">"苹" in ["苹果"]</code> 是 <code class="n">False</code>。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：一组同类的数据，要保存、修改、求和、求平均。</p>
-<h2 id="p13" data-t="13 元组 tuple"><a class="to" href="#p13" aria-label="这一节的链接">#</a><span class="no">13</span>元组 tuple</h2>
+<h2 id="p13" data-t="13 元组 tuple"><span class="no">13</span> 元组 tuple<a class="to" href="#p13" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：和列表很像，但创建之后不能改。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code>p = (<i class="s">"小明"</i>, <i class="n">18</i>, <i class="s">"北京"</i>)
@@ -376,12 +376,12 @@ p[<i class="n">1</i>:]                 <i class="c"># (18, '北京')</i>
 name, age, city = p   <i class="c"># 一次拆给三个变量</i>
 print(city)           <i class="c"># 北京</i></code></pre></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li>元组不能修改，<code>p[1] = 19</code> 会报 <code>TypeError</code>。</li>
-<li>只有一个元素时要多写一个逗号：<code>(5,)</code> 是元组，<code>(5)</code> 只是数字 5。</li>
+<li>元组不能修改，<code class="n">p[1] = 19</code> 会报 <code class="n">TypeError</code>。</li>
+<li>只有一个元素时要多写一个逗号：<code class="n">(5,)</code> 是元组，<code class="n">(5)</code> 只是数字 5。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：一组不会变的信息。函数一次返回多个值时，得到的也是元组（<a href="#p17">第 17 节</a>）。</p>
-<h2 id="p14" data-t="14 三种序列对比：列表、元组、字符串"><a class="to" href="#p14" aria-label="这一节的链接">#</a><span class="no">14</span>三种序列对比：列表、元组、字符串</h2>
+<h2 id="p14" data-t="14 三种序列对比：列表、元组、字符串"><span class="no">14</span> 三种序列对比：列表、元组、字符串<a class="to" href="#p14" aria-label="本节链接">#</a></h2>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -429,7 +429,7 @@ print(city)           <i class="c"># 北京</i></code></pre></div>
 len([<i class="s">"<b class="z" style="--z:2">小明</b>"</i>, <i class="n">18</i>, <i class="s">"<b class="z" style="--z:2">北京</b>"</i>])      <i class="c"># 3，三个元素</i>
 <i class="s">"<b class="z" style="--z:1">明</b>"</i> <i class="k">in</i> <i class="s">"<b class="z" style="--z:2">小明</b>,18,<b class="z" style="--z:2">北京</b>"</i>         <i class="c"># True，是其中的一段</i>
 <i class="s">"<b class="z" style="--z:1">明</b>"</i> <i class="k">in</i> [<i class="s">"<b class="z" style="--z:2">小明</b>"</i>, <i class="n">18</i>, <i class="s">"<b class="z" style="--z:2">北京</b>"</i>]   <i class="c"># False，没有哪个元素正好是"明"</i></code></pre></div>
-<h2 id="p15" data-t="15 字典 dict"><a class="to" href="#p15" aria-label="这一节的链接">#</a><span class="no">15</span>字典 dict</h2>
+<h2 id="p15" data-t="15 字典 dict"><span class="no">15</span> 字典 dict<a class="to" href="#p15" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：按名字存取数据。每一项是一对“键: 值”，拿着键就能查到值，好比拿着姓名查电话。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code>phone = {<i class="s">"<b class="z" style="--z:2">小明</b>"</i>: <i class="s">"8801"</i>, <i class="s">"<b class="z" style="--z:2">小红</b>"</i>: <i class="s">"0571"</i>}   <i class="c"># 创建，键和值之间用冒号</i>
@@ -449,16 +449,16 @@ phone.get(<i class="s">"<b class="z" style="--z:2">小李</b>"</i>, <i class="s"
 print(count)                    <i class="c"># {'苹果': 3, '香蕉': 1, '梨': 1}</i>
 <i class="k">for</i> name, n <i class="k">in</i> count.items():   <i class="c"># 键和值一起取出来</i>
     print(name, n)</code></pre></div>
-<p><code>count.get(fruit, 0)</code> 的意思是：以前数过，就取出原来的次数；没数过，就当作 0。</p>
+<p><code class="m">count.get(fruit, 0)</code> 的意思是：以前数过，就取出原来的次数；没数过，就当作 0。</p>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li><b class="hot" title="特别容易错">!</b>用不存在的键取值会报 <code>KeyError</code>。不确定有没有，就先用 <code>in</code> 判断，或者用 <code>get</code>。</li>
+<li><b class="hot" title="特别容易错">!</b>用不存在的键取值会报 <code class="n">KeyError</code>。不确定有没有，就先用 <code class="n">in</code> 判断，或者用 <code class="n">get</code>。</li>
 <li>键不能重复。给同一个键再赋一次值，原来的值就被覆盖了。</li>
-<li>字典没有“第几个”的说法，<code>phone[0]</code> 是在找名字为 <code>0</code> 的键。</li>
-<li>列表不能当键，会报 <code>TypeError</code>。字符串、数字、元组都可以。</li>
+<li>字典没有“第几个”的说法，<code class="n">phone[0]</code> 是在找名字为 <code class="n">0</code> 的键。</li>
+<li>列表不能当键，会报 <code class="n">TypeError</code>。字符串、数字、元组都可以。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：要按名字、编号查数据，或者要统计每样东西出现了几次。</p>
-<h2 id="p16" data-t="16 函数"><a class="to" href="#p16" aria-label="这一节的链接">#</a><span class="no">16</span>函数</h2>
+<h2 id="p16" data-t="16 函数"><span class="no">16</span> 函数<a class="to" href="#p16" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">是什么</strong>：把一段功能起个名字，需要时直接调用。</p>
 <h3>定义和调用</h3>
 <div class="code python" data-kind="py"><pre><code><i class="k">def</i> area(width, height):   <i class="c"># width、height 叫形参，只是占位</i>
@@ -467,7 +467,7 @@ print(count)                    <i class="c"># {'苹果': 3, '香蕉': 1, '梨':
 s = area(<i class="n">3</i>, <i class="n">4</i>)             <i class="c"># 3、4 叫实参，是真正传进去的值</i>
 print(s)                   <i class="c"># 12</i></code></pre></div>
 <h3>return 和 print 的区别</h3>
-<p><code>print</code> 只是把内容显示到屏幕，函数外面拿不到这个值；<code>return</code> 把结果交回给调用的地方，可以存起来、接着算。</p>
+<p><code class="n">print</code> 只是把内容显示到屏幕，函数外面拿不到这个值；<code class="n">return</code> 把结果交回给调用的地方，可以存起来、接着算。</p>
 <div class="code python" data-kind="py"><pre><code><i class="k">def</i> add1(a, b):
     print(a + b)
 
@@ -521,23 +521,23 @@ print(calc(<i class="n">6</i>, <i class="s">"/"</i>, <i class="n">4</i>))   <i c
 print(calc(<i class="n">6</i>, <i class="s">"/"</i>, <i class="n">0</i>))   <i class="c"># 除数不能是 0</i></code></pre></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
 <li><b class="hot" title="特别容易错">!</b>定义了不调用，函数里的代码不会执行。</li>
-<li><b class="hot" title="特别容易错">!</b>一执行到 <code>return</code>，函数立即结束，后面的代码不再运行。</li>
-<li>光调用、不接住返回值，结果就丢了。要用变量接住，或者直接 <code>print</code> 出来。</li>
+<li><b class="hot" title="特别容易错">!</b>一执行到 <code class="n">return</code>，函数立即结束，后面的代码不再运行。</li>
+<li>光调用、不接住返回值，结果就丢了。要用变量接住，或者直接 <code class="n">print</code> 出来。</li>
 <li>按位置传的参数要写在按名字传的前面：<code>introduce(name="小明", 20)</code> 会报错。</li>
-<li>有默认值的形参要放在后面：<code>def f(age=18, name):</code> 会报错。</li>
+<li>有默认值的形参要放在后面：<code class="m">def f(age=18, name):</code> 会报错。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：同一段功能要用好几次，或者想把一段计算和其余的代码分开。</p>
-<h2 id="p17" data-t="17 返回多个值"><a class="to" href="#p17" aria-label="这一节的链接">#</a><span class="no">17</span>返回多个值</h2>
+<h2 id="p17" data-t="17 返回多个值"><span class="no">17</span> 返回多个值<a class="to" href="#p17" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code><i class="k">def</i> min_and_max(nums):
     <i class="k">return</i> min(nums), max(nums)      <i class="c"># 用逗号隔开，实际交回的是一个元组</i>
 
 low, high = min_and_max([<i class="n">3</i>, <i class="n">9</i>, <i class="n">5</i>])   <i class="c"># 用几个变量按顺序接住</i>
 print(low, high)                     <i class="c"># 3 9</i></code></pre></div>
-<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：接收的变量个数要和返回的个数一样多，顺序一一对应。个数不对会报 <code>ValueError</code>。</p></div>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：接收的变量个数要和返回的个数一样多，顺序一一对应。个数不对会报 <code class="n">ValueError</code>。</p></div>
 <p class="lead"><strong class="tag">什么时候用</strong>：一个函数要同时给出两三个结果。</p>
-<h2 id="p18" data-t="18 random 模块"><a class="to" href="#p18" aria-label="这一节的链接">#</a><span class="no">18</span>random 模块</h2>
+<h2 id="p18" data-t="18 random 模块"><span class="no">18</span> random 模块<a class="to" href="#p18" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code><i class="k">import</i> random
 
@@ -547,25 +547,25 @@ print(random.randint(<i class="n">1</i>, <i class="n">6</i>))   <i class="c"># 1
 <i class="k">if</i> random.random() &lt; <i class="n">0.3</i>:     <i class="c"># 大约有 30% 的可能成立</i>
     print(<i class="s">"中奖了"</i>)</code></pre></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li><code>seed</code> 在程序开头写一次就够。放进循环里，每一轮得到的数都一样。</li>
-<li>别忘了 <code>import random</code>。</li>
-<li>自己的文件不要取名 <code>random.py</code>，否则 <code>import random</code> 导入的是你自己的文件。<code>math.py</code> 同理。</li>
+<li><code class="n">seed</code> 在程序开头写一次就够。放进循环里，每一轮得到的数都一样。</li>
+<li>别忘了 <code class="m">import random</code>。</li>
+<li>自己的文件不要取名 <code class="n">random.py</code>，否则 <code class="m">import random</code> 导入的是你自己的文件。<code class="n">math.py</code> 同理。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：模拟、抽签、掷骰子。想让别人能重现你的结果，就固定种子。</p>
-<h2 id="p19" data-t="19 math 模块"><a class="to" href="#p19" aria-label="这一节的链接">#</a><span class="no">19</span>math 模块</h2>
+<h2 id="p19" data-t="19 math 模块"><span class="no">19</span> math 模块<a class="to" href="#p19" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code><i class="k">import</i> math
 
 math.sqrt(<i class="n">16</i>)   <i class="c"># 4.0，平方根，结果是小数</i>
 math.pi         <i class="c"># 3.141592653589793，圆周率</i></code></pre></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li><code>math.sqrt()</code> 的结果是小数，放进 <code>range()</code> 之前要先用 <code>int()</code> 转成整数。要包含平方根本身，还得加 1：<code>range(2, int(math.sqrt(n)) + 1)</code>。</li>
-<li>负数不能开平方，<code>math.sqrt(-1)</code> 会报错。</li>
+<li><code class="n">math.sqrt()</code> 的结果是小数，放进 <code class="n">range()</code> 之前要先用 <code class="n">int()</code> 转成整数。要包含平方根本身，还得加 1：<code>range(2, int(math.sqrt(n)) + 1)</code>。</li>
+<li>负数不能开平方，<code class="m">math.sqrt(-1)</code> 会报错。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：开平方，或者要用圆周率。</p>
-<h2 id="p20" data-t="20 累加、累乘、计数"><a class="to" href="#p20" aria-label="这一节的链接">#</a><span class="no">20</span>累加、累乘、计数</h2>
+<h2 id="p20" data-t="20 累加、累乘、计数"><span class="no">20</span> 累加、累乘、计数<a class="to" href="#p20" aria-label="本节链接">#</a></h2>
 <p>循环里最常用的三种写法，区别在初值和每次做什么。</p>
 <div class="code python long" data-kind="py"><pre><code><i class="c"># 累加：初值是 0</i>
 total = <i class="n">0</i>
@@ -600,14 +600,14 @@ print(fib)   <i class="c"># [1, 1, 2, 3, 5, 8, 13, 21, 34, 55]</i></code></pre><
 <li>初值写在循环外面，加 1 写在循环里面。初值写进循环，每一轮都会清零。</li>
 </ul></div>
 
-<p>只是求一串连续整数的和，写 <code>sum(range(1, n + 1))</code> 就够了。</p>
+<p>只是求一串连续整数的和，写 <code class="m">sum(range(1, n + 1))</code> 就够了。</p>
 <p class="lead"><strong class="tag">什么时候用</strong>：求和、求积、阶乘、数出现了几次。</p>
-<h2 id="p21" data-t="21 min / max、break、for-else"><a class="to" href="#p21" aria-label="这一节的链接">#</a><span class="no">21</span>min / max、break、for-else</h2>
+<h2 id="p21" data-t="21 min / max、break、for-else"><span class="no">21</span> min / max、break、for-else<a class="to" href="#p21" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">写法</strong>：</p>
 <div class="code python" data-kind="py"><pre><code>print(min(<i class="n">3</i>, <i class="n">9</i>, <i class="n">5</i>), max(<i class="n">3</i>, <i class="n">9</i>, <i class="n">5</i>))   <i class="c"># 3 9</i>
 score = <i class="n">105</i>
 print(min(<i class="n">100</i>, score))              <i class="c"># 100，超过 100 就按 100 算</i></code></pre></div>
-<p><code>break</code> 提前结束循环；<code>for</code> 后面的 <code>else</code>，只有循环正常走完、没被 <code>break</code> 打断时才执行：</p>
+<p><code class="n">break</code> 提前结束循环；<code class="n">for</code> 后面的 <code class="n">else</code>，只有循环正常走完、没被 <code class="n">break</code> 打断时才执行：</p>
 <div class="code python" data-kind="py"><pre><code>nums = [<i class="n">4</i>, <i class="n">8</i>, <i class="n">9</i>, <i class="n">6</i>]
 <i class="k">for</i> x <i class="k">in</i> nums:
     <i class="k">if</i> x % <i class="n">2</i> == <i class="n">1</i>:
@@ -616,12 +616,12 @@ print(min(<i class="n">100</i>, score))              <i class="c"># 100，超过
 <i class="k">else</i>:
     print(<i class="s">"没有奇数"</i>)</code></pre></div>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li>这里的 <code>else</code> 要和 <code>for</code> 对齐，不是和 <code>if</code> 对齐。</li>
-<li><code>break</code> 只跳出它所在的那一层循环。</li>
+<li>这里的 <code class="n">else</code> 要和 <code class="n">for</code> 对齐，不是和 <code class="n">if</code> 对齐。</li>
+<li><code class="n">break</code> 只跳出它所在的那一层循环。</li>
 </ul></div>
 
 <p class="lead"><strong class="tag">什么时候用</strong>：找最大最小、给结果设上限或下限、找到就停、判断“一个都没有”。</p>
-<h2 id="pa" data-t="附录 A 常用写法汇总"><a class="to" href="#pa" aria-label="这一节的链接">#</a><span class="no">附录 A</span>常用写法汇总</h2>
+<h2 id="pa" data-t="附录 A 常用写法汇总"><span class="no">附录 A</span> 常用写法汇总<a class="to" href="#pa" aria-label="本节链接">#</a></h2>
 <p>写代码时忘了格式，直接到这里抄。</p>
 <div class="code python" data-in="5
 2.5
@@ -666,22 +666,22 @@ print(count)   <i class="c"># {'b': 1, 'a': 3, 'n': 2}</i></code></pre></div>
     <i class="k">return</i> a + b
 
 print(func(<i class="n">2</i>), func(<i class="n">2</i>, <i class="n">5</i>))   <i class="c"># 3 7</i></code></pre></div>
-<h2 id="pb" data-t="附录 B 输出格式检查"><a class="to" href="#pb" aria-label="这一节的链接">#</a><span class="no">附录 B</span>输出格式检查</h2>
+<h2 id="pb" data-t="附录 B 输出格式检查"><span class="no">附录 B</span> 输出格式检查<a class="to" href="#pb" aria-label="本节链接">#</a></h2>
 <p>要按固定格式输出时（比如交给在线判题系统，或者让别的程序读取），差一个符号就对不上。逐条检查：</p>
 <ol type="1">
-<li><strong>冒号和括号</strong>：中文的 <code>：</code>、<code>（）</code> 和英文的 <code>:</code>、<code>()</code> 是不同的字符，要照着要求的格式写。</li>
-<li><strong>空格</strong>：<code>print</code> 里用逗号隔开的值，中间会多一个空格。不要空格就用 f-string。</li>
-<li><strong>小数位数</strong>：<code>:.1f</code>、<code>:.2f</code> 别用混，位数不够会自动补零。</li>
-<li><strong>单位</strong>：数字和单位要连在一起，写成 <code>f"{x:.1f}kg"</code>。</li>
-<li><strong>换行</strong>：每个 <code>print</code> 末尾自动换行；一个字符串里要换行，用 <code>\n</code> 或三引号。</li>
-<li><strong>除法的结果</strong>：<code>/</code> 算出来是小数，<code>48 / 2</code> 会显示 <code>24.0</code>。</li>
-<li><strong>提示语</strong>：<code>input("请输入：")</code> 里的提示语也会显示出来，不需要时就写 <code>input()</code>。</li>
+<li><strong>冒号和括号</strong>：中文的 <code class="n">：</code>、<code class="n">（）</code> 和英文的 <code class="n">:</code>、<code class="n">()</code> 是不同的字符，要照着要求的格式写。</li>
+<li><strong>空格</strong>：<code class="n">print</code> 里用逗号隔开的值，中间会多一个空格。不要空格就用 f-string。</li>
+<li><strong>小数位数</strong>：<code class="n">:.1f</code>、<code class="n">:.2f</code> 别用混，位数不够会自动补零。</li>
+<li><strong>单位</strong>：数字和单位要连在一起，写成 <code class="n">f"{x:.1f}kg"</code>。</li>
+<li><strong>换行</strong>：每个 <code class="n">print</code> 末尾自动换行；一个字符串里要换行，用 <code class="n">\n</code> 或三引号。</li>
+<li><strong>除法的结果</strong>：<code class="n">/</code> 算出来是小数，<code class="n">48 / 2</code> 会显示 <code class="n">24.0</code>。</li>
+<li><strong>提示语</strong>：<code class="m">input("请输入：")</code> 里的提示语也会显示出来，不需要时就写 <code class="n">input()</code>。</li>
 </ol>
-<h2 id="pc" data-t="附录 C 报错对照表"><a class="to" href="#pc" aria-label="这一节的链接">#</a><span class="no">附录 C</span>报错对照表</h2><div class="bug"><label for="err">把报错整段粘进来。gcc、Dev-C++、Visual Studio 和 Python 的都认得，中文的也行。</label><textarea id="err" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="hello.c:4:17: error: …"></textarea><p class="tries">没有现成的？试试 <button type=button class=quiet data-try="hello.c:4:17: error: expected &#x27;;&#x27; before &#x27;return&#x27;">少了分号</button><button type=button class=quiet data-try="hello.c:5:12: warning: format &#x27;%d&#x27; expects argument of type &#x27;int *&#x27;, but argument 2 has type &#x27;int&#x27; [-Wformat=]">scanf 警告</button><button type=button class=quiet data-try="Traceback (most recent call last):
+<h2 id="pc" data-t="附录 C 报错对照表"><span class="no">附录 C</span> 报错对照表<a class="to" href="#pc" aria-label="本节链接">#</a></h2><div class="bug"><label for="err">把报错整段粘进来。gcc、Dev-C++、Visual Studio 和 Python 的常见报错都认得，中文的也行。</label><textarea id="err" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="hello.c:4:17: error: …"></textarea><p class="tries">没有现成的？试试 <button type=button class=quiet data-try="hello.c:4:17: error: expected &#x27;;&#x27; before &#x27;return&#x27;">少了分号</button><button type=button class=quiet data-try="hello.c:5:12: warning: format &#x27;%d&#x27; expects argument of type &#x27;int *&#x27;, but argument 2 has type &#x27;int&#x27; [-Wformat=]">scanf 警告</button><button type=button class=quiet data-try="Traceback (most recent call last):
   File &quot;a.py&quot;, line 2, in &lt;module&gt;
     print(age + 1)
 TypeError: can only concatenate str (not &quot;int&quot;) to str">Python 报错</button><button type=button class=quiet data-try="Process exited after 1.03 seconds with return value 3221225477">运行时闪退</button></p><div class="found" aria-live="polite"></div></div>
-<p>先看报错的<strong>最后一行</strong>，它写着错误的名字和原因；再看上面的 <code>line 几</code>，那是出错的行号。那一行看不出问题，就看它的上一行。</p>
+<p>先看报错的<strong>最后一行</strong>，它写着错误的名字和原因；再看上面的 <code class="n">line 几</code>，那是出错的行号。那一行看不出问题，就看它的上一行。</p>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -793,24 +793,24 @@ TypeError: can only concatenate str (not &quot;int&quot;) to str">Python 报错<
 </tr>
 </tbody>
 </table></div>
-<p>没有报错、但结果不对，就在中间加几句 <code>print</code>，把变量的值打印出来，看从哪一步开始和自己算的不一样。</p>
-<h2 id="pd" data-t="附录 D 自测 12 题"><a class="to" href="#pd" aria-label="这一节的链接">#</a><span class="no">附录 D</span>自测 12 题</h2>
+<p>没有报错、但结果不对，就在中间加几句 <code class="n">print</code>，把变量的值打印出来，看从哪一步开始和自己算的不一样。</p>
+<h2 id="pd" data-t="附录 D 自测 12 题"><span class="no">附录 D</span> 自测 12 题<a class="to" href="#pd" aria-label="本节链接">#</a></h2>
 <p>先自己写，再点开答案。答案不止一种，结果对就行。</p>
-<p><strong>1.</strong> 一行输入两个整数，用一条 <code>print</code> 输出它们的和、差、积，中间用 <code>|</code> 隔开。输入 <code>3 5</code>，输出 <code>8 | -2 | 15</code>。</p>
+<p><strong>1.</strong> 一行输入两个整数，用一条 <code class="n">print</code> 输出它们的和、差、积，中间用 <code class="n">|</code> 隔开。输入 <code class="n">3 5</code>，输出 <code class="n">8 | -2 | 15</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code python" data-in="3 5" data-kind="py"><pre><code>a, b = map(int, input().split())
 print(a + b, a - b, a * b, sep=<i class="s">" | "</i>)</code></pre></div>
-<p><code>print</code> 里可以直接写算式，<code>sep</code> 指定隔开它们的符号（<a href="#p1">1</a>、<a href="#p2">2</a> 节）。</p>
+<p><code class="n">print</code> 里可以直接写算式，<code class="n">sep</code> 指定隔开它们的符号（<a href="#p1">1</a>、<a href="#p2">2</a> 节）。</p>
 </details>
-<p><strong>2.</strong> 输入总分钟数，换算成几小时几分钟。输入 <code>135</code>，输出 <code>2 小时 15 分钟</code>。</p>
+<p><strong>2.</strong> 输入总分钟数，换算成几小时几分钟。输入 <code class="n">135</code>，输出 <code class="m">2 小时 15 分钟</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code python" data-in="135" data-kind="py"><pre><code>m = int(input())
 print(<i class="s">f"{</i>m // <i class="n">60</i><i class="s">} 小时 {</i>m % <i class="n">60</i><i class="s">} 分钟"</i>)</code></pre></div>
-<p><code>//</code> 得到整小时，<code>%</code> 得到剩下的分钟（<a href="#p5">5</a>、<a href="#p7">7</a> 节）。</p>
+<p><code class="n">//</code> 得到整小时，<code class="n">%</code> 得到剩下的分钟（<a href="#p5">5</a>、<a href="#p7">7</a> 节）。</p>
 </details>
-<p><strong>3.</strong> 门票每张 40 元：6 岁以下免费，60 岁及以上半价。输入年龄，输出票价（整数）。输入 <code>5</code>、<code>30</code>、<code>65</code>，分别输出 <code>0</code>、<code>40</code>、<code>20</code>。</p>
+<p><strong>3.</strong> 门票每张 40 元：6 岁以下免费，60 岁及以上半价。输入年龄，输出票价（整数）。输入 <code class="n">5</code>、<code class="n">30</code>、<code class="n">65</code>，分别输出 <code class="n">0</code>、<code class="n">40</code>、<code class="n">20</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code python" data-in="5" data-kind="py"><pre><code>age = int(input())
@@ -821,7 +821,7 @@ print(<i class="s">f"{</i>m // <i class="n">60</i><i class="s">} 小时 {</i>m %
 <i class="k">else</i>:
     price = <i class="n">40</i>
 print(price)</code></pre></div>
-<p>半价写成 <code>40 / 2</code> 会输出 <code>20.0</code>，因为 <code>/</code> 的结果一定是小数（<a href="#p5">5</a>、<a href="#p8">8</a> 节）。</p>
+<p>半价写成 <code class="n">40 / 2</code> 会输出 <code class="n">20.0</code>，因为 <code class="n">/</code> 的结果一定是小数（<a href="#p5">5</a>、<a href="#p8">8</a> 节）。</p>
 </details>
 <p><strong>4.</strong> 下面的代码有三处错误，找出来并改对：</p>
 <div class="code python" data-in="20" data-kind="py"><pre><code>age = input(<i class="s">"年龄："</i>)
@@ -836,7 +836,7 @@ print(<i class="s">"未成年"</i>)</code></pre></div>
     print(<i class="s">"成年"</i>)
 <i class="k">else</i>:
     print(<i class="s">"未成年"</i>)</code></pre></div>
-<p>① <code>input()</code> 得到字符串，要先转成整数才能和 18 比大小；② <code>if</code> 那一行末尾漏了冒号；③ <code>else</code> 下面的 <code>print</code> 没有缩进（<a href="#p2">2</a>、<a href="#p8">8</a> 节）。Python 一次只报一处错，改好一处再运行，才会看到下一处。</p>
+<p>① <code class="n">input()</code> 得到字符串，要先转成整数才能和 18 比大小；② <code class="n">if</code> 那一行末尾漏了冒号；③ <code class="n">else</code> 下面的 <code class="n">print</code> 没有缩进（<a href="#p2">2</a>、<a href="#p8">8</a> 节）。Python 一次只报一处错，改好一处再运行，才会看到下一处。</p>
 </details>
 <p><strong>5.</strong> 1～100 里，能被 3 整除、但不能被 5 整除的数有多少个？</p>
 <details>
@@ -846,7 +846,7 @@ print(<i class="s">"未成年"</i>)</code></pre></div>
     <i class="k">if</i> i % <i class="n">3</i> == <i class="n">0</i> <i class="k">and</i> i % <i class="n">5</i> != <i class="n">0</i>:
         count += <i class="n">1</i>
 print(count)</code></pre></div>
-<p>输出 <code>27</code>。要包含 100，<code>range</code> 的终点就得写 101（<a href="#p9">9</a>、<a href="#p20">20</a> 节）。</p>
+<p>输出 <code class="n">27</code>。要包含 100，<code class="n">range</code> 的终点就得写 101（<a href="#p9">9</a>、<a href="#p20">20</a> 节）。</p>
 </details>
 <p><strong>6.</strong> 第 1 天存 1 元，以后每天都比前一天多存 1 元。第几天的时候，总数会超过 1000 元？</p>
 <details>
@@ -857,9 +857,9 @@ total = <i class="n">0</i>
     day += <i class="n">1</i>
     total += day
 print(day)</code></pre></div>
-<p>输出 <code>45</code>。不知道要循环几次，只知道什么时候停，用 <code>while</code>。条件写的是“继续存”的条件（<a href="#p10">10</a> 节）。</p>
+<p>输出 <code class="n">45</code>。不知道要循环几次，只知道什么时候停，用 <code class="n">while</code>。条件写的是“继续存”的条件（<a href="#p10">10</a> 节）。</p>
 </details>
-<p><strong>7.</strong> 输入一个单词，把它倒过来输出。输入 <code>hello</code>，输出 <code>olleh</code>。</p>
+<p><strong>7.</strong> 输入一个单词，把它倒过来输出。输入 <code class="n">hello</code>，输出 <code class="n">olleh</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code python" data-in="hello" data-kind="py"><pre><code>s = input()
@@ -867,9 +867,9 @@ result = <i class="s">""</i>
 <i class="k">for</i> ch <i class="k">in</i> s:
     result = ch + result
 print(result)</code></pre></div>
-<p>每次把新取到的字符放到最前面，取完就倒过来了（<a href="#p6">6</a>、<a href="#p9">9</a> 节）。切片还可以写第三个数，表示步长，<code>s[::-1]</code> 一句就能倒过来。</p>
+<p>每次把新取到的字符放到最前面，取完就倒过来了（<a href="#p6">6</a>、<a href="#p9">9</a> 节）。切片还可以写第三个数，表示步长，<code class="n">s[::-1]</code> 一句就能倒过来。</p>
 </details>
-<p><strong>8.</strong> 把列表 <code>[3, -1, 4, -5]</code> 里的负数都改成 0，输出 <code>[3, 0, 4, 0]</code>。</p>
+<p><strong>8.</strong> 把列表 <code class="m">[3, -1, 4, -5]</code> 里的负数都改成 0，输出 <code class="n">[3, 0, 4, 0]</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code python" data-kind="py"><pre><code>lst = [<i class="n">3</i>, -<i class="n">1</i>, <i class="n">4</i>, -<i class="n">5</i>]
@@ -877,9 +877,9 @@ print(result)</code></pre></div>
     <i class="k">if</i> lst[i] &lt; <i class="n">0</i>:
         lst[i] = <i class="n">0</i>
 print(lst)</code></pre></div>
-<p>要修改列表，得用编号 <code>lst[i]</code>。写成 <code>for x in lst</code> 再给 x 赋值，改的只是取出来的 x，列表不变（<a href="#p9">9</a>、<a href="#p12">12</a> 节）。</p>
+<p>要修改列表，得用编号 <code class="n">lst[i]</code>。写成 <code class="n">for x in lst</code> 再给 x 赋值，改的只是取出来的 x，列表不变（<a href="#p9">9</a>、<a href="#p12">12</a> 节）。</p>
 </details>
-<p><strong>9.</strong> 一行输入几个评委的打分（整数，至少 3 个），去掉一个最高分和一个最低分，输出剩下的平均分，保留 1 位小数。输入 <code>9 8 10 7 8</code>，输出 <code>8.3</code>。</p>
+<p><strong>9.</strong> 一行输入几个评委的打分（整数，至少 3 个），去掉一个最高分和一个最低分，输出剩下的平均分，保留 1 位小数。输入 <code class="n">9 8 10 7 8</code>，输出 <code class="n">8.3</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code python" data-in="9 8 10 7 8" data-kind="py"><pre><code>nums = list(map(int, input().split()))
@@ -887,7 +887,7 @@ total = sum(nums) - max(nums) - min(nums)
 print(<i class="s">f"{</i>total / (len(nums) - <i class="n">2</i>)<i class="s">:.1f}"</i>)</code></pre></div>
 <p>不用真的把那两个数删掉，从总和里减去就行，个数也要减 2（<a href="#p12">12</a>、<a href="#p21">21</a> 节）。</p>
 </details>
-<p><strong>10.</strong> 写函数 <code>count_vowels(s)</code>，返回英文单词 s 里有几个元音字母（a、e、i、o、u）。输入 <code>banana</code>，输出 <code>3</code>。</p>
+<p><strong>10.</strong> 写函数 <code class="m">count_vowels(s)</code>，返回英文单词 s 里有几个元音字母（a、e、i、o、u）。输入 <code class="n">banana</code>，输出 <code class="n">3</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code python" data-in="banana" data-kind="py"><pre><code><i class="k">def</i> count_vowels(s):
@@ -898,7 +898,7 @@ print(<i class="s">f"{</i>total / (len(nums) - <i class="n">2</i>)<i class="s">:
     <i class="k">return</i> count
 
 print(count_vowels(input()))</code></pre></div>
-<p><code>ch in "aeiou"</code> 比连写五个 <code>==</code> 简单。结果用 <code>return</code> 交回，由外面的 <code>print</code> 输出（<a href="#p6">6</a>、<a href="#p16">16</a> 节）。</p>
+<p><code class="m">ch in "aeiou"</code> 比连写五个 <code class="n">==</code> 简单。结果用 <code class="n">return</code> 交回，由外面的 <code class="n">print</code> 输出（<a href="#p6">6</a>、<a href="#p16">16</a> 节）。</p>
 </details>
 <p><strong>11.</strong> 模拟掷两个骰子 10000 次，算出“点数之和是 7”占多少。</p>
 <details>
@@ -912,7 +912,7 @@ count = <i class="n">0</i>
 print(count / <i class="n">10000</i>)</code></pre></div>
 <p>每次运行的结果不一样，但都在 0.167 左右：两个骰子有 36 种组合，和是 7 的有 6 种，6 ÷ 36 ≈ 0.167（<a href="#p18">18</a> 节）。</p>
 </details>
-<p><strong>12.</strong> 一行输入若干个单词，按第一次出现的顺序，输出每个单词出现了几次。输入 <code>a b a c b a</code>，输出三行：<code>a 3</code>、<code>b 2</code>、<code>c 1</code>。</p>
+<p><strong>12.</strong> 一行输入若干个单词，按第一次出现的顺序，输出每个单词出现了几次。输入 <code class="n">a b a c b a</code>，输出三行：<code class="n">a 3</code>、<code class="n">b 2</code>、<code class="n">c 1</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code python" data-in="a b a c b a" data-kind="py"><pre><code>count = {}
@@ -920,18 +920,18 @@ print(count / <i class="n">10000</i>)</code></pre></div>
     count[word] = count.get(word, <i class="n">0</i>) + <i class="n">1</i>
 <i class="k">for</i> word, n <i class="k">in</i> count.items():
     print(word, n)</code></pre></div>
-<p>没见过的单词，<code>get</code> 给出 0，再加 1 就是第一次。字典会保持放进去的先后顺序（<a href="#p15">15</a> 节）。</p>
+<p>没见过的单词，<code class="n">get</code> 给出 0，再加 1 就是第一次。字典会保持放进去的先后顺序（<a href="#p15">15</a> 节）。</p>
 </details>
-<h2 id="pe" data-t="附录 E 学习顺序建议"><a class="to" href="#pe" aria-label="这一节的链接">#</a><span class="no">附录 E</span>学习顺序建议</h2>
+<h2 id="pe" data-t="附录 E 学习顺序建议"><span class="no">附录 E</span> 学习顺序建议<a class="to" href="#pe" aria-label="本节链接">#</a></h2>
 <p>时间不够时，按这个顺序学。</p>
 <ol type="1">
 <li><strong>先学会</strong>：输入和类型转换（<a href="#p2">2</a>、<a href="#p4">4</a>）、运算符（<a href="#p5">5</a>）、f-string（<a href="#p7">7</a>）、条件判断（<a href="#p8">8</a>）、for 循环（<a href="#p9">9</a>）、累加累乘计数（<a href="#p20">20</a>）。大多数小程序靠这几块就能写出来。</li>
 <li><strong>再学</strong>：函数（<a href="#p16">16</a>、<a href="#p17">17</a>）、字符串（<a href="#p6">6</a>）、列表（<a href="#p12">12</a>）、字典（<a href="#p15">15</a>）。</li>
 <li><strong>最后补</strong>：while（<a href="#p10">10</a>）、嵌套循环（<a href="#p11">11</a>）、元组和序列对比（<a href="#p13">13</a>、<a href="#p14">14</a>）、random 和 math（<a href="#p18">18</a>、<a href="#p19">19</a>）、break 和 for-else（<a href="#p21">21</a>）。用到时照着写法改就行。</li>
 </ol>
-</article></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
-<script src="../data.js?e313a22c"></script>
-<script src="../site.js?e313a22c"></script>
-<script src="../run.js?e313a22c"></script>
+</article></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，在 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues/new?template=error.yml&amp;where=Python%20%E5%9F%BA%E7%A1%80%E9%80%9F%E6%9F%A5%E6%89%8B%E5%86%8C">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?536695d5"></script>
+<script src="../site.js?536695d5"></script>
+<script src="../run.js?536695d5"></script>
 </body>
 </html>

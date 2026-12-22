@@ -11,31 +11,31 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<link rel="stylesheet" href="../site.css?e313a22c">
+<link rel="stylesheet" href="../site.css?536695d5">
 </head>
 <body class="book" data-page="c/18-pointers-and-arrays.html">
 <a class="skip" href="#main">跳到正文</a>
 <aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" aria-current=page data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 18 章</small>指针与数组</h1><div data-fix="18"><noscript><p>p 指向数组开头，想取下标为 2 的元素。写成 <code>*p + 2</code> 不对。*p + 2 是先取出 p 指向的值再加 2，不是往后数第 2 个元素；要写 *(p + 2)。</p></noscript></div>
-<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s18-1">18.1 数组名就是首元素的地址；p + i、*(p + i)、p[i]</a></li><li><a href="#s18-2">18.2 移动指针：用指针遍历数组</a></li><li><a href="#s18-3">18.3 *p++ 和 (*p)++</a></li><li><a href="#s18-4">18.4 指针能做哪些运算</a></li><li><a href="#s18-5">18.5 用指针逆置数组</a></li><li><a href="#s18-6">18.6 for 里的逗号；循环左移</a></li><li><a href="#s18-7">18.7 合并两个有序数组</a></li><li><a href="#s18-8">18.8 交换两个数组的对应元素（长度不同）</a></li><li><a href="#s18-9">18.9 用指针写选择排序</a></li><li><a href="#s18-10">18.10 数组作函数参数</a></li><li><a href="#s18-11">18.11 数组作参数，再用指针带回第二个结果</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s18-1" data-t="18.1 数组名就是首元素的地址；p + i、*(p + i)、p[i]"><a class="to" href="#s18-1" aria-label="这一节的链接">#</a><span class="no">18.1</span>数组名就是首元素的地址；p + i、*(p + i)、p[i]</h2>
+<details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s18-1">18.1 数组名就是首元素的地址；p + i、*(p + i)、p[i]</a></li><li><a href="#s18-2">18.2 移动指针：用指针遍历数组</a></li><li><a href="#s18-3">18.3 *p++ 和 (*p)++</a></li><li><a href="#s18-4">18.4 指针能做哪些运算</a></li><li><a href="#s18-5">18.5 用指针逆置数组</a></li><li><a href="#s18-6">18.6 for 里的逗号；循环左移</a></li><li><a href="#s18-7">18.7 合并两个有序数组</a></li><li><a href="#s18-8">18.8 交换两个数组的对应元素（长度不同）</a></li><li><a href="#s18-9">18.9 用指针写选择排序</a></li><li><a href="#s18-10">18.10 数组作函数参数</a></li><li><a href="#s18-11">18.11 数组作参数，再用指针带回第二个结果</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s18-1" data-t="18.1 数组名就是首元素的地址；p + i、*(p + i)、p[i]"><span class="no">18.1</span> 数组名就是首元素的地址；p + i、*(p + i)、p[i]<a class="to" href="#s18-1" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">规则</strong>：</p>
 <ul>
-<li>数组名 a 代表 a[0] 的地址，和 <code>&amp;a[0]</code> 相同。所以 <code>int *p = a;</code> 让 p 指向 a[0]。<code>scanf("%s", s)</code> 不加 &amp; 也是这个原因。</li>
-<li><code>p + i</code> 指向 a[i]。指针加 1 表示“往后移一个元素”，不是地址加 1；编译器会按元素的大小自动换算。例如 a[0] 的地址是 0x0022ff40 时，p + 1 是 0x0022ff44：int 占 4 个字节，所以地址加 4。</li>
-<li><code>*(p + i)</code> 就是 a[i]：p + i 是 a[i] 的地址，前面加 * 就是这个地址上的元素。C 规定下标写法 <code>x[i]</code> 就是 <code>*(x + i)</code> 的简写，所以指针也能写 <code>p[i]</code>，数组名也能写 <code>*(a + i)</code>：a[i]、<code>*(a + i)</code>、p[i]、<code>*(p + i)</code> 是同一个元素。</li>
-<li><a href="16-pointers.html#s16-4">16.4</a> 节说 <code>int *p = a;</code> 错，是因为那里的 a 是普通 int 变量；这里的 a 是数组名，它本身就是地址，所以正确。</li>
+<li>数组名 a 代表 a[0] 的地址，和 <code class="n">&amp;a[0]</code> 相同。所以 <code class="n">int *p = a;</code> 让 p 指向 a[0]。<code class="m">scanf("%s", s)</code> 不加 &amp; 也是这个原因。</li>
+<li><code class="n">p + i</code> 指向 a[i]。指针加 1 表示“往后移一个元素”，不是地址加 1；编译器会按元素的大小自动换算。例如 a[0] 的地址是 0x0022ff40 时，p + 1 是 0x0022ff44：int 占 4 个字节，所以地址加 4。</li>
+<li><code class="n">*(p + i)</code> 就是 a[i]：p + i 是 a[i] 的地址，前面加 * 就是这个地址上的元素。C 规定下标写法 <code class="n">x[i]</code> 就是 <code class="n">*(x + i)</code> 的简写，所以指针也能写 <code class="n">p[i]</code>，数组名也能写 <code class="n">*(a + i)</code>：a[i]、<code class="n">*(a + i)</code>、p[i]、<code class="n">*(p + i)</code> 是同一个元素。</li>
+<li><a href="16-pointers.html#s16-4">16.4</a> 节说 <code class="n">int *p = a;</code> 错，是因为那里的 a 是普通 int 变量；这里的 a 是数组名，它本身就是地址，所以正确。</li>
 </ul>
 <p class="lead"><strong class="tag">例题</strong>：</p>
 <div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">5</i>] = {<i class="n">10</i>, <i class="n">20</i>, <i class="n">30</i>, <i class="n">40</i>, <i class="n">50</i>};
 <i class="k">int</i> *p = a;
 printf(<i class="s">"%d %d %d %d\n"</i>, *p, *(p + <i class="n">2</i>), p[<i class="n">3</i>], *(a + <i class="n">4</i>));</code></pre></div>
-<p>输出 <code>10 30 40 50</code>。</p>
-<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：<code>*(p + 2)</code> 的括号不能省。<code>*p + 2</code> 是先取 *p（a[0]，10）再加 2，得 12，不是 a[2]。在上面的程序里加一句 <code>printf("%d %d\n", *(p + 2), *p + 2);</code>，输出 <code>30 12</code>。</p></div>
-<h2 id="s18-2" data-t="18.2 移动指针：用指针遍历数组"><a class="to" href="#s18-2" aria-label="这一节的链接">#</a><span class="no">18.2</span>移动指针：用指针遍历数组</h2>
+<p>输出 <code class="n">10 30 40 50</code>。</p>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：<code class="n">*(p + 2)</code> 的括号不能省。<code class="n">*p + 2</code> 是先取 *p（a[0]，10）再加 2，得 12，不是 a[2]。在上面的程序里加一句 <code>printf("%d %d\n", *(p + 2), *p + 2);</code>，输出 <code class="n">30 12</code>。</p></div>
+<h2 id="s18-2" data-t="18.2 移动指针：用指针遍历数组"><span class="no">18.2</span> 移动指针：用指针遍历数组<a class="to" href="#s18-2" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">规则</strong>：</p>
 <ul>
-<li><code>p++</code> 让 p 指向下一个元素。</li>
-<li>遍历数组：<code>for (p = a; p &lt; a + n; p++)</code>，每次处理 <code>*p</code>。a + n 是最后一个元素后面的位置，到了这里就停止。<code>p &lt; a + n</code> 比较的是两个指针的位置：p 还在 a + n 前面就继续（规则见 <a href="#s18-4">18.4</a> 节）。</li>
-<li>用指针读入：<code>scanf("%d", p);</code> 不加 &amp;，因为 p 本身就是地址。</li>
+<li><code class="n">p++</code> 让 p 指向下一个元素。</li>
+<li>遍历数组：<code>for (p = a; p &lt; a + n; p++)</code>，每次处理 <code class="n">*p</code>。a + n 是最后一个元素后面的位置，到了这里就停止。<code class="n">p &lt; a + n</code> 比较的是两个指针的位置：p 还在 a + n 前面就继续（规则见 <a href="#s18-4">18.4</a> 节）。</li>
+<li>用指针读入：<code class="m">scanf("%d", p);</code> 不加 &amp;，因为 p 本身就是地址。</li>
 </ul>
 <p class="lead"><strong class="tag">例题</strong>：读入 5 个整数，再用指针输出。</p>
 <div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">5</i>], *p;
@@ -46,13 +46,13 @@ printf(<i class="s">"%d %d %d %d\n"</i>, *p, *(p + <i class="n">2</i>), p[<i cla
     printf(<i class="s">"%d "</i>, *p);
 }
 printf(<i class="s">"\n"</i>);</code></pre></div>
-<p>输入 <code>8 3 15 6 20</code>，输出 <code>8 3 15 6 20 </code>。</p>
+<p>输入 <code class="n">8 3 15 6 20</code>，输出 <code class="n">8 3 15 6 20 </code>。</p>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：</p><ul>
-<li>第一个循环结束时，p 停在 a + 5，已经不在数组里了。要再走一遍，必须先让 p 回到 a；上面第二个 for 开头的 <code>p = a</code> 就是做这件事。</li>
-<li>用指针读入时多写 &amp;，写成 <code>scanf("%d", &amp;p);</code>：&amp;p 是 p 自己的地址（<a href="16-pointers.html#s16-5">16.5</a> 节），读到的数会写进 p 本身，把 p 里存的地址冲掉。gcc 会给警告，程序运行出错。</li>
+<li>第一个循环结束时，p 停在 a + 5，已经不在数组里了。要再走一遍，必须先让 p 回到 a；上面第二个 for 开头的 <code class="n">p = a</code> 就是做这件事。</li>
+<li>用指针读入时多写 &amp;，写成 <code class="m">scanf("%d", &amp;p);</code>：&amp;p 是 p 自己的地址（<a href="16-pointers.html#s16-5">16.5</a> 节），读到的数会写进 p 本身，把 p 里存的地址冲掉。gcc 会给警告，程序运行出错。</li>
 </ul></div>
 
-<h2 id="s18-3" data-t="18.3 *p++ 和 (*p)++"><a class="to" href="#s18-3" aria-label="这一节的链接">#</a><span class="no">18.3</span>*p++ 和 (*p)++</h2>
+<h2 id="s18-3" data-t="18.3 *p++ 和 (*p)++"><span class="no">18.3</span> *p++ 和 (*p)++<a class="to" href="#s18-3" aria-label="本节链接">#</a></h2>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -71,7 +71,7 @@ printf(<i class="s">"\n"</i>);</code></pre></div>
 </tr>
 </tbody>
 </table></div>
-<p><strong>为什么</strong> <code>*p++</code> <strong>加的是 p</strong>：<code>*</code> 和 <code>++</code> 都挨着 p 时，后面的 <code>++</code> 先和 p 结合，<code>*p++</code> 就是 <code>*(p++)</code>。p++ 写在式子里是“先用后改”（<a href="10-more-loops.html#s10-11">10.11</a> 节）：先用 p 原来的值取出 *p，用完 p 再加 1。想让元素的值加 1，就用括号写成 <code>(*p)++</code>。</p>
+<p><strong>为什么</strong> <code class="n">*p++</code> <strong>加的是 p</strong>：<code class="n">*</code> 和 <code class="n">++</code> 都挨着 p 时，后面的 <code class="n">++</code> 先和 p 结合，<code class="n">*p++</code> 就是 <code class="n">*(p++)</code>。p++ 写在式子里是“先用后改”（<a href="10-more-loops.html#s10-11">10.11</a> 节）：先用 p 原来的值取出 *p，用完 p 再加 1。想让元素的值加 1，就用括号写成 <code class="n">(*p)++</code>。</p>
 <p class="lead"><strong class="tag">例题</strong>：</p>
 <div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">3</i>] = {<i class="n">10</i>, <i class="n">20</i>, <i class="n">30</i>};
 <i class="k">int</i> *p = a;
@@ -80,8 +80,8 @@ x = *p++;
 printf(<i class="s">"%d %d\n"</i>, x, *p);
 (*p)++;
 printf(<i class="s">"%d %d\n"</i>, a[<i class="n">1</i>], *p);</code></pre></div>
-<p>输出 <code>10 20</code> 和 <code>21 21</code>。<code>x = *p++;</code> 让 x 得到 a[0] 的 10，然后 p 移到 a[1]；<code>(*p)++;</code> 让 a[1] 从 20 变成 21，p 还指着 a[1]。</p>
-<h2 id="s18-4" data-t="18.4 指针能做哪些运算"><a class="to" href="#s18-4" aria-label="这一节的链接">#</a><span class="no">18.4</span>指针能做哪些运算</h2>
+<p>输出 <code class="n">10 20</code> 和 <code class="n">21 21</code>。<code class="n">x = *p++;</code> 让 x 得到 a[0] 的 10，然后 p 移到 a[1]；<code class="n">(*p)++;</code> 让 a[1] 从 20 变成 21，p 还指着 a[1]。</p>
+<h2 id="s18-4" data-t="18.4 指针能做哪些运算"><span class="no">18.4</span> 指针能做哪些运算<a class="to" href="#s18-4" aria-label="本节链接">#</a></h2>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -121,8 +121,8 @@ printf(<i class="s">"%d %d\n"</i>, a[<i class="n">1</i>], *p);</code></pre></div
 <p class="lead"><strong class="tag">例题</strong>：</p>
 <div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">10</i>], *p1 = &amp;a[<i class="n">3</i>], *p2 = &amp;a[<i class="n">5</i>];
 printf(<i class="s">"%d %d %d\n"</i>, (<i class="k">int</i>)(p2 - p1), p1 &lt; p2, p1 + <i class="n">2</i> == p2);</code></pre></div>
-<p>输出 <code>2 1 1</code>。两个指针相减的结果不是 int 类型，用 %d 输出时写 <code>(int)(p2 - p1)</code> 转换一下。</p>
-<h2 id="s18-5" data-t="18.5 用指针逆置数组"><a class="to" href="#s18-5" aria-label="这一节的链接">#</a><span class="no">18.5</span>用指针逆置数组</h2>
+<p>输出 <code class="n">2 1 1</code>。两个指针相减的结果不是 int 类型，用 %d 输出时写 <code class="m">(int)(p2 - p1)</code> 转换一下。</p>
+<h2 id="s18-5" data-t="18.5 用指针逆置数组"><span class="no">18.5</span> 用指针逆置数组<a class="to" href="#s18-5" aria-label="本节链接">#</a></h2>
 <p>和 <a href="13-arrays.html#s13-8">13.8</a> 节是同一个算法，只是把两个下标换成两个指针。</p>
 <div class="code c long" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">5</i>] = {<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>, <i class="n">5</i>}, *i, *j, temp;
 i = a;
@@ -141,7 +141,7 @@ j = a + <i class="n">4</i>;
     printf(<i class="s">"%d"</i>, *i);
 }
 printf(<i class="s">"\n"</i>);</code></pre></div>
-<p>输出 <code>5 4 3 2 1</code>。</p>
+<p>输出 <code class="n">5 4 3 2 1</code>。</p>
 <div class="table"><table>
 <thead>
 <tr class="header">
@@ -172,8 +172,8 @@ printf(<i class="s">"\n"</i>);</code></pre></div>
 </tr>
 </tbody>
 </table></div>
-<p class="lead"><strong class="tag">解释</strong>：这里的 i、j 是指针，存的是元素的地址，不是下标。i 指向第一个元素，j 指向最后一个（a + 4，一般是 a + n − 1），交换 *i 和 *j 后各往中间走一步；<code>i &lt; j</code> 比较的是两个位置的前后（<a href="#s18-4">18.4</a> 节），不成立就停。输出时 <code>i &gt; a</code> 表示“i 已经不在第一个元素上”，所以先输出空格（<a href="13-arrays.html#s13-4">13.4</a> 节的第 2 种写法）。</p>
-<h2 id="s18-6" data-t="18.6 for 里的逗号；循环左移"><a class="to" href="#s18-6" aria-label="这一节的链接">#</a><span class="no">18.6</span>for 里的逗号；循环左移</h2>
+<p class="lead"><strong class="tag">解释</strong>：这里的 i、j 是指针，存的是元素的地址，不是下标。i 指向第一个元素，j 指向最后一个（a + 4，一般是 a + n − 1），交换 *i 和 *j 后各往中间走一步；<code class="n">i &lt; j</code> 比较的是两个位置的前后（<a href="#s18-4">18.4</a> 节），不成立就停。输出时 <code class="n">i &gt; a</code> 表示“i 已经不在第一个元素上”，所以先输出空格（<a href="13-arrays.html#s13-4">13.4</a> 节的第 2 种写法）。</p>
+<h2 id="s18-6" data-t="18.6 for 里的逗号；循环左移"><span class="no">18.6</span> for 里的逗号；循环左移<a class="to" href="#s18-6" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">逗号</strong>：for 的初始化和更新部分，可以用逗号隔开写两件事，从左到右依次执行：<code>for (p = a, q = a + 4; p &lt; q; p++, q--)</code>。</p>
 <p class="lead"><strong class="tag">循环左移 m 位</strong>：把前 m 个逆置，把后 n − m 个逆置，再把整个数组逆置。</p>
 <p class="lead"><strong class="tag">例题</strong>：1 2 3 4 5 循环左移 2 位，得到 3 4 5 1 2。</p>
@@ -220,11 +220,11 @@ printf(<i class="s">"\n"</i>);</code></pre></div>
 </tbody>
 </table></div>
 <p class="lead"><strong class="tag">为什么三次逆置就是左移</strong>：左移 m 位，就是把前 m 个数整体搬到最后，两段各自的顺序不变：1 2 | 3 4 5 变成 3 4 5 | 1 2。整体逆置能把两段换个位置，但每段的顺序也会被倒过来；所以先把两段各自倒一次，整体逆置时再倒回来，两段的顺序就正了。</p>
-<p class="lead"><strong class="tag">解释</strong>：<code>m = m % n;</code> 处理移动位数不小于 n 的情况，例如 5 个数左移 7 位和左移 2 位结果相同。还有另一种写法：用辅助数组 b，<code>b[i] = a[(i + m) % n]</code>，也就是新的第 i 个位置放原来第 i + m 个数，超过末尾就用 % n 绕回开头；最后把 b 复制回 a。</p>
-<p>输出 <code>3 4 5 1 2 </code>。</p>
-<h2 id="s18-7" data-t="18.7 合并两个有序数组"><a class="to" href="#s18-7" aria-label="这一节的链接">#</a><span class="no">18.7</span>合并两个有序数组</h2>
+<p class="lead"><strong class="tag">解释</strong>：<code class="n">m = m % n;</code> 处理移动位数不小于 n 的情况，例如 5 个数左移 7 位和左移 2 位结果相同。还有另一种写法：用辅助数组 b，<code class="m">b[i] = a[(i + m) % n]</code>，也就是新的第 i 个位置放原来第 i + m 个数，超过末尾就用 % n 绕回开头；最后把 b 复制回 a。</p>
+<p>输出 <code class="n">3 4 5 1 2 </code>。</p>
+<h2 id="s18-7" data-t="18.7 合并两个有序数组"><span class="no">18.7</span> 合并两个有序数组<a class="to" href="#s18-7" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">做法</strong>：用三个指针 pi、pj、pk 分别指向 a、b、c 的当前位置。a、b 都还有数时，把两个当前数中较小的放进 c，相应的指针后移；有一个数组用完后，把另一个剩下的数全部接到 c 后面。如果这几个指针前面已经用来读入过，它们已经停在数组末尾，合并之前要先拨回各自数组的开头（<a href="#s18-2">18.2</a> 节的易错）。</p>
-<p><code>*pk++ = *pi++;</code> 的意思是：先 <code>*pk = *pi;</code>，然后 pk、pi 各往后移一个（<a href="#s18-3">18.3</a> 节）。</p>
+<p><code class="m">*pk++ = *pi++;</code> 的意思是：先 <code class="n">*pk = *pi;</code>，然后 pk、pi 各往后移一个（<a href="#s18-3">18.3</a> 节）。</p>
 <p class="lead"><strong class="tag">例题</strong>：a = {1, 4, 9}，b = {2, 3, 10, 12}，合并成从小到大的 c。</p>
 <div class="code c long" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">3</i>] = {<i class="n">1</i>, <i class="n">4</i>, <i class="n">9</i>}, b[<i class="n">4</i>] = {<i class="n">2</i>, <i class="n">3</i>, <i class="n">10</i>, <i class="n">12</i>}, c[<i class="n">7</i>];
 <i class="k">int</i> *pi = a, *pj = b, *pk = c;
@@ -288,9 +288,9 @@ printf(<i class="s">"\n"</i>);</code></pre></div>
 </tbody>
 </table></div>
 <p>这时 a 的 3 个数都已放进 c，第一个 while 结束。a 没有剩下的数，第二个 while 一次也不执行；第三个 while 把 b 剩下的 10、12 接到后面。第一个 while 结束时，至少有一个数组已经用完，所以后面两个 while 最多只有一个真正执行；两个都写上，就不用判断是哪个数组先用完。</p>
-<p>输出 <code>1 2 3 4 9 10 12 </code>。</p>
+<p>输出 <code class="m">1 2 3 4 9 10 12 </code>。</p>
 <div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：只写比较合并的 while，漏掉后面两个 while：另一个数组剩下的数就丢了，本例会少了 10 和 12。</p></div>
-<h2 id="s18-8" data-t="18.8 交换两个数组的对应元素（长度不同）"><a class="to" href="#s18-8" aria-label="这一节的链接">#</a><span class="no">18.8</span>交换两个数组的对应元素（长度不同）</h2>
+<h2 id="s18-8" data-t="18.8 交换两个数组的对应元素（长度不同）"><span class="no">18.8</span> 交换两个数组的对应元素（长度不同）<a class="to" href="#s18-8" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">题意</strong>：a 有 n 个数，b 有 m 个数。交换后，a 里是原来 b 的数，b 里是原来 a 的数。</p>
 <p class="lead"><strong class="tag">做法</strong>：两个数组开同样大小并初始化为 0；按较长的那个长度逐个交换对应元素，再交换两个长度。</p>
 <p class="lead"><strong class="tag">例题</strong>：a = {1, 2, 3}，b = {7, 8}。</p>
@@ -313,9 +313,9 @@ printf(<i class="s">"\n"</i>);
     printf(<i class="s">"%d "</i>, *pj);
 }
 printf(<i class="s">"\n"</i>);</code></pre></div>
-<p>输出两行：<code>7 8 </code> 和 <code>1 2 3 </code>。</p>
+<p>输出两行：<code class="n">7 8 </code> 和 <code class="n">1 2 3 </code>。</p>
 <p class="lead"><strong class="tag">解释</strong>：如果只交换较短的 2 个，a 多出来的 3 到不了 b。按较长的 3 个交换，b[2] 原来的 0 换到了 a[2]；交换长度后 a 只输出前 2 个，看不到它。</p>
-<h2 id="s18-9" data-t="18.9 用指针写选择排序"><a class="to" href="#s18-9" aria-label="这一节的链接">#</a><span class="no">18.9</span>用指针写选择排序</h2>
+<h2 id="s18-9" data-t="18.9 用指针写选择排序"><span class="no">18.9</span> 用指针写选择排序<a class="to" href="#s18-9" aria-label="本节链接">#</a></h2>
 <p>和 <a href="13-arrays.html#s13-9">13.9</a> 节是同一个算法：下标 i 换成指针 p，j 换成 q，最小值下标 k 换成指向最小值的指针 min。</p>
 <div class="code c long" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">5</i>] = {<i class="n">3</i>, <i class="n">1</i>, <i class="n">4</i>, <i class="n">5</i>, <i class="n">2</i>}, n = <i class="n">5</i>, t;
 <i class="k">int</i> *p, *q, *min;
@@ -366,12 +366,12 @@ printf(<i class="s">"\n"</i>);</code></pre></div>
 </tr>
 </tbody>
 </table></div>
-<p>输出 <code>1 2 3 4 5 </code>。</p>
-<h2 id="s18-10" data-t="18.10 数组作函数参数"><a class="to" href="#s18-10" aria-label="这一节的链接">#</a><span class="no">18.10</span>数组作函数参数</h2>
+<p>输出 <code class="n">1 2 3 4 5 </code>。</p>
+<h2 id="s18-10" data-t="18.10 数组作函数参数"><span class="no">18.10</span> 数组作函数参数<a class="to" href="#s18-10" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">规则</strong>：</p>
 <ul>
-<li>形参写 <code>int *a</code> 或 <code>int a[]</code>，两种写法意思相同，接收的都是数组首元素的地址。</li>
-<li>调用时直接写数组名，如 <code>f(a, 10)</code>。数组有几个元素，要另外用一个参数传进去。</li>
+<li>形参写 <code class="n">int *a</code> 或 <code class="n">int a[]</code>，两种写法意思相同，接收的都是数组首元素的地址。</li>
+<li>调用时直接写数组名，如 <code class="n">f(a, 10)</code>。数组有几个元素，要另外用一个参数传进去。</li>
 <li>函数通过这个地址操作的就是 main 里的原数组，不是复制品。函数里改了元素，main 里的数组也变了。</li>
 </ul>
 <p class="lead"><strong class="tag">例题</strong>：写函数 doubleAll 把每个元素乘 2，再写函数 sum 返回元素之和。</p>
@@ -398,10 +398,10 @@ printf(<i class="s">"\n"</i>);</code></pre></div>
     printf(<i class="s">"%d %d %d\n"</i>, a[<i class="n">0</i>], a[<i class="n">3</i>], sum(a, <i class="n">4</i>));
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输出 <code>2 8 20</code>：doubleAll 改的就是 main 里的 a。</p>
+<p>输出 <code class="n">2 8 20</code>：doubleAll 改的就是 main 里的 a。</p>
 <p><strong>为什么能改到 main 的数组</strong>：实参写数组名 a，传过去的是首元素的地址（<a href="#s18-1">18.1</a> 节）。函数复制的只是这个地址，沿着地址改的就是 main 的数组，道理和 <a href="17-pointer-parameters.html#s17-1">17.1</a> 节的 swap 一样。也正因为函数拿到的只是一个地址，看不出数组有多长，元素个数要用参数 n 另外传进去。</p>
-<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：调用时只写数组名。写成 <code>doubleAll(a[4], 4)</code> 传的是一个元素的值（而且 a[4] 已经越界），不是地址；写成 <code>doubleAll(a[], 4)</code> 是语法错误。两种都编译不过。</p></div>
-<h2 id="s18-11" data-t="18.11 数组作参数，再用指针带回第二个结果"><a class="to" href="#s18-11" aria-label="这一节的链接">#</a><span class="no">18.11</span>数组作参数，再用指针带回第二个结果</h2>
+<div class="trap"><p class="lead"><strong class="tag hand">易错</strong>：调用时只写数组名。写成 <code class="m">doubleAll(a[4], 4)</code> 传的是一个元素的值（而且 a[4] 已经越界），不是地址；写成 <code class="m">doubleAll(a[], 4)</code> 是语法错误。两种都编译不过。</p></div>
+<h2 id="s18-11" data-t="18.11 数组作参数，再用指针带回第二个结果"><span class="no">18.11</span> 数组作参数，再用指针带回第二个结果<a class="to" href="#s18-11" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">例题</strong>：写函数 findMax(a, n, &amp;pos)，返回最大值，并通过 pos 带回最大值的下标（并列取第一个）。</p>
 <div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
@@ -423,11 +423,11 @@ printf(<i class="s">"\n"</i>);</code></pre></div>
     printf(<i class="s">"max=%d,pos=%d\n"</i>, m, k);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>输出 <code>max=9,pos=1</code>。</p>
+<p>输出 <code class="n">max=9,pos=1</code>。</p>
 <p class="lead"><strong class="tag">解释</strong>：和 <a href="08-loops.html#s8-10">8.10</a> 节的做法一样：最大值用第一个元素当初值，它的下标 0 写进 *pos；找到更大的就同时更新 max 和 *pos。用“严格大于”，并列时保留第一个。</p>
-<h2 id="exercises" data-t="本章练习"><a class="to" href="#exercises" aria-label="这一节的链接">#</a>本章练习</h2>
+<h2 id="exercises" data-t="本章练习">本章练习<a class="to" href="#exercises" aria-label="本节链接">#</a></h2>
 <p>先自己写，写完再点开答案对照。</p>
-<p class="lead ex"><strong class="tag">练习 1</strong>：写函数 <code>int countKey(int *a, int n, int key)</code>，只用指针、不用下标，返回 key 在数组里出现了几次。输入 <code>6</code>（n ≤ 100）、<code>4 1 4 2 4 3</code> 和要找的数 <code>4</code>，输出 <code>3</code>。</p>
+<p class="lead ex"><strong class="tag">练习 1</strong>：写函数 <code>int countKey(int *a, int n, int key)</code>，只用指针、不用下标，返回 key 在数组里出现了几次。输入 <code class="n">6</code>（n ≤ 100）、<code class="n">4 1 4 2 4 3</code> 和要找的数 <code class="n">4</code>，输出 <code class="n">3</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -452,9 +452,9 @@ printf(<i class="s">"\n"</i>);</code></pre></div>
     printf(<i class="s">"%d\n"</i>, countKey(a, n, key));
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>p 从 a 走到 a + n 之前，每次看 <code>*p</code>（<a href="#s18-2">18.2</a> 节）。用指针读入时写 <code>scanf("%d", p)</code>，p 前面不加 &amp;。</p>
+<p>p 从 a 走到 a + n 之前，每次看 <code class="n">*p</code>（<a href="#s18-2">18.2</a> 节）。用指针读入时写 <code class="m">scanf("%d", p)</code>，p 前面不加 &amp;。</p>
 </details>
-<p class="lead ex"><strong class="tag">练习 2</strong>：写函数 <code>void insert(int *a, int *n, int x)</code>，把 x 插进一个从小到大排好的数组，插完仍然有序，个数也跟着加 1。数组是 <code>{2, 5, 8, 11}</code>，输入 <code>6</code>，输出 <code>2 5 6 8 11</code>。</p>
+<p class="lead ex"><strong class="tag">练习 2</strong>：写函数 <code>void insert(int *a, int *n, int x)</code>，把 x 插进一个从小到大排好的数组，插完仍然有序，个数也跟着加 1。数组是 <code class="m">{2, 5, 8, 11}</code>，输入 <code class="n">6</code>，输出 <code class="n">2 5 6 8 11</code>。</p>
 <details>
 <summary>参考答案</summary>
 <div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
@@ -480,7 +480,7 @@ printf(<i class="s">"\n"</i>);</code></pre></div>
     printf(<i class="s">"\n"</i>);
     <i class="k">return</i> <i class="n">0</i>;
 }</code></pre></div>
-<p>从最后一个数往前看，比 x 大的都往后挪一格，空出来的位置放 x。<code>i &gt;= 0</code> 要写在 <code>&amp;&amp;</code> 左边，否则 x 比所有数都小时会用到 <code>a[-1]</code>。<code>(*n)++</code> 的括号不能省（<a href="#s18-3">18.3</a> 节）。</p>
+<p>从最后一个数往前看，比 x 大的都往后挪一格，空出来的位置放 x。<code class="n">i &gt;= 0</code> 要写在 <code class="n">&amp;&amp;</code> 左边，否则 x 比所有数都小时会用到 <code class="n">a[-1]</code>。<code class="n">(*n)++</code> 的括号不能省（<a href="#s18-3">18.3</a> 节）。</p>
 </details>
 <p class="lead ex"><strong class="tag">练习 3</strong>：先不运行，写出下面程序的输出：</p>
 <div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a[<i class="n">4</i>] = {<i class="n">3</i>, <i class="n">6</i>, <i class="n">9</i>, <i class="n">12</i>}, *p = a + <i class="n">1</i>;
@@ -489,10 +489,10 @@ printf(<i class="s">"\n"</i>);</code></pre></div>
 printf(<i class="s">"%d %d %d\n"</i>, x, *p, (<i class="k">int</i>)(p - a));</code></pre></div>
 <details>
 <summary>参考答案</summary>
-<p>输出 <code>6 10 2</code>。p 一开始指向 <code>a[1]</code>。<code>*p++</code> 先取出 6 给 x，p 再移到 <code>a[2]</code>；<code>(*p)++</code> 把 <code>a[2]</code> 从 9 变成 10，p 不动；p 现在离数组开头 2 个元素（<a href="#s18-3">18.3</a>、<a href="#s18-4">18.4</a> 节）。</p>
+<p>输出 <code class="n">6 10 2</code>。p 一开始指向 <code class="n">a[1]</code>。<code class="n">*p++</code> 先取出 6 给 x，p 再移到 <code class="n">a[2]</code>；<code class="n">(*p)++</code> 把 <code class="n">a[2]</code> 从 9 变成 10，p 不动；p 现在离数组开头 2 个元素（<a href="#s18-3">18.3</a>、<a href="#s18-4">18.4</a> 节）。</p>
 </details>
-<div class="finish"><button type="button" data-ch="18" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="17-pointer-parameters.html"><span>上一章</span>第 17 章 指针作函数参数</a><a rel="next" href="19-sizeof-and-2d-pointers.html"><span>下一章</span>第 19 章 sizeof 与二维数组的指针</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s18-1">18.1 数组名就是首元素的地址；p + i、*(p + i)、p[i]</a></li><li><a href="#s18-2">18.2 移动指针：用指针遍历数组</a></li><li><a href="#s18-3">18.3 *p++ 和 (*p)++</a></li><li><a href="#s18-4">18.4 指针能做哪些运算</a></li><li><a href="#s18-5">18.5 用指针逆置数组</a></li><li><a href="#s18-6">18.6 for 里的逗号；循环左移</a></li><li><a href="#s18-7">18.7 合并两个有序数组</a></li><li><a href="#s18-8">18.8 交换两个数组的对应元素（长度不同）</a></li><li><a href="#s18-9">18.9 用指针写选择排序</a></li><li><a href="#s18-10">18.10 数组作函数参数</a></li><li><a href="#s18-11">18.11 数组作参数，再用指针带回第二个结果</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，到 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
-<script src="../data.js?e313a22c"></script>
-<script src="../site.js?e313a22c"></script>
+<div class="finish"><button type="button" data-ch="18" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="17-pointer-parameters.html"><span>上一章</span>第 17 章 指针作函数参数</a><a rel="next" href="19-sizeof-and-2d-pointers.html"><span>下一章</span>第 19 章 sizeof 与二维数组的指针</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s18-1">18.1 数组名就是首元素的地址；p + i、*(p + i)、p[i]</a></li><li><a href="#s18-2">18.2 移动指针：用指针遍历数组</a></li><li><a href="#s18-3">18.3 *p++ 和 (*p)++</a></li><li><a href="#s18-4">18.4 指针能做哪些运算</a></li><li><a href="#s18-5">18.5 用指针逆置数组</a></li><li><a href="#s18-6">18.6 for 里的逗号；循环左移</a></li><li><a href="#s18-7">18.7 合并两个有序数组</a></li><li><a href="#s18-8">18.8 交换两个数组的对应元素（长度不同）</a></li><li><a href="#s18-9">18.9 用指针写选择排序</a></li><li><a href="#s18-10">18.10 数组作函数参数</a></li><li><a href="#s18-11">18.11 数组作参数，再用指针带回第二个结果</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，在 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues/new?template=error.yml&amp;where=C%20%E7%AC%AC%2018%20%E7%AB%A0%20%E6%8C%87%E9%92%88%E4%B8%8E%E6%95%B0%E7%BB%84">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
+<script src="../data.js?536695d5"></script>
+<script src="../site.js?536695d5"></script>
 </body>
 </html>

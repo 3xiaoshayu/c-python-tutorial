@@ -1,5 +1,6 @@
 """Build the website from the Markdown of the main branch:  python3 build.py <main branch folder> <output folder>"""
 import glob, hashlib, html, json, os, re, shutil, subprocess, sys
+from urllib.parse import quote
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 import book as B, bugs as G, fixes as F
@@ -29,12 +30,7 @@ def links(h, p):
         u = m[1]
         if re.match(r'https?:|#|mailto:', u): return m[0]
         f, _, a = u.partition('#'); f = f.replace('README.md', 'index.html').replace('.md', '.html'); return f'href="{f}{"#" + a if a else ""}"'
-    return tidy(re.sub(r'href="([^"]*)"', go, h))
-
-
-def tidy(h):
-    """short code in a table stays on one line"""
-    return re.sub(r'<td.*?</td>', lambda m: re.sub(r'<code>([^<]*)</code>', lambda c: f'<code class="n">{c[1]}</code>' if len(html.unescape(c[1])) <= 16 else c[0], m[0]), h, flags=re.S)
+    return B.tidy(re.sub(r'href="([^"]*)"', go, h))
 
 
 VER = ''
@@ -77,19 +73,19 @@ def top(root, menu=False, home=False):
 tools = lambda root: f'<a href="{root}fix.html">批改练习</a><a href="{root}index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="{HUB}">GitHub</a>'
 
 
-FOOT = lambda root: (f'<footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p>'
-                     f'<p>写错了、看不懂，到 <a href="{HUB}/issues">GitHub 上提一条</a>，写清楚是哪一节。字体见<a href="{root}fonts/LICENSE.txt">授权说明</a>。</p></footer>')
+FOOT = lambda root, where='': (f'<footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p>'
+                     f'<p>写错了、看不懂，在 <a href="{HUB}/issues/new?template=error.yml{"&amp;where=" + quote(where) if where else ""}">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="{root}fonts/LICENSE.txt">授权说明</a>。</p></footer>')
 
 
 def bug(level='h2', root=''):
     t = [("hello.c:4:17: error: expected ';' before 'return'", '少了分号'), ("hello.c:5:12: warning: format '%d' expects argument of type 'int *', but argument 2 has type 'int' [-Wformat=]", 'scanf 警告'), ('Traceback (most recent call last):\n  File "a.py", line 2, in <module>\n    print(age + 1)\nTypeError: can only concatenate str (not "int") to str', 'Python 报错'), ('Process exited after 1.03 seconds with return value 3221225477', '运行时闪退')]
-    return (f'<div class="bug"><label for="err">把报错整段粘进来。gcc、Dev-C++、Visual Studio 和 Python 的都认得，中文的也行。</label><textarea id="err" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="hello.c:4:17: error: …"></textarea>'
+    return (f'<div class="bug"><label for="err">把报错整段粘进来。gcc、Dev-C++、Visual Studio 和 Python 的常见报错都认得，中文的也行。</label><textarea id="err" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="hello.c:4:17: error: …"></textarea>'
             f'<p class="tries">没有现成的？试试 {"".join(f"<button type=button class=quiet data-try={chr(34)}{e(a)}{chr(34)}>{b}</button>" for a, b in t)}</p><div class="found" aria-live="polite"></div></div>')
 
 
 def heading(s, tag='h2'):
-    n = f'<span class="no">{s["num"]}</span>' if s['num'] else ''; full = (s['num'] + ' ' if s['num'] else '') + s['title']
-    return f'<{tag} id="{s["id"]}" data-t="{e(full)}"><a class="to" href="#{s["id"]}" aria-label="这一节的链接">#</a>{n}{e(s["title"])}</{tag}>'
+    n = f'<span class="no">{s["num"]}</span> ' if s['num'] else ''; full = (s['num'] + ' ' if s['num'] else '') + s['title']
+    return f'<{tag} id="{s["id"]}" data-t="{e(full)}">{n}{e(s["title"])}<a class="to" href="#{s["id"]}" aria-label="本节链接">#</a></{tag}>'
 
 
 def side(p):
@@ -132,7 +128,7 @@ def page(p):
     right = f'<aside class="toc" aria-label="本页内容"><div><b>{"本章内容" if p.num else "本页内容"}</b><ul>{toc}</ul></div></aside>' if p.kind == 'c' else ''
     bookname = 'C 语言入门教程' if p.kind == 'c' else 'Python 基础速查手册'; t = f'{label(p)} {p.name}'.strip(); first = re.sub(r'\s+', ' ', '、'.join(s['title'] for s in p.sections if s['title'] != '本章练习'))[:110]
     desc = (f'{t}：{first}。每节配一道小例题，写错了会怎样也写清楚。' if p.kind == 'c' else 'Python 基础语法速查：21 个知识点，每个都讲写法、常见用法、易错和什么时候用，附报错对照表和 12 道自测题。')
-    b = f'{side(p)}<div class="page">{top("../", menu=True)}<main id="main"><article>{h}</article>{right}</main>{FOOT("../")}</div>'
+    b = f'{side(p)}<div class="page">{top("../", menu=True)}<main id="main"><article>{h}</article>{right}</main>{FOOT("../", ("C " if p.kind == "c" else "") + p.title)}</div>'
     return shell(p.url, f'{t}｜{bookname}' if p.kind == 'c' else bookname, desc, b, ('c' if p.kind == 'c' else 'py') + ' book', '../', p.url, '\n<script src="../run.js?%s"></script>' % VER if p.kind == 'python' and os.path.exists(HERE + '/static/run.js') else '')
 
 
