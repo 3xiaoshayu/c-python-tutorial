@@ -223,7 +223,7 @@ if __name__ == '__main__':
     VER = hashlib.sha1((data + idx + ''.join(open(f).read() for f in sorted(glob.glob(HERE + '/static/*.*')))).encode()).hexdigest()[:8]
     P = {p.url: page(p) for p in C + [PY]}; P['index.html'] = home(); P['fix.html'] = fixpage(); P['404.html'] = missing()
     for u, h in P.items(): open(f'{OUT}/{u}', 'w').write(h)
-    open(OUT + '/c/index.html', 'w').write(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>C 语言入门教程</title><link rel="canonical" href="{BASE}c/00-getting-started.html"><meta http-equiv="refresh" content="0;url=00-getting-started.html"><a href="00-getting-started.html">C 语言入门教程</a></html>\n')
+    open(OUT + '/c/index.html', 'w').write(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>C 语言入门教程</title><link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="canonical" href="{BASE}c/00-getting-started.html"><meta http-equiv="refresh" content="0;url=00-getting-started.html"><a href="00-getting-started.html">C 语言入门教程</a></html>\n')
     open(OUT + '/data.js', 'w').write(data); open(OUT + '/search.js', 'w').write(idx)
     for f in glob.glob(HERE + '/static/*.*'): shutil.copy(f, OUT)
     R = HERE + '/node_modules/pyodide/'; os.makedirs(OUT + '/py', exist_ok=True)   # Python for the browser, unchanged; only the list of extra packages is left out

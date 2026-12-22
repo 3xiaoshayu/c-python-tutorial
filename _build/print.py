@@ -121,6 +121,7 @@ html{{font-variant-ligatures:no-contextual}}
 body{{margin:0;font:{"10.6pt/1.75" if BODY == "serif" else "10.3pt/1.75"} {body};color:#1b2a4a;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 section{{break-before:page}}
 h1,h2,h3,h4{{font-family:Song;font-weight:900;line-height:1.35;break-after:avoid;margin:0}}
+h1,h2,h3,h4,.toc a{{word-break:keep-all;overflow-wrap:anywhere}}
 h1.part{{font-size:12pt;color:{k["dye"]};margin-bottom:9mm;padding-bottom:2.5mm;border-bottom:.8pt solid {k["line"]}}}
 h1.big{{font-size:25pt;margin-bottom:6mm}} h1.big.in{{margin-top:14mm;break-after:avoid}}
 h2{{font-size:25pt;margin-bottom:6mm}} h2 small{{display:block;font-size:12.5pt;color:{k["dye"]}}}
@@ -150,6 +151,11 @@ section.tight{{line-height:1.69}} section.tight p{{margin-bottom:2mm}} section.t
 .toc .t1{{font:900 11.5pt/1.5 Song;color:{k["dye"]};margin-top:3.6mm;break-after:avoid}} .toc .t2{{font-weight:700;margin-top:1.7mm;break-after:avoid}} .toc .t2 b{{font-weight:700}} .toc .t3{{padding-left:1.1em}} .toc a:first-child{{margin-top:0}} .toc.flat .t2{{font-weight:400;margin-top:0;break-after:auto}} .toc.flat .t2 b{{font-weight:400}}
 .probe{{break-before:page;font-size:1pt;line-height:1pt}}
 '''
+
+
+def whole(t):
+    """a line of the contents that has punctuation breaks there, not at a space"""
+    return t.replace(' ', '\u00a0').replace('*(', '*\u2060(') if re.search('[：；，、]', t) else t
 
 
 def outline(w):
@@ -194,7 +200,7 @@ def make(kind):
     def doc(num, probe):
         for i, b in enumerate(blocks): b['class'] = [c for c in b['class'] if c not in ('cut', 'long')] + (['cut'] if i in cut else [])
         for x in s.select('section[id]'): x['class'] = ['tight'] if x['id'][4:] in tight else []
-        t = re.sub(r'\{\{(\w+)\}\}', lambda m: str(num.get(m[1], 100)), str(s)); toc = ''.join(f'<a class="t{l}" href="#{i}"><span>{e(x)}</span><b>{num.get(i, 100)}</b></a>' for l, i, x in heads if l)
+        t = re.sub(r'\{\{(\w+)\}\}', lambda m: str(num.get(m[1], 100)), str(s)); toc = ''.join(f'<a class="t{l}" href="#{i}"><span>{e(whole(x))}</span><b>{num.get(i, 100)}</b></a>' for l, i, x in heads if l)
         return f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>{title}</title><style>{css}</style></head><body><div class="cover"><p>{LIC}</p></div><div class="toc{" flat" if kind == "python" else ""}"><h1>目录</h1><div>{toc}</div></div>{t}' + ('<div class="probe">' + ''.join(f'<a href="#k{i}">.</a>' for i in range(len(blocks))) + '</div>' if probe else '') + '</body></html>'
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium')); g = b.new_page(); num = {}; was = {}
