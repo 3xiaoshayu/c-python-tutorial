@@ -12,6 +12,7 @@
 
 #include "expr.h"
 #include "fe_misc.h"
+#include "initializer.h"
 #include "lexer.h"
 #include "table.h"
 #include "type.h"
@@ -27,6 +28,9 @@ static Vector told;  // <const char*>: the same thing is not said twice.
 static int odd_line;  // #define N 100;   This is where the mistake is, not where N is used.
 bool (*odd_macro)(int lineno, const Name **pname, int *pdefined);
 
+// The mark in the middle of a type becomes 'size_t' {aka 'long unsigned int'} here, between the quotes.
+#define AKA  '\001'
+
 static void tell(const Token *token, bool behind, const char *kind, const char *fmt, va_list ap) {
   if (token == NULL || token->line == NULL) {
     token = previous_token();
@@ -37,6 +41,10 @@ static void tell(const Token *token, bool behind, const char *kind, const char *
   if (token != NULL && token->line != NULL) {
     const Line *line = token->line;
     const char *p = behind ? token->end : token->begin;
+    if (!behind && token->kind == TK_STR && token->str.places != NULL) {  // "first" "last"
+      line = token->str.places->first.line;
+      p = token->str.places->first.p;
+    }
     int column = 1;
     if (line->buf != NULL && p >= line->buf && p <= line->buf + strlen(line->buf)) {
       for (const char *q = line->buf; q < p; ++q) {
@@ -44,11 +52,29 @@ static void tell(const Token *token, bool behind, const char *kind, const char *
           ++column;
       }
     }
+    int lineno = line->lineno;
+    if (true_position != NULL)
+      (*true_position)(p, behind, line->filename, &lineno, &column);
     n = odd_line > 0 ? snprintf(text, sizeof(text), "%s:%d:1: ", line->filename, odd_line)
-                     : snprintf(text, sizeof(text), "%s:%d:%d: ", line->filename, line->lineno, column);
+                     : snprintf(text, sizeof(text), "%s:%d:%d: ", line->filename, lineno, column);
   }
   n += snprintf(text + n, sizeof(text) - n, "%s: ", kind);
-  vsnprintf(text + n, sizeof(text) - n, fmt, ap);
+  char raw[800];
+  vsnprintf(raw, sizeof(raw), fmt, ap);
+  bool aka = false;
+  for (const char *q = raw; *q != '\0' && n < sizeof(text) - 16; ++q) {
+    if (*q == AKA) {
+      n += snprintf(text + n, sizeof(text) - n, "' {aka '");
+      aka = true;
+      continue;
+    }
+    text[n++] = *q;
+    if (*q == '\'' && aka) {
+      text[n++] = '}';
+      aka = false;
+    }
+  }
+  text[n] = '\0';
 
   for (int i = 0; i < told.len; ++i) {
     if (strcmp(told.data[i], text) == 0)
@@ -140,8 +166,18 @@ void syntax_error(const char *expected) {
   syntax_error_at(false, expected);
 }
 
+// What is missing belongs to the word before it. Like gcc, some messages point at the next one all the same,
+// but not if that is on another line.
 void syntax_error_behind(const char *expected) {
-  syntax_error_at(previous_token() != NULL, expected);
+  const Token *previous = previous_token(), *next = fetch_token();
+  static const char *const kBehind[] = {"expected ';'", "expected ')'", "expected ']'", "expected ','", "expected ':'"};
+  bool behind = previous != NULL;
+  if (behind && previous->line != NULL && next->line != NULL && next->line->lineno == previous->line->lineno) {
+    behind = false;
+    for (size_t i = 0; i < ARRAY_SIZE(kBehind); ++i)
+      behind |= strcmp(expected, kBehind[i]) == 0;
+  }
+  syntax_error_at(behind, expected);
 }
 
 void no_name(const Token *bracket) {
@@ -230,7 +266,7 @@ bool starts_declaration(const Token *tok) {
   case TK_VOID: case TK_CHAR: case TK_SHORT: case TK_INT: case TK_LONG: case TK_FLOAT: case TK_DOUBLE:
   case TK_UNSIGNED: case TK_SIGNED: case TK_CONST: case TK_STATIC: case TK_INLINE: case TK_EXTERN:
   case TK_VOLATILE: case TK_AUTO: case TK_REGISTER: case TK_STRUCT: case TK_UNION: case TK_ENUM:
-  case TK_BOOL: case TK_TYPEDEF: case TK_TYPEOF: case TK_NORETURN:
+  case TK_BOOL: case TK_TYPEDEF: case TK_TYPEOF: case TK_NORETURN: case TK_ALIGNAS:
     return true;
   case TK_IDENT:
     return find_typedef(curscope, tok->ident, NULL) != NULL;
@@ -267,8 +303,10 @@ static const char *base_name(const Type *type) {
     case FX_LLONG:  return type->fixnum.is_unsigned ? "long long unsigned int" : "long long int";
     case FX_BOOL:   return "_Bool";
     case FX_ENUM:
-      if (type->fixnum.enum_.tagname == NULL)
-        return "enum <anonymous>";
+      if (type->fixnum.enum_.tagname == NULL) {
+        const EnumInfo *info = type->fixnum.enum_.info;
+        return info != NULL && info->typedef_name != NULL ? format("%.*s", NAMES(info->typedef_name)) : "enum <anonymous>";
+      }
       return format("enum %.*s", NAMES(type->fixnum.enum_.tagname));
     }
     break;
@@ -277,8 +315,10 @@ static const char *base_name(const Type *type) {
   case TY_STRUCT:
     {
       const char *what = type->struct_.info != NULL && type->struct_.info->flag & SIF_UNION ? "union" : "struct";
-      if (type->struct_.name == NULL)
-        return format("%s <anonymous>", what);
+      if (type->struct_.name == NULL) {
+        const StructInfo *info = type->struct_.info;
+        return info != NULL && info->typedef_name != NULL ? format("%.*s", NAMES(info->typedef_name)) : format("%s <anonymous>", what);
+      }
       return format("%s %.*s", what, NAMES(type->struct_.name));
     }
   default: break;
@@ -286,8 +326,18 @@ static const char *base_name(const Type *type) {
   return "?";
 }
 
+// typedef struct Node {...} Node;   Node is as good as struct Node.
+static bool is_own_name(const Type *type) {
+  const Name *tag = type->kind == TY_STRUCT ? type->struct_.name
+                    : type->kind == TY_FIXNUM && type->fixnum.kind == FX_ENUM ? type->fixnum.enum_.tagname : NULL;
+  return tag != NULL && equal_name(tag, type->alias);
+}
+
 // A type is written from the inside to the outside: int (*)[3]
-static const char *declare(const Type *type, const char *inner) {
+static const char *declare(const Type *type, const char *inner, bool named) {
+  if (type->alias != NULL && (named || is_own_name(type)))
+    return format("%s%.*s%s%s", qualifiers(type->qualifier & ~type->alias_qualifier), NAMES(type->alias),
+                  inner[0] == '*' || (inner[0] == '(' && inner[1] == '*') ? " " : "", inner);
   switch (type->kind) {
   case TY_PTR:
     {
@@ -295,23 +345,25 @@ static const char *declare(const Type *type, const char *inner) {
       const char *q = qualifiers(type->qualifier);
       const char *s = q[0] == '\0' ? format("*%s", inner)
                     : inner[0] == '\0' ? format("* %.*s", (int)strlen(q) - 1, q) : format("* %s%s", q, inner);
-      return declare(to, to->kind == TY_ARRAY || to->kind == TY_FUNC ? format("(%s)", s) : s);
+      const bool group = (to->kind == TY_ARRAY || to->kind == TY_FUNC) && !(named && to->alias != NULL);
+      return declare(to, group ? format("(%s)", s) : s, named);
     }
   case TY_ARRAY:
     return declare(type->pa.ptrof, type->pa.length > 0 ? format("%s[%zd]", inner, type->pa.length)
-                                                      : format("%s[]", inner));
+                                                      : format("%s[]", inner), named);
   case TY_FUNC:
     {
       const char *params = "";
       if (type->func.params != NULL) {
         for (int i = 0; i < type->func.params->len; ++i)
-          params = format("%s%s%s", params, i > 0 ? ", " : "", type_str(type->func.params->data[i]));
+          params = format("%s%s%s", params, i > 0 ? ",  " : "",  // Two blanks: gcc does it, too.
+                          declare(type->func.params->data[i], "", named));
         if (type->func.vaargs)
           params = format("%s, ...", params);
         else if (type->func.params->len == 0)
           params = "void";
       }
-      return declare(type->func.ret, format("%s(%s)", inner, params));
+      return declare(type->func.ret, format("%s(%s)", inner, params), named);
     }
   default:
     return format("%s%s%s%s", qualifiers(type->qualifier), base_name(type),
@@ -320,18 +372,25 @@ static const char *declare(const Type *type, const char *inner) {
 }
 
 const char *type_str(const Type *type) {
-  return declare(type, "");
+  const char *name = declare(type, "", true), *plain = declare(type, "", false);
+  return strcmp(name, plain) == 0 ? name : format("%s%c%s", name, AKA, plain);
 }
 
 // The type an operand has in an expression.
 const char *value_type_str(const Type *type) {
-  return type_str(type->kind == TY_ARRAY ? array_to_ptr((Type*)type) : type->kind == TY_FUNC ? ptrof((Type*)type) : type);
+  if (type->kind == TY_ARRAY || type->kind == TY_FUNC)
+    return type_str(type->kind == TY_ARRAY ? array_to_ptr((Type*)type) : ptrof((Type*)type));
+  Type value = *type;  // It is a copy: nothing is const.
+  if (value.alias_qualifier != 0)
+    value.alias = NULL;
+  value.qualifier = value.alias_qualifier = 0;
+  return type_str(&value);
 }
 
 // The type an argument arrives with, if the function does not say what it wants.
 static const Type *promoted(const Type *type) {
-  if (type->kind == TY_FIXNUM && (type->fixnum.kind < FX_INT || type->fixnum.kind == FX_BOOL))
-    return &tyInt;
+  if (type->kind == TY_FIXNUM && (type->fixnum.kind < FX_INT || type->fixnum.kind >= FX_ENUM))
+    return type->fixnum.kind == FX_ENUM && type->fixnum.is_unsigned ? get_fixnum_type(FX_INT, true, 0) : &tyInt;
   return type->kind == TY_FLONUM && type->flonum.kind == FL_FLOAT ? &tyDouble : type;
 }
 
@@ -452,7 +511,7 @@ const char *member_you_mean(const Name *name, const Type *type) {
 
 const char *nearest_directive(const Name *name) {
   static const char *const kDirectives[] = {
-    "include", "define", "undef", "if", "ifdef", "ifndef", "else", "elif", "endif", "error", "line", "pragma",
+    "include", "define", "undef", "if", "ifdef", "ifndef", "else", "elif", "endif", "error", "line", "pragma", "warning",
   };
   near.name = name;
   near.best = NULL;
@@ -476,22 +535,45 @@ static bool listed(const char *list, const Name *name) {
 
 static const char *header_of(const Name *name) {
   static const char *const kHeaders[][2] = {
-    {"stdio.h", "printf scanf puts getchar putchar sprintf snprintf sscanf fprintf fscanf fopen fclose fgets fputs"
-                " fgetc fputc getc putc fread fwrite fseek ftell rewind feof ferror perror remove rename fflush"
-                " EOF FILE stdin stdout stderr"},
-    {"stdlib.h", "malloc calloc realloc free rand srand abs labs exit atoi atof atol system qsort bsearch strtol"
-                 " strtod abort getenv RAND_MAX EXIT_SUCCESS EXIT_FAILURE"},
+    {"stdio.h", "printf scanf puts getchar putchar sprintf snprintf sscanf fprintf fscanf fopen fclose fgets"
+                " fputs fgetc fputc getc putc fread fwrite fseek ftell rewind feof ferror perror remove rename"
+                " fflush vprintf vsprintf vsnprintf vfprintf vscanf ungetc getline freopen tmpfile setbuf setvbuf"
+                " clearerr fgetpos fsetpos EOF FILE stdin stdout stderr SEEK_SET SEEK_CUR SEEK_END BUFSIZ"},
+    {"stdlib.h", "malloc calloc realloc free rand srand abs labs llabs exit atoi atof atol atoll system qsort"
+                 " bsearch strtol strtoll strtoul strtoull strtod strtof div ldiv lldiv abort atexit getenv setenv"
+                 " random srandom drand48 srand48 aligned_alloc mbstowcs wcstombs mbtowc wctomb RAND_MAX"
+                 " EXIT_SUCCESS EXIT_FAILURE"},
     {"string.h", "strlen strcpy strncpy strcat strncat strcmp strncmp strchr strrchr strstr strtok memset memcpy"
-                 " memmove memcmp strdup strcspn strspn strpbrk"},
-    {"math.h", "sqrt pow fabs ceil floor round trunc sin cos tan asin acos atan atan2 exp log log10 log2 fmod cbrt"
-               " hypot sqrtf fabsf powf fmax fmin M_PI"},
-    {"ctype.h", "isdigit isalpha isalnum isspace isupper islower ispunct toupper tolower isxdigit isprint"},
-    {"time.h", "time clock localtime strftime difftime mktime ctime time_t CLOCKS_PER_SEC"},
+                 " memmove memcmp memchr strdup strndup strnlen strcspn strspn strpbrk strerror strcoll strcasecmp"
+                 " strncasecmp strtok_r strsep"},
+    {"math.h", "sqrt pow fabs ceil floor round trunc sin cos tan asin acos atan atan2 sinh cosh tanh asinh acosh"
+               " atanh exp exp2 expm1 log log10 log2 log1p fmod remainder cbrt hypot modf frexp ldexp rint"
+               " nearbyint lround llround lrint llrint erf erfc tgamma lgamma fma fdim copysign isnan isinf"
+               " isfinite signbit sqrtf fabsf powf sinf cosf tanf expf logf floorf ceilf roundf fmax fmin sqrtl"
+               " fabsl powl M_PI M_E NAN INFINITY HUGE_VAL"},
+    {"ctype.h", "isdigit isalpha isalnum isspace isblank isupper islower ispunct toupper tolower isxdigit isprint"
+                " isgraph iscntrl"},
+    {"time.h", "time clock localtime gmtime strftime difftime mktime ctime asctime nanosleep clock_gettime"
+               " time_t clock_t CLOCKS_PER_SEC"},
     {"stdbool.h", "bool true false"},
-    {"limits.h", "INT_MAX INT_MIN UINT_MAX CHAR_BIT LONG_MAX LONG_MIN LLONG_MAX LLONG_MIN SHRT_MAX CHAR_MAX"},
-    {"stddef.h", "NULL size_t"},
-    {"stdint.h", "int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t"},
-    {"float.h", "DBL_MAX DBL_MIN DBL_EPSILON FLT_MAX"},
+    {"limits.h", "INT_MAX INT_MIN UINT_MAX CHAR_BIT LONG_MAX LONG_MIN ULONG_MAX LLONG_MAX LLONG_MIN ULLONG_MAX"
+                 " SHRT_MAX SHRT_MIN USHRT_MAX CHAR_MAX CHAR_MIN SCHAR_MAX SCHAR_MIN UCHAR_MAX"},
+    {"stddef.h", "NULL size_t ptrdiff_t offsetof"},
+    {"stdint.h", "int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t intptr_t uintptr_t INT32_MAX"
+                 " INT32_MIN INT64_MAX INT64_MIN UINT32_MAX UINT64_MAX SIZE_MAX"},
+    {"inttypes.h", "PRId64 PRIu64 PRIx64 PRId32 PRIu32 SCNd64 imaxabs"},
+    {"float.h", "DBL_MAX DBL_MIN DBL_EPSILON DBL_DIG FLT_MAX FLT_MIN FLT_EPSILON FLT_DIG LDBL_MAX"},
+    {"errno.h", "errno ERANGE EDOM ENOENT EINVAL ENOMEM"},
+    {"assert.h", "assert"},
+    {"stdarg.h", "va_list va_start va_arg va_end va_copy"},
+    {"setjmp.h", "setjmp longjmp jmp_buf"},
+    {"signal.h", "signal raise SIGINT SIGTERM SIGABRT SIGSEGV SIGFPE"},
+    {"locale.h", "setlocale localeconv LC_ALL LC_CTYPE"},
+    {"wchar.h", "wprintf fwprintf swprintf wscanf wcslen wcscpy wcscat wcscmp wcschr wcsstr wcstok putwchar"
+                " getwchar fgetws fputws wchar_t"},
+    {"wctype.h", "iswalpha iswdigit iswspace iswupper iswlower towupper towlower"},
+    {"unistd.h", "sleep usleep getpid isatty"},
+    {"sys/time.h", "gettimeofday"},
   };
   for (size_t i = 0; i < ARRAY_SIZE(kHeaders); ++i) {
     if (listed(kHeaders[i][1], name))
@@ -508,9 +590,16 @@ static void note_header(const Token *ident) {
 }
 
 void undeclared(const Token *ident) {
-  parse_error(PE_NOFATAL, ident, "'%.*s' undeclared (first use in this function)%s", NAMES(ident->ident),
+  parse_error(PE_NOFATAL, ident, "'%.*s' undeclared %s%s", NAMES(ident->ident),
+              curfunc != NULL ? "(first use in this function)" : "here (not in a function)",
               header_of(ident->ident) != NULL ? "" : did_you_mean(ident->ident, ANY_NAME));
   note_header(ident);
+  if (curfunc == NULL)
+    return;
+  static bool known;
+  if (!known)
+    note(ident, "each undeclared identifier is reported only once for each function it appears in");
+  known |= !panic;
 }
 
 void undeclared_function(const Token *ident) {
@@ -537,7 +626,21 @@ void unknown_type(const Token *ident) {
 
 CastUse cast_use;
 
+Type *written_type(const Expr *expr) {
+  if (!is_bool(expr->type) || expr->op == TK_BOOL)
+    return expr->type;
+  switch (expr->kind) {
+  case EX_VAR: case EX_MEMBER: case EX_DEREF: case EX_CAST: case EX_FUNCALL: case EX_ASSIGN:
+  case EX_PREINC: case EX_PREDEC: case EX_POSTINC: case EX_POSTDEC:
+    return expr->type;
+  default:
+    return &tyInt;
+  }
+}
+
 Expr *cast_for(int use, Type *type, const Token *token, Expr *sub) {
+  if (!is_number(type) && written_type(sub) != sub->type)
+    sub = make_cast(&tyInt, sub->token, sub, false);
   cast_use.use = use;
   Expr *result = make_cast(type, token, sub, false);
   cast_use.use = FOR_NOTHING;
@@ -560,6 +663,8 @@ void bad_cast(const Type *dst, const Type *src, const Token *token) {
 void bad_conversion(const Type *dst, const Type *src, const Token *token) {
   if (is_broken(src) || is_broken(dst))
     return;
+  const Token *value = cast_use.use == FOR_ASSIGN && cast_use.value != NULL ? cast_use.value : token;
+  const Token *parameter = cast_use.parameter != NULL ? cast_use.parameter : token;
   if (src->kind == TY_VOID) {
     parse_error(PE_NOFATAL, token, cast_use.use == FOR_ARG || cast_use.use == FOR_NOTHING
                                        ? "invalid use of void expression"
@@ -574,7 +679,7 @@ void bad_conversion(const Type *dst, const Type *src, const Token *token) {
 
   const char *d = type_str(dst), *s = value_type_str(src);
   bool dp = dst->kind == TY_PTR, sp = ptr_or_array(src) || src->kind == TY_FUNC;
-  bool di = dst->kind == TY_FIXNUM, si = src->kind == TY_FIXNUM;
+  bool di = dst->kind == TY_FIXNUM && dst->fixnum.kind != FX_ENUM, si = src->kind == TY_FIXNUM && src->fixnum.kind != FX_ENUM;
 
   if (dp && sp) {
     const Type *to = dst->pa.ptrof, *from = src->kind == TY_FUNC ? src : src->pa.ptrof;
@@ -585,7 +690,10 @@ void bad_conversion(const Type *dst, const Type *src, const Token *token) {
       case FOR_ARG:
         parse_error(PE_WARNING, token, "passing argument %d of '%.*s' %s", cast_use.index, NAMES(cast_use.func), DISCARDS);
         break;
-      case FOR_INIT:    parse_error(PE_WARNING, token, "initialization %s", DISCARDS); break;
+      case FOR_INIT:
+        parse_error(PE_WARNING, token, "initialization %s", DISCARDS);
+        note_place(token);
+        break;
       case FOR_RETURN:  parse_error(PE_WARNING, token, "return %s", DISCARDS); break;
       default:          parse_error(PE_WARNING, token, "assignment %s", DISCARDS); break;
       }
@@ -615,10 +723,11 @@ void bad_conversion(const Type *dst, const Type *src, const Token *token) {
     case FOR_ARG:
       parse_error(PE_NOFATAL, token, "passing argument %d of '%.*s' from incompatible pointer type %s",
                   cast_use.index, NAMES(cast_use.func), FLAG);
-      note(token, "expected '%s' but argument is of type '%s'", d, s);
+      note(parameter, "expected '%s' but argument is of type '%s'", d, s);
       break;
     case FOR_INIT:
       parse_error(PE_NOFATAL, token, "initialization of '%s' from incompatible pointer type '%s' %s", d, s, FLAG);
+      note_place(token);
       break;
     case FOR_RETURN:
       parse_error(PE_NOFATAL, token, "returning '%s' from a function with incompatible return type '%s' %s", s, d, FLAG);
@@ -636,10 +745,11 @@ void bad_conversion(const Type *dst, const Type *src, const Token *token) {
     switch (cast_use.use) {
     case FOR_ARG:
       parse_error(PE_NOFATAL, token, "passing argument %d of '%.*s' %s", cast_use.index, NAMES(cast_use.func), makes);
-      note(token, "expected '%s' but argument is of type '%s'", d, s);
+      note(parameter, "expected '%s' but argument is of type '%s'", d, s);
       break;
     case FOR_INIT:
       parse_error(PE_NOFATAL, token, "initialization of '%s' from '%s' %s", d, s, makes);
+      note_place(token);
       break;
     case FOR_RETURN:
       parse_error(PE_NOFATAL, token, "returning '%s' from a function with return type '%s' %s", s, d, makes);
@@ -654,7 +764,7 @@ void bad_conversion(const Type *dst, const Type *src, const Token *token) {
   switch (cast_use.use) {
   case FOR_ARG:
     parse_error(PE_NOFATAL, token, "incompatible type for argument %d of '%.*s'", cast_use.index, NAMES(cast_use.func));
-    note(token, "expected '%s' but argument is of type '%s'", d, s);
+    note(parameter, "expected '%s' but argument is of type '%s'", d, s);
     break;
   case FOR_INIT:
     if (dst->kind == TY_STRUCT)
@@ -666,7 +776,7 @@ void bad_conversion(const Type *dst, const Type *src, const Token *token) {
     parse_error(PE_NOFATAL, token, "incompatible types when returning type '%s' but '%s' was expected", s, d);
     break;
   case FOR_ASSIGN:
-    parse_error(PE_NOFATAL, token, "incompatible types when assigning to type '%s' from type '%s'", d, s);
+    parse_error(PE_NOFATAL, value, "incompatible types when assigning to type '%s' from type '%s'", d, s);
     break;
   default:
     if (dst->kind == TY_STRUCT)
@@ -712,17 +822,41 @@ void check_overflow(const Type *dst, const Expr *sub, const Token *token) {
 
 // ---------------------------------------------------------------- printf and scanf
 
-static const Expr *bounded_index(const Expr *expr);
-
 typedef struct {
-  const Token *token;
+  const Token *token, *at;
   const char *spec;  // Of "%-8.2lf", "lf"
   int len;
 } Spec;
 
+// The place of a character of the format, `offset' behind the %.
+static const Token *format_place(const Token *str, int percent, int offset) {
+  const StrPlaces *places = str->kind == TK_STR ? str->str.places : NULL;
+  if (places == NULL || places->percents == NULL || percent >= places->percents->len)
+    return str;
+  const Place *place = places->percents->data[percent];
+  Token *token = calloc_or_die(sizeof(*token));
+  token->kind = TK_MOD;
+  token->line = place->line;
+  token->begin = place->p + offset;
+  token->end = token->begin + 1;
+  return token;
+}
+
+static void format_warning(const Token *str, const Token *at, const char *fmt, ...) {
+  if (panic)
+    return;
+  const bool one = str->kind != TK_STR || str->str.places == NULL || str->str.places->pieces == 1;
+  va_list ap;
+  va_start(ap, fmt);
+  vreport(PE_WARNING, one ? at : str, false, fmt, ap);
+  va_end(ap);
+  if (!one && at != str)
+    note(at, "format string is defined here");
+}
+
 static void wrong_value(const Spec *spec, const char *expected, int no, const Type *type) {
-  parse_error(PE_WARNING, spec->token, "format '%%%.*s' expects argument of type '%s', but argument %d has type '%s' [-Wformat=]",
-              spec->len, spec->spec, expected, no, value_type_str(type));
+  format_warning(spec->token, spec->at, "format '%%%.*s' expects argument of type '%s', but argument %d has type '%s' [-Wformat=]",
+                 spec->len, spec->spec, expected, no, value_type_str(type));
 }
 
 enum Size { SZ_CHAR, SZ_SHORT, SZ_INT, SZ_LONG, SZ_LLONG, SZ_LDOUBLE, SZ_SIZE };
@@ -740,9 +874,9 @@ static bool fits(const Type *type, char conv, enum Size size, bool scan) {
       return kind == (!scan && size < SZ_INT ? FX_INT : kKinds[size]);
     }
   case 'c':
-    return type->kind == TY_FIXNUM && (scan ? type->fixnum.kind == FX_CHAR : type->fixnum.kind <= FX_INT || type->fixnum.kind >= FX_ENUM);
+    return type->kind == TY_FIXNUM && (scan ? type->fixnum.kind == (size == SZ_LONG ? FX_INT : FX_CHAR) : type->fixnum.kind <= FX_INT || type->fixnum.kind >= FX_ENUM);
   case 's': case '[':
-    return type->kind == TY_FIXNUM && type->fixnum.kind == FX_CHAR;  // of what the pointer points to
+    return type->kind == TY_FIXNUM && type->fixnum.kind == (size == SZ_LONG ? FX_INT : FX_CHAR);  // of what the pointer points to
   case 'f': case 'F': case 'e': case 'E': case 'g': case 'G': case 'a': case 'A':
     return type->kind == TY_FLONUM &&
            type->flonum.kind == (size == SZ_LDOUBLE ? FL_LDOUBLE : scan && size != SZ_LONG ? FL_FLOAT : FL_DOUBLE);
@@ -761,9 +895,9 @@ static const char *wanted(char conv, enum Size size, bool scan) {
   case 'u': case 'o': case 'x': case 'X':
     return !scan && size < SZ_INT ? "int" : kUnsigned[size];
   case 'c':
-    return scan ? "char" : "int";
+    return size == SZ_LONG ? (scan ? "wchar_t" : "wint_t") : scan ? "char" : "int";
   case 's': case '[':
-    return scan ? "char" : "char *";
+    return size == SZ_LONG ? (scan ? "wchar_t" : "wchar_t *") : scan ? "char" : "char *";
   case 'p':
     return "void *";
   case 'n':
@@ -831,19 +965,22 @@ void check_format(const Expr *func, const Vector *args) {
   if (fmt->kind != EX_STR || fmt->str.kind != STR_CHAR)
     return;
 
-  int next = at + 1;
+  int next = at + 1, percent = -1;
   const char *p = fmt->str.buf, *end = p + fmt->str.len - 1;
   while (p < end) {
     if (*p != '%') {
       ++p;
       continue;
     }
+    ++percent;
+    const char *const start = p;
     if (++p >= end) {
-      parse_error(PE_WARNING, token, "spurious trailing '%%' in format [-Wformat=]");
+      format_warning(token, format_place(token, percent, 0), "spurious trailing '%%' in format [-Wformat=]");
       break;
     }
     if (*p == '%') {
       ++p;
+      ++percent;
       continue;
     }
 
@@ -869,8 +1006,9 @@ void check_format(const Expr *func, const Vector *args) {
           if (next < args->len) {
             const Type *type = ((Expr*)args->data[next])->type;
             if (!is_broken(type) && !fits(promoted(type), 'd', SZ_INT, false))
-              parse_error(PE_WARNING, token, "field %s specifier '%s' expects argument of type 'int', but argument %d has type '%s' [-Wformat=]",
-                          part == 0 ? "width" : "precision", part == 0 ? "*" : ".*", next + 1, value_type_str(promoted(type)));
+              format_warning(token, format_place(token, percent, p - 1 - start),
+                             "field %s specifier '%s' expects argument of type 'int', but argument %d has type '%s' [-Wformat=]",
+                             part == 0 ? "width" : "precision", part == 0 ? "*" : ".*", next + 1, value_type_str(promoted(type)));
           }
           ++next;
         } else {
@@ -880,7 +1018,7 @@ void check_format(const Expr *func, const Vector *args) {
       }
     }
 
-    Spec spec = {token, p, 0};
+    Spec spec = {token, token, p, 0};
     enum Size size = SZ_INT;
     if (p < end) {
       switch (*p) {
@@ -899,22 +1037,24 @@ void check_format(const Expr *func, const Vector *args) {
         }
         break;
       case 'L':  size = SZ_LDOUBLE; ++p; break;
-      case 'q': case 'j':  size = SZ_LLONG; ++p; break;
+      case 'q':  size = SZ_LLONG; ++p; break;
+      case 'j':  size = SZ_SIZE; ++p; break;  // intmax_t is a long
       case 'z': case 't':  size = SZ_SIZE; ++p; break;
       default: break;
       }
     }
     if (p >= end) {
-      parse_error(PE_WARNING, token, "conversion lacks type at end of format [-Wformat=]");
+      format_warning(token, format_place(token, percent, p - 1 - start), "conversion lacks type at end of format [-Wformat=]");
       break;
     }
 
     char conv = *p++;
     if (strchr(scan ? "diouxXcs[feEgGaApn" : "diouxXcsfFeEgGaApnm", conv) == NULL) {
+      const Token *place = format_place(token, percent, p - 1 - start);
       if (isprint((unsigned char)conv))
-        parse_error(PE_WARNING, token, "unknown conversion type character '%c' in format [-Wformat=]", conv);
+        format_warning(token, place, "unknown conversion type character '%c' in format [-Wformat=]", conv);
       else
-        parse_error(PE_WARNING, token, "unknown conversion type character '\\x%02x' in format [-Wformat=]", (unsigned char)conv);
+        format_warning(token, place, "unknown conversion type character '\\x%02x' in format [-Wformat=]", (unsigned char)conv);
       continue;
     }
     if (scan && conv == '[') {
@@ -927,9 +1067,10 @@ void check_format(const Expr *func, const Vector *args) {
       if (p < end)
         ++p;
       else
-        parse_error(PE_WARNING, token, "no closing ']' for '%%[' format [-Wformat=]");
+        format_warning(token, format_place(token, percent, p - 1 - start), "no closing ']' for '%%[' format [-Wformat=]");
     }
     spec.len = p - spec.spec;
+    spec.at = format_place(token, percent, p - 1 - start);
     if (skip || conv == 'm')
       continue;
 
@@ -937,7 +1078,7 @@ void check_format(const Expr *func, const Vector *args) {
     if (scan)
       want = format("%s *", want);
     if (next >= args->len) {
-      parse_error(PE_WARNING, token, "format '%%%.*s' expects a matching '%s' argument [-Wformat=]", spec.len, spec.spec, want);
+      format_warning(token, spec.at, "format '%%%.*s' expects a matching '%s' argument [-Wformat=]", spec.len, spec.spec, want);
       ++next;
       continue;
     }
@@ -1023,20 +1164,20 @@ void check_parentheses(const Token *tok, const Expr *lhs, const Expr *rhs) {
 }
 
 // if (a = 5)
-Expr *check_truth(Expr *cond) {
+Expr *check_truth(Expr *cond, const Token *start) {
   if (cond->op == TK_ASSIGN)
-    parse_error(PE_WARNING, cond->token, "suggest parentheses around assignment used as truth value [-Wparentheses]");
+    parse_error(PE_WARNING, start, "suggest parentheses around assignment used as truth value [-Wparentheses]");
   if (cond->kind == EX_VAR && (cond->type->kind == TY_FUNC || cond->type->kind == TY_ARRAY))  // if (f)
-    parse_error(PE_WARNING, cond->token, "the address of '%.*s' will always evaluate as 'true' [-Waddress]", NAMES(cond->var.name));
+    parse_error(PE_WARNING, start, "the address of '%.*s' will always evaluate as 'true' [-Waddress]", NAMES(cond->var.name));
   if (cond->type->kind != TY_STRUCT && cond->type->kind != TY_VOID)
     return cond;
-  parse_error(PE_NOFATAL, cond->token, cond->type->kind == TY_STRUCT ? "used struct type value where scalar is required"
-                                                                     : "void value not ignored as it ought to be");
+  parse_error(PE_NOFATAL, start, cond->type->kind == TY_STRUCT ? "used struct type value where scalar is required"
+                                                               : "void value not ignored as it ought to be");
   return broken(cond->token);
 }
 
 // a[i] has become a[__builtin_bound(i, 5, 2)]
-static const Expr *bounded_index(const Expr *expr) {
+const Expr *bounded_index(const Expr *expr) {
   if (expr->kind != EX_FUNCALL || expr->funcall.func->kind != EX_VAR)
     return NULL;
   static const char BOUND[] = "__builtin_bound";
@@ -1045,7 +1186,7 @@ static const Expr *bounded_index(const Expr *expr) {
                                                                                               : NULL;
 }
 
-static bool has_effect(const Expr *expr) {
+bool has_effect(const Expr *expr) {
   if (expr == NULL)
     return false;
   switch (expr->kind) {
@@ -1619,7 +1760,8 @@ static void flow_expr(const Expr *expr) {
     }
     break;
   case EX_POS: case EX_NEG: case EX_BITNOT: case EX_CAST:
-    flow_expr(expr->unary.sub);
+    if (expr->type->kind != TY_VOID || expr->unary.sub->kind != EX_VAR)  // (void)x;  is only said so that nobody complains.
+      flow_expr(expr->unary.sub);
     break;
   case EX_TERNARY:
     flow_expr(expr->ternary.cond);

@@ -42,8 +42,11 @@ typedef struct {
   enum { FOR_NOTHING, FOR_INIT, FOR_ASSIGN, FOR_RETURN, FOR_ARG } use;
   int index;  // Argument number.
   const Name *func;
+  const Token *value;  // FOR_ASSIGN: where the right side begins
+  const Token *parameter;  // FOR_ARG: where it is declared, if that is known
 } CastUse;
 extern CastUse cast_use;
+Type *written_type(const Expr *expr);  // a < b and !a are _Bool here, for the program they are int.
 Expr *cast_for(int use, Type *type, const Token *token, Expr *sub);
 void bad_cast(const Type *dst, const Type *src, const Token *token);
 void bad_conversion(const Type *dst, const Type *src, const Token *token);
@@ -51,7 +54,9 @@ void check_overflow(const Type *dst, const Expr *sub, const Token *token);
 
 void check_format(const Expr *func, const Vector *args);
 void check_parentheses(const Token *tok, const Expr *lhs, const Expr *rhs);
-Expr *check_truth(Expr *cond);
+Expr *check_truth(Expr *cond, const Token *start);
+bool has_effect(const Expr *expr);  // Does working it out change anything?
+const Expr *bounded_index(const Expr *expr);  // i of the __builtin_bound(i, n, 1) that a[i] has got.
 void check_unused_value(const Expr *expr);
 void check_comma(const Token *tok, const Expr *lhs);
 void check_else(const Token *tok, const Stmt *body);

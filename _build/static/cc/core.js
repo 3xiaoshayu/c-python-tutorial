@@ -27,7 +27,8 @@ function pow(x, y) {
   let v = r[0] + r[1]; if (y < 0) { const q = 1 / r[0], [p, e] = two(q, r[0]); v = q + q * ((1 - p) - e - q * r[1]); }
   return Math.abs(v) > 1e-290 && Math.abs(v) < 1e290 ? v : x ** y;
 }
-const maths = { pow, log10: x => near(Math.log10(x), n => 10 ** n, x), log2: x => near(Math.log2(x), n => 2 ** n, x), cbrt: x => near(Math.cbrt(x), n => n ** 3, x), fmod: (x, y) => x % y };
+const KINDS = { a: /[\p{L}\p{N}\p{M}]/u, u: /\p{Lu}/u, l: /\p{Ll}/u, p: /[\p{P}\p{S}]/u, s: /\s/, v: /[^\p{C}]/u, g: /[^\p{C}\s]/u, c: /[\p{Cc}\u2028\u2029]/u };
+const maths = { pow, log10: x => near(Math.log10(x), n => 10 ** n, x), log2: x => near(Math.log2(x), n => 2 ** n, x), cbrt: x => near(Math.cbrt(x), n => n ** 3, x), fmod: (x, y) => x % y, exp2: x => pow(2, x) };
 function wasi({ args, files = new Map(), readLine = () => null, write = () => {}, tick = () => {} }) {
   let mem; const fds = new Map([[0, { in: true }], [1, { out: 1 }], [2, { out: 2 }], [3, { dir: '/' }], [4, { dir: '.' }]]), D = () => new DataView(mem.buffer), U = () => new Uint8Array(mem.buffer), argv = args.map(a => enc.encode(a + '\0')); let next = 5, line = new Uint8Array(0);
   const str = (p, n) => new TextDecoder().decode(U().slice(p, p + n)), iov = (p, n) => { const d = D(); return Array.from({ length: n }, (_, i) => [d.getUint32(p + i * 8, true), d.getUint32(p + i * 8 + 4, true)]); };
@@ -73,7 +74,9 @@ function wasi({ args, files = new Map(), readLine = () => null, write = () => {}
     number(p, n) { const t = str(p, n).toLowerCase(); return /inf/.test(t) ? t[0] === '-' ? -Infinity : Infinity : Number(t); },
     calendar(t, utc, p) { const d = new Date(t * 1000); TM(utc ? new Date(d.getTime() + d.getTimezoneOffset() * 6e4) : d).forEach((v, i) => D().setInt32(p + i * 4, v, true)); },
     seconds(p) { const g = i => D().getInt32(p + i * 4, true); return Math.floor(new Date(g(5) + 1900, g(4), g(3), g(2), g(1), g(0)).getTime() / 1000); },
-    ran: () => Math.round((performance.now() - born) * 1000), tick
+    ran: () => Math.round((performance.now() - born) * 1000), tick,
+    sleep(ms) { const end = performance.now() + ms; do tick(); while (performance.now() < end); },
+    letter(c, what) { const s = String.fromCodePoint(c), k = String.fromCharCode(what), one = t => [...t].length === 1 ? t.codePointAt(0) : c; return k === 'U' ? one(s.toUpperCase()) : k === 'L' ? one(s.toLowerCase()) : +KINDS[k].test(s); }
   };
   return { env: { wasi_snapshot_preview1: api, js, math: new Proxy(maths, { get: (o, k) => o[k] ?? Math[k] }) }, attach: m => mem = m };
 }

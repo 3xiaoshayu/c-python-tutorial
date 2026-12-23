@@ -112,7 +112,8 @@ function diagnose(text) {
     if (/: note: |\[Note\]|附注[:：]/.test(s) || /^In file included|In function|在函数.*中[:：]$/.test(s)) return;
     /* gcc and clang; Visual Studio; the two list views of Dev-C++ and Visual Studio */
     const at = s.match(/(?:^|[\s\\/])[^\s:]+\.(?:c|cpp|h):(\d+)(?::\d+)?:/) || s.match(/\.(?:c|cpp|h) ?\((\d+)(?:,\d+)?\) ?:/) || s.match(/^(\d+)\s+\d+\s+\S.*\.(?:c|cpp|h)\b/) || s.match(/\.(?:c|cpp|h)\t(\d+)\b/);
-    for (const r of RULES) { if (py !== (r.l === 'py')) continue; const m = s.match(r.re); if (!m) continue;
+    const plain = s.replace(/'[^']*' ?\{[^{}']*'([^']*)'\}/g, "'$1'");   // 'size_t' {aka 'long unsigned int'}
+    for (const r of RULES) { if (py !== (r.l === 'py')) continue; const m = plain.match(r.re); if (!m) continue;
       const where = at ? `第 ${at[1]} 行` : py && line ? `第 ${line} 行` : '', hard = /\berror\b|错误/i.test(s) || !/warning|警告|\bC[46]\d{3}\b/i.test(s) || /missing terminating|缺少结尾|has empty body/.test(s), old = hits.find(h => h.r === r && h.where === where);
       if (old) old.hard ||= hard; else hits.push({ r, raw: s, where, name: m.slice(1).find(Boolean), hard }); break; } });
   if (!hits.length && !py) for (const s of L) for (const r of RULES) { const m = r.l === 'py' && s.match(r.re); if (m) { hits.push({ r, raw: s, where: '', name: m.slice(1).find(Boolean), hard: true }); break; } }

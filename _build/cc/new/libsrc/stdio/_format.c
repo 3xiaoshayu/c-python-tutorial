@@ -1,6 +1,8 @@
 // printf and its relatives, written for the page so that every format prints what gcc on Linux prints.
 // Digits of a double are worked out exactly by the page (see core.js: js.digits).
 #include "stdio.h"
+#include "errno.h"
+#include "stdbool.h"
 #include "stdint.h"
 #include "string.h"
 #include "./_format.h"
@@ -10,10 +12,20 @@ enum { LEFT = 1, PLUS = 2, SPACE = 4, ALT = 8, ZERO = 16 };
 __attribute__((import_module("js"), import_name("@digits")))
 extern int _digits(double v, int conv, int prec, int alt, char *buf);
 
-typedef struct { PutFn put; void *to; int total; } Out;
+typedef struct { PutFn put; void *to; int total; bool wide; } Out;
+
+// How wide it is: in bytes for printf, in characters for wprintf.
+static int extent(const Out *o, const char *s, int n) {
+  int chars = 0;
+  if (!o->wide)
+    return n;
+  for (int i = 0; i < n; ++i)
+    chars += (s[i] & 0xc0) != 0x80;
+  return chars;
+}
 
 static void emit(Out *o, const char *s, int n) {
-  if (n > 0) { o->put(o->to, s, n); o->total += n; }
+  if (n > 0) { o->put(o->to, s, n); o->total += extent(o, s, n); }
 }
 
 static void pad(Out *o, char c, int n) {
@@ -25,7 +37,7 @@ static void pad(Out *o, char c, int n) {
 
 // sign or 0x, zeros, body, all inside the width
 static void field(Out *o, int flags, int width, const char *head, int nhead, int zeros, const char *body, int nbody) {
-  int rest = width - nhead - zeros - nbody;
+  int rest = width - nhead - zeros - extent(o, body, nbody);
   if (rest > 0 && (flags & (LEFT | ZERO)) == 0)
     pad(o, ' ', rest);
   emit(o, head, nhead);
@@ -44,8 +56,60 @@ static int number(const char **p) {
   return n;
 }
 
+// %ls and %lc
+static int wide_field(Out *o, int flags, int width, int prec, const wchar_t *w, int most) {
+  int bytes = 0, chars = 0, count = 0;
+  char b[4];
+  for (; count != most && (most >= 0 || w[count] != 0); ++count) {
+    int n = __encode(b, w[count]);
+    if (n < 0) {
+      if (!o->wide) {
+        errno = EILSEQ;
+        return -1;
+      }
+      n = 1;
+    }
+    if (prec >= 0 && (o->wide ? chars + 1 : bytes + n) > prec)
+      break;
+    bytes += n;
+    ++chars;
+  }
+  int rest = width - (o->wide ? chars : bytes);
+  if (rest > 0 && !(flags & LEFT))
+    pad(o, ' ', rest);
+  for (int i = 0; i < count; ++i) {
+    int n = __encode(b, w[i]);
+    emit(o, n < 0 ? "?" : b, n < 0 ? 1 : n);
+  }
+  if (rest > 0 && (flags & LEFT))
+    pad(o, ' ', rest);
+  return 0;
+}
+
+static void nowhere(void *to, const char *s, size_t n) { (void)to; (void)s; (void)n; }
+
+static int format(Out *o, const char *fmt, va_list ap);
+
 int _format(PutFn put, void *to, const char *fmt, va_list ap) {
-  Out out = {put, to, 0}, *o = &out;
+  Out out = {put, to, 0, false};
+  if (!__utf8 && (strstr(fmt, "ls") != NULL || strstr(fmt, "lc") != NULL)) {  // A character that does not exist: nothing at all is printed.
+    Out dry = {nowhere, NULL, 0, false};
+    va_list aq;
+    va_copy(aq, ap);
+    int r = format(&dry, fmt, aq);
+    va_end(aq);
+    if (r < 0)
+      return r;
+  }
+  return format(&out, fmt, ap);
+}
+
+int _format_wide(PutFn put, void *to, const char *fmt, va_list ap) {
+  Out out = {put, to, 0, true};
+  return format(&out, fmt, ap);
+}
+
+static int format(Out *o, const char *fmt, va_list ap) {
   while (*fmt != '\0') {
     const char *s = fmt;
     while (*fmt != '\0' && *fmt != '%')
@@ -149,16 +213,29 @@ int _format(PutFn put, void *to, const char *fmt, va_list ap) {
       }
       break;
     case 'c':
+      if (size > 0) {
+        wchar_t w = va_arg(ap, int);
+        if (wide_field(o, flags, width, -1, &w, 1) < 0)
+          return -1;
+        break;
+      }
       buf[0] = va_arg(ap, int);
       field(o, flags & LEFT, width, "", 0, 0, buf, 1);
       break;
     case 's':
       {
         const char *str = va_arg(ap, const char*);
-        if (str == NULL)
+        if (str == NULL) {
           str = prec < 0 || prec >= 6 ? "(null)" : "";
+        } else if (size > 0) {
+          if (wide_field(o, flags, width, prec, (const wchar_t*)str, -1) < 0)
+            return -1;
+          break;
+        }
         int n = 0;
-        while ((prec < 0 || n < prec) && str[n] != '\0')
+        while ((prec < 0 || extent(o, str, n) < prec) && str[n] != '\0')
+          ++n;
+        while (o->wide && (str[n] & 0xc0) == 0x80)
           ++n;
         field(o, flags & LEFT, width, "", 0, 0, str, n);
       }

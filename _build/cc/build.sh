@@ -1,8 +1,8 @@
 #!/bin/sh
 # The C compiler that runs in the page: xcc (https://github.com/tyfkda/xcc, MIT licence) with
 #   xcc.patch   messages worded like gcc's, the warnings that beginners need, 64-bit long and pointers, corrections
-#   new/        files added to xcc: checks while compiling (diag.c) and while running (watch.c); printf, scanf,
-#               mathematics and rand with the same results as gcc on Linux
+#   new/        files added to xcc: checks while compiling (diag.c) and while running (watch.c), what gcc works out
+#               first in an expression (order.c); printf, scanf, mathematics and rand with the same results as on Linux
 # Needs git, make, gcc, llvm-ar and python3.   sh build.sh [folder to build in]
 # Writes ../static/cc/cc.wasm (the compiler) and ../static/cc/files.bin (headers and library).
 set -e

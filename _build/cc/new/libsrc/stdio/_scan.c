@@ -34,6 +34,20 @@ static int digit(int c) {
   return c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'z' ? c - 'a' + 10 : c >= 'A' && c <= 'Z' ? c - 'A' + 10 : 99;
 }
 
+// %ls: the bytes are put together to characters.
+typedef struct { wchar_t *p; char b[4]; int n; } Wide;
+static bool add(Wide *w, int c) {
+  wchar_t v;
+  w->b[w->n++] = c;
+  int r = __decode(&v, w->b, w->n);
+  if (r == -2)
+    return false;
+  if (r > 0 && w->p != NULL)
+    *w->p++ = v;
+  w->n = 0;
+  return true;
+}
+
 int _scan(const Source *src, const char *fmt, va_list ap) {
   In in = {src, 0, -1};
   int done = 0;
@@ -191,7 +205,16 @@ int _scan(const Source *src, const char *fmt, va_list ap) {
       {
         char *p = keep ? va_arg(ap, char*) : NULL;
         int n = 0;
-        while ((c = next(&in)) >= 0) {
+        if (size > 0) {
+          for (Wide w = {.p = (wchar_t*)p}; n < (width > 0 ? width : 1); ++n) {
+            in.left = -1;
+            while ((c = next(&in)) >= 0 && !add(&w, c))
+              ;
+            if (c < 0)
+              break;
+          }
+        }
+        while (size <= 0 && (c = next(&in)) >= 0) {
           if (p != NULL) *p++ = c;
           ++n;
         }
@@ -224,10 +247,13 @@ int _scan(const Source *src, const char *fmt, va_list ap) {
         }
         char *p = keep ? va_arg(ap, char*) : NULL;
         int n = 0;
+        Wide w = {.p = size > 0 ? (wchar_t*)p : NULL};
         while ((c = next(&in)) >= 0 && set[c]) {
-          if (p != NULL) *p++ = c;
+          if (size > 0) add(&w, c);
+          else if (p != NULL) *p++ = c;
           ++n;
         }
+        if (w.p != NULL) { *w.p = 0; p = NULL; }
         undo(&in, c);
         if (n == 0)
           return c == EOF && done == 0 ? EOF : done;

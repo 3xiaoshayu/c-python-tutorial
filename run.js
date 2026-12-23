@@ -9,7 +9,7 @@ const LANG = {
   python: { worker: 'py/worker.js', name: 'Python', size: '约 6 MB', reads: /\binput\s*\(/, keys: '键盘输入，一行对应一个 input()', opens: /:\s*(#.*)?$/, signs: [...`()[]:,"'=+-*/%<>!{}#_`],
     words: /^(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)$/,
     token: /(#.*)|((?:[rbfu]{0,2})(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*(?:"|(?=\n)|$)|'(?:\\.|[^'\\\n])*(?:'|(?=\n)|$)))|([A-Za-z_\u4e00-\u9fff][\w\u4e00-\u9fff]*)|(\d[\w.]*)/gi },
-  c: { worker: 'cc/worker.js', name: 'C 编译器', size: '不到 0.5 MB', reads: /\b(?:scanf|getchar|gets|fgets|f?getc|getline)\s*\(/, keys: '键盘输入，运行前先写好', opens: /\{\s*(?:\/\*.*|\/\/.*)?$/, signs: [...`{}();,"'&*%=<>[]+-/!|\\#_`], eof: /\bEOF\b|\bfeof\b|scanf\s*\([^;]*\)\s*(?:[=!><]=?|\))/,
+  c: { worker: 'cc/worker.js', name: 'C 编译器', size: '约 0.2 MB', reads: /\b(?:scanf|getchar|gets|fgets|f?getc|getline)\s*\(/, keys: '键盘输入，运行前先写好', opens: /\{\s*(?:\/\*.*|\/\/.*)?$/, signs: [...`{}();,"'&*%=<>[]+-/!|\\#_`], eof: /\bEOF\b|\bfeof\b|scanf\s*\([^;]*\)\s*(?:[=!><]=?|\))/,
     words: /^(?:auto|break|case|char|const|continue|default|do|double|else|enum|extern|float|for|goto|if|inline|int|long|register|restrict|return|short|signed|sizeof|static|struct|switch|typedef|union|unsigned|void|volatile|while|bool|_Bool|size_t|u?int(?:8|16|32|64|ptr|max)_t|ptrdiff_t|wchar_t)$/,
     token: /(\/\/.*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|([A-Za-z_]\w*)|(\d[\w.]*)|(^[ \t]*#(?:[^\n/]|\/(?![/*]))*)/gm } };
 
@@ -43,14 +43,20 @@ const program = (t, inc) => { if (!inc || MAIN.test(bare(t))) return { code: t, 
 const column = (s, col) => { let n = 0; for (const c of [...s].slice(0, col - 1)) n += c === '\t' ? 8 - n % 8 : WIDE.test(c) ? 2 : 1; return n + 1; };
 /* messages with the line numbers the reader sees: { line, col, kind, text } and the text to show */
 function read(said, t, { up, left }) {
-  const rows = t.split('\n'), list = []; const shown = said.trimEnd().split('\n').filter(Boolean).map(r => { const m = r.match(/^main\.c:(\d+):(\d+): (error|warning|note|fatal error): (.*)$/); if (!m) return r;
-    const line = Math.min(rows.length, Math.max(1, m[1] - up)), s = rows[line - 1], col = m[1] - up > rows.length ? [...s].length + 1 : Math.max(1, m[2] - left); const x = { line, col, kind: m[3], text: m[4] }; if (m[3] !== 'note') list.push(x); else if (list.length) (list[list.length - 1].notes ||= []).push(x); return `main.c:${line}:${column(s, col)}: ${m[3]}: ${m[4]}`; });
+  const rows = t.split('\n'), list = []; const shown = said.trimEnd().split('\n').filter(Boolean).map(r => { const m = r.match(/^main\.c:(\d+):(?:(\d+):)? (error|warning|note|fatal error): (.*)$/); if (!m) return r;
+    const line = Math.min(rows.length, Math.max(1, m[1] - up)), s = rows[line - 1], col = m[1] - up > rows.length ? [...s].length + 1 : Math.max(1, m[2] - left); const x = { line, col, kind: m[3], text: m[4] }; if (m[3] !== 'note') list.push(x); else if (list.length) (list[list.length - 1].notes ||= []).push(x); return `main.c:${line}:${m[2] ? column(s, col) + ':' : ''} ${m[3]}: ${m[4]}`; });
   return { list, shown };
 }
 /* where the pen goes: a ring around what is wrong, a wedge where something is missing, a line under what is doubtful */
 const PIECE = /^(?:\w+|"(?:\\.|[^"\\])*"?|'(?:\\.|[^'\\])*'?|%[-+ #0-9.*]*[hlLz]*[a-zA-Z]|\/\*.*|[-+*\/%=<>&|!]+|[^\s])/;
 function aim(s, x) {
   const c = [...s]; let i = x.col - 1; if (/^\s*#/.test(s)) { const m = /^\s*#\s*include/.test(s) ? x.kind === 'fatal error' ? s.match(/^([^<"]*)([<"].*?[>"])/) : s.match(/^(.*[>"]\s*)(\S+)\s*$/) : s.match(/^([^=]*)(=)/) || s.match(/^(.*)(;)\s*$/); if (m) return ['ring', m[1].length, m[1].length + m[2].length]; }
+  /* gcc points at the end of %5.2f, at the dot of s.age, at the word case: what matters stands next to it */
+  const there = re => { const m = re.exec(c.slice(i).join('')); if (m) i += [...m[0]].length; };
+  if (/^(?:format '%|field |unknown conversion|conversion lacks|spurious trailing|no closing)/.test(x.text)) { const n = (x.notes || []).find(n => /^format string is defined/.test(n.text) && n.line === x.line), at = n ? n.col - 1 : i, from = c.slice(0, at + 1).lastIndexOf('%'); if (from >= 0 && (n || c[i] !== '"')) return ['line', from, at + 1]; }
+  if (/has no member named '/.test(x.text)) there(/^(?:->|\.)\s*/); else if (/^(?:case label does not|pointers are not permitted as case)/.test(x.text)) there(/^case\s*/); else if (/ used but not defined$/.test(x.text)) there(/^goto\s*/);
+  else if (/assignment used as truth value/.test(x.text)) { const m = /^(?:[^=!<>"']|[=!<>]=|<(?!=)|>(?!=))*(?==(?!=))/.exec(c.slice(i).join('')); if (m) i += [...m[0]].length; }
+  if (/^expected declaration or statement at end/.test(x.text)) i = [...s.trimEnd()].length;
   if (x.kind !== 'warning' && /^expected (?:'|declaration or statement at end)/.test(x.text)) { while (i > 0 && !(c[i - 1] || ' ').trim()) i--; if (i > 0) return ['wedge', i - 1, i]; i = x.col - 1; }
   const m = c.slice(i).join('').match(PIECE); return [x.kind === 'warning' ? 'line' : 'ring', i, i + (m ? [...m[0]].length : 1)];
 }
@@ -60,10 +66,13 @@ function brace(t) {
   B.forEach((l, n) => { [...l].forEach((c, i) => { if (c === '{') open.push({ line: n + 1, col: i + 1, in: indent(l) }); if (c !== '}') return; const o = open.pop(), me = { line: n + 1, col: i + 1, in: indent(l) }; if (!o) right ||= me; else if (indent(l) === i && o.in !== me.in) { if (o.in > me.in) left ||= o; else right ||= me; } }); });
   return { left: left || open.pop(), right };
 }
+/* gcc on a computer has them */
+const ELSEWHERE = /^(?:(?:complex|pthread|semaphore|threads|stdatomic|fenv|tgmath|uchar|dirent|regex|getopt|poll|dlfcn|sched|spawn|pwd|grp|syslog|termios?|curses|ncurses|utime|glob|fnmatch|search|iconv|langinfo|ucontext|sqlite3|zlib|math\/\w+)\.h|(?:sys|net|netinet|arpa|linux|asm|bits(?!\/stdc)|openssl|curl)\/\S+\.h): No such/;
 /* often more can be said here than for a message that somebody pasted: the program is at hand */
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => typeof o[k] === 'number' ? o[k] : `<code>${String(o[k]).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code>`);
 function say(x, t) {
   const s = t.split('\n')[x.line - 1] || '', semi = /^expected ';'/.test(x.text), file = ((x.notes || []).map(n => n.text).join('\n').match(/include '<(.+?)>'/) || [])[1], like = (x.text.match(/did you mean '([^']+)'/) || [])[1], name = (x.text.match(/(?:function|type name) '([^']+)'/) || x.text.match(/'([^']+)'/) || [])[1]; let k;
+  if (x.kind === 'fatal error' && ELSEWHERE.test(x.text)) return { why: FAULTS.nohere[0], links: [], where: `第 ${x.line} 行` };
   const before = [...s].slice(0, x.col - 1).join('').trimEnd(), glued = /'([^']+)' undeclared/.test(x.text) && name.match(/^(return|case|else|int|char|double|float)(?=\w)/); let at, spot;
   if (/^\s*#\s*define\b/.test(s) && /^expected/.test(x.text)) k = /=/.test(s) ? 'defeq' : 'defsemi'; else if (semi && !bare(s).slice(x.col - 1).trim()) k = 'semi'; else if (semi && /；/.test(s)) k = 'wide';
   else if (/^expected ';' before '\)'/.test(x.text)) { const m = bare(s).match(/^.*?\bfor\s*\([^;,]*,?/); k = m ? 'forsemi' : 'parens'; if (m && m[0].endsWith(',')) at = { line: x.line, col: m[0].length }; } 

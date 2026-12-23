@@ -56,6 +56,6 @@ python3 check.py ../../main ..     # 核对文字、代码、链接和 PDF
 sh cc/build.sh        # 下载 xcc，打上补丁，编译，结果放进 static/cc
 ```
 
-`cc/xcc.patch` 是对原有文件的改动，`cc/new/` 是新加的文件，其中 `diag.c` 管报错和警告，`watch.c` 管运行时的检查。有几种少见的写法还不支持，会直接说明：用 goto 跳进别的花括号里面、case 写在内层语句里、内嵌汇编。
+`cc/xcc.patch` 是对原有文件的改动，`cc/new/` 是新加的文件，其中 `diag.c` 管报错和警告，`watch.c` 管运行时的检查，`order.c` 让一个式子里先算哪一部分和 gcc 一样。有几种少见的写法还不支持，会直接说明：用 goto 跳进别的花括号里面、case 写在内层语句里、内嵌汇编。
 
 字体、网页里的 Python 和 C 编译器都是开源的，许可说明在网站的 `fonts/LICENSE.txt`、`py/LICENSE.txt` 和 `cc/LICENSE.txt`。
