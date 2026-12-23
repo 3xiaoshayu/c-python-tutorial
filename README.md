@@ -12,7 +12,7 @@
   </picture></a>
 </p>
 
-给零基础同学写的中文编程入门资料。[网站](https://3xiaoshayu.github.io/c-python-tutorial/)上能搜索、查报错、动手改错，Python 代码在网页里就能运行；也可以就在这里读，或者下载 PDF。除了写法和例子，还会写明**写错了会看到什么**：输出变成什么样，编译器报哪一句错。真遇到的时候，你能自己认出来。
+给零基础同学写的中文编程入门资料。[网站](https://3xiaoshayu.github.io/c-python-tutorial/)上不用装任何软件，C 和 Python 的代码都能直接改、直接运行，练习写完当场批改；也可以就在这里读，或者下载 PDF。除了写法和例子，还会写明**写错了会看到什么**：输出变成什么样，编译器报哪一句错。真遇到的时候，你能自己认出来。
 
 ## 选一本开始
 
@@ -22,8 +22,9 @@
   <a href="https://3xiaoshayu.github.io/c-python-tutorial/python/"><img src="assets/cover-python.png" width="41%" alt="Python 基础速查手册的封面，点击在网站上读"></a>
 </p>
 
-- **没学过编程**，读 C 语言入门教程，从第一行代码讲到指针和结构体。[在网站上读](https://3xiaoshayu.github.io/c-python-tutorial/c/00-getting-started.html)、[在 GitHub 上读](c/README.md)，或者下载 [PDF](pdf/c-tutorial.pdf)（165 页）。
+- **没学过编程**，读 C 语言入门教程，从第一行代码讲到指针和结构体。[在网站上读](https://3xiaoshayu.github.io/c-python-tutorial/c/00-getting-started.html)、[在 GitHub 上读](c/README.md)，或者下载 [PDF](pdf/c-tutorial.pdf)（166 页）。
 - **学过一点 Python**，用 Python 基础速查手册理清重点，每个知识点都讲写法、用法和易错。[在网站上读](https://3xiaoshayu.github.io/c-python-tutorial/python/)、[在 GitHub 上读](python/README.md)，或者下载 [PDF](pdf/python-handbook.pdf)（25 页）。
+- **想马上写几行**，用[网站上的代码框](https://3xiaoshayu.github.io/c-python-tutorial/#try)，C 和 Python 都行。
 - **程序报错看不懂**，把报错整段粘进[报错查询](https://3xiaoshayu.github.io/c-python-tutorial/#bug)，马上知道多半错在哪、该看第几节。gcc、Dev-C++、Visual Studio 和 Python 的常见报错都认得。
 - **想练练眼力**，做[批改练习](https://3xiaoshayu.github.io/c-python-tutorial/fix.html)：22 行有错的代码，点出错在哪，看红笔怎么改。
 
@@ -41,6 +42,17 @@
 
 这样的地方，教程里都单独标成“易错”。
 
+## 写错了，红笔标给你看
+
+<p align="center">
+  <a href="https://3xiaoshayu.github.io/c-python-tutorial/#try"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/run-dark.png">
+    <img src="assets/run.png" width="100%" alt="网页里的 C 代码框：点了“运行”，第 6 行的末尾被红笔标出一个插入符号，下面是编译器的原文 expected ';' before 'return'，再下面写着：第 6 行：这一行的末尾漏了分号，去看 1.3 节">
+  </picture></a>
+</p>
+
+网站上的代码都能运行。编译器报的英文原样显示，下面用中文说明哪一行、错在哪、去看第几节。数组越界、除以 0、死循环这类运行时才出现的问题，也会停在出错的那一行。
+
 ## 一节长什么样
 
 <p align="center">
@@ -52,7 +64,7 @@
 
 这是 [6.11 节](c/06-conditions.md#s6-11)的原文，红字是批注。每章开头另有一张红笔批改图，先给你看一个典型错误，比如[第 4 章](c/04-arithmetic.md)；在网站上，这张图要你自己动手点。
 
-例题和练习答案都实际编译运行过，和文中写的结果逐一核对（C 用 gcc 14，Python 用 3.13）。练习的答案默认折叠，先自己写，再点开对照。
+例题和练习答案都实际编译运行过，和文中写的结果逐一核对（C 用 gcc 14，Python 用 3.13）。练习的答案默认折叠，先自己写，再点开对照；在网站上可以直接写，点“批改”就知道对不对。
 
 ## 全部目录
 

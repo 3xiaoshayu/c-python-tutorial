@@ -15,7 +15,7 @@
 
 | 报错里的字样 | 多半是什么问题 | 看哪里 |
 | --- | --- | --- |
-| `expected ';' before …` | 上一句末尾漏了分号，或者分号是中文输入法打的 | [1.3](01-program-structure.md#s1-3) 节 |
+| `expected ';' before …` | before 后面那个词的前面漏了分号，多半是上一句的末尾；也可能分号是中文输入法打的 | [1.3](01-program-structure.md#s1-3) 节 |
 | `stray '\…' in program`、`stray '“' in program` | 代码里混进了中文标点 | [1.3](01-program-structure.md#s1-3) 节 |
 | `'x' undeclared` | 变量没有声明，或者名字、大小写写得不一致；函数名后面用了中文括号也会这样 | [2.1](02-variables-and-output.md#s2-1)、[1.3](01-program-structure.md#s1-3) 节 |
 | `implicit declaration of function 'x'` | 没写对应的 #include；函数名拼错；或者函数定义在后面，前面没有声明 | [5.2](05-digits-math-chars.md#s5-2)、[11.4](11-functions.md#s11-4) 节 |
@@ -25,18 +25,28 @@
 | `missing terminating " character` | 双引号没有成对，或者一个字符串被拆成了两行 | [1.2](01-program-structure.md#s1-2) 节 |
 | `return type defaults to 'int'` | main 或其他函数前面漏写了返回类型 | [1.2](01-program-structure.md#s1-2) 节 |
 | `fatal error: …: No such file or directory` | 头文件名写错了，比如把 stdio.h 写成 studio.h | [1.1](01-program-structure.md#s1-1) 节 |
-| `redeclaration of 'x'` | 同一个变量声明了两次 | [2.1](02-variables-and-output.md#s2-1) 节 |
+| `redeclaration of 'x'`、`redefinition of 'x'` | 同一个变量声明了两次，或者同一个函数写了两遍 | [2.1](02-variables-and-output.md#s2-1) 节 |
+| `unknown type name 'x'` | 类型名写错了：C 的类型名都是小写，也没有 string；用结构体时漏写了 struct | [2.2](02-variables-and-output.md#s2-2)、[20.1](20-structs.md#s20-1) 节 |
+| `expected identifier or '(' before …` | 这一行跑到函数外面去了：前面多写了右花括号，或者漏写了左花括号 | [1.1](01-program-structure.md#s1-1) 节 |
+| `invalid suffix "a" on integer constant` | 数字后面直接跟了字母：乘号不能省略，2a 要写成 `2 * a`；变量名也不能用数字开头 | [2.1](02-variables-and-output.md#s2-1) 节 |
+| `called object is not a function or function pointer` | 圆括号前面的不是函数：省略了乘号，或者数组的下标用了圆括号 | [2.1](02-variables-and-output.md#s2-1)、[13.1](13-arrays.md#s13-1) 节 |
+| `invalid operands to binary %` | % 两边都要是整数 | [4.1](04-arithmetic.md#s4-1) 节 |
 | `undefined reference to 'main'` | 没有 main 函数，或者拼成了 mian | [1.1](01-program-structure.md#s1-1) 节 |
 | `undefined reference to 'pow'` | 用了数学函数，编译时没加 `-lm` | [开始之前](00-getting-started.md) |
 | `initialization of 'char' from 'char *' …` | 一个字符用了双引号，应该用单引号 | [2.2](02-variables-and-output.md#s2-2) 节 |
 | `case label does not reduce to an integer constant`、`pointers are not permitted as case values` | case 后面写了变量，或者用了双引号；只能写数字或单引号字符 | [7.1](07-switch.md#s7-1) 节 |
+| `duplicate case value` | 同一个 switch 里，两个 case 的值一样 | [7.1](07-switch.md#s7-1) 节 |
+| `break statement not within loop or switch` | break 写到了循环和 switch 的外面，多半是花括号没配好 | [10.1](10-more-loops.md#s10-1) 节 |
 | `too few arguments to function 'x'`、`too many arguments …` | 调用时给的值，和函数要的个数不一样 | [11.1](11-functions.md#s11-1) 节 |
 | `void value not ignored as it ought to be` | 把 void 函数当成有结果的来用 | [11.2](11-functions.md#s11-2) 节 |
 | `assignment to expression with array type` | 数组不能用 = 整体赋值；字符串要用 strcpy | [14.4](14-strings.md#s14-4) 节 |
+| `array subscript is not an integer` | 下标用了小数，下标只能是整数 | [13.1](13-arrays.md#s13-1) 节 |
+| `subscripted value is neither array nor pointer nor vector` | 它不是数组，后面不能写方括号 | [13.1](13-arrays.md#s13-1) 节 |
 | `makes pointer from integer without a cast` | 该给地址的地方给了一个普通的数，常见的是调用函数时漏写 & | [16.4](16-pointers.md#s16-4)、[17.1](17-pointer-parameters.md#s17-1) 节 |
 | `invalid type argument of unary '*'` | 对不是指针的变量用了 \* | [16.3](16-pointers.md#s16-3) 节 |
 | `lvalue required as increment operand` | 对数组名用了 ++，数组名不能移动 | [18.4](18-pointers-and-arrays.md#s18-4) 节 |
 | `… is a pointer; did you mean to use '->'?` | 对结构体指针用了点，应该用 -> | [20.7](20-structs.md#s20-7) 节 |
+| `'struct x' has no member named 'y'` | 结构体里没有这个成员，看看名字是不是写错了 | [20.1](20-structs.md#s20-1) 节 |
 
 ## 警告（warning）
 
@@ -52,6 +62,9 @@ gcc -Wall hello.c -o hello -lm
 | `format '%d' expects argument of type 'int *', but … has type 'int'` | scanf 漏写了 & | [3.1](03-input.md#s3-1) 节 |
 | `'x' is used uninitialized` | 变量没赋初值就拿来用 | [2.3](02-variables-and-output.md#s2-3) 节 |
 | `suggest parentheses around assignment used as truth value` | if 或 while 里把 == 写成了 = | [6.2](06-conditions.md#s6-2) 节 |
+| `comparisons like 'X<=Y<=Z' do not have their mathematical meaning` | 范围不能连着写，要用 && 连接两个条件 | [6.4](06-conditions.md#s6-4) 节 |
+| `statement with no effect` | 这一句没有起作用：赋值写成了 ==，或者调用函数漏了圆括号 | [2.1](02-variables-and-output.md#s2-1)、[11.1](11-functions.md#s11-1) 节 |
+| `comparison with string literal…` | 字符串不能用 == 比较，要用 strcmp | [14.5](14-strings.md#s14-5) 节 |
 | `this 'if' clause does not guard…`、`this 'for' clause does not guard…` | if 或 for 没有管住你以为的那几句：漏写了花括号，或者括号后面多写了分号 | [6.5](06-conditions.md#s6-5)、[8.2](08-loops.md#s8-2) 节 |
 | `control reaches end of non-void function` | 函数漏写了 return，或者有一种情况没有 return | [11.1](11-functions.md#s11-1) 节 |
 

@@ -31,7 +31,7 @@
 - **Windows**：装一个自带编译器的编辑器，比如 Dev-C++ 或 Code::Blocks。新建源文件，保存成 `.c` 结尾，点“编译运行”。
 - **macOS**：在终端运行 `xcode-select --install` 装好编译工具，之后和 Linux 一样用命令行。
 - **Linux**：用系统的包管理器装 gcc，例如 `sudo apt install gcc`。
-- **不想装软件**：搜索“C 语言在线编译器”，在网页里也能写代码、看结果。
+- **不想装软件**：到[网站上](https://3xiaoshayu.github.io/c-python-tutorial/c/00-getting-started.html)读。代码旁边都有“运行”，可以改了再运行；章末的练习也能在网页里写，写完当场批改。想写别的，用[首页的代码框](https://3xiaoshayu.github.io/c-python-tutorial/#try)。
 
 命令行这样用（把 hello.c 换成自己的文件名）：
 
