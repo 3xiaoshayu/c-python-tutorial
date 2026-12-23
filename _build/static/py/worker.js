@@ -34,6 +34,19 @@ def error(e):
     rows = [f for f in traceback.extract_tb(e.__traceback__) if f.filename == 'main.py']
     return 'Traceback (most recent call last):\\n' + ''.join(traceback.format_list(rows)) + ''.join(traceback.format_exception_only(e))
 
+def place(e):
+    """where the red pen goes: line, first and last column, what kind of mark"""
+    if isinstance(e, SyntaxError):
+        if e.filename != 'main.py' or not e.lineno: return None
+        a, b = max(0, (e.offset or 1) - 1), (e.end_offset or 0) - 1
+        if e.end_lineno != e.lineno or b <= a: b = a + 1
+        if e.msg.startswith("expected ':'"): return [e.lineno, a - 1, a, 'wedge']
+        return [e.lineno, 0, 0] if e.msg.startswith(('expected an', 'unexpected indent', 'unindent')) else [e.lineno, a, b]
+    rows = [f for f in traceback.extract_tb(e.__traceback__) if f.filename == 'main.py']
+    if not rows: return None
+    f = rows[-1]; s = linecache.getline('main.py', f.lineno).encode(); a, b = (len(s[:n or 0].decode(errors='replace')) for n in (f.colno, f.end_colno))
+    return [f.lineno, a, b, 'ring' if b - a < 24 else 'line'] if f.end_lineno == f.lineno and b > a else [f.lineno, 0, 0]
+
 def run(code, stdin):
     paper = Paper(); lines = stdin.split('\\n')
     while lines and not lines[-1]: lines.pop()
@@ -55,7 +68,7 @@ def run(code, stdin):
             more['names'] = [[k, repr(v)[:60]] for k, v in names.items() if not k.startswith('__') and not isinstance(v, (types.ModuleType, types.FunctionType, type))][:12]
     except TooMuch: more['much'] = True
     except SystemExit: pass
-    except BaseException as e: more['error'] = error(e)
+    except BaseException as e: more['error'] = error(e); more['at'] = place(e)
     finally: sys.stdout, sys.stderr, builtins.input = real
     paper.flush(done=True, **more)
 `;

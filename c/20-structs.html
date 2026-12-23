@@ -11,11 +11,11 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<link rel="stylesheet" href="../site.css?55a413a0">
+<link rel="stylesheet" href="../site.css?afd27aa5">
 </head>
 <body class="book" data-page="c/20-structs.html">
 <a class="skip" href="#main">跳到正文</a>
-<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" aria-current=page data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 20 章</small>结构体</h1><div data-fix="20"><noscript><p>p 是结构体指针，想取它的 price。写成 <code>*p.price</code> 不对。*p.price 里的点比星号先结合，编译报错；要写 (*p).price，或者 p-&gt;price。</p></noscript></div>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" aria-current=page data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../index.html#try">写代码</a><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../index.html#try">写代码</a><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 20 章</small>结构体</h1><div data-fix="20"><noscript><p>p 是结构体指针，想取它的 price。写成 <code>*p.price</code> 不对。*p.price 里的点比星号先结合，编译报错；要写 (*p).price，或者 p-&gt;price。</p></noscript></div>
 <details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s20-1">20.1 结构体：把几项不同类型的数据组成一个整体</a></li><li><a href="#s20-2">20.2 读入和输出结构体的成员</a></li><li><a href="#s20-3">20.3 定义类型的同时定义变量；初始化</a></li><li><a href="#s20-4">20.4 结构体数组；整条记录一起赋值</a></li><li><a href="#s20-5">20.5 一直读到输入结束的结构体表格；\t 输出</a></li><li><a href="#s20-6">20.6 用 strcmp 找到对应记录：分类计数</a></li><li><a href="#s20-7">20.7 结构体指针和 -&gt;</a></li><li><a href="#s20-8">20.8 typedef：给类型起一个短名字</a></li><li><a href="#s20-9">20.9 结构体作函数参数和返回值</a></li><li><a href="#s20-10">20.10 通过结构体指针带回整条记录</a></li><li><a href="#s20-11">20.11 结构体排序：比较成员，交换整条记录</a></li><li><a href="#s20-12">20.12 多关键字排序：价格相同再比书名</a></li><li><a href="#s20-13">20.13 综合练习：成绩单</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s20-1" data-t="20.1 结构体：把几项不同类型的数据组成一个整体"><span class="no">20.1</span> 结构体：把几项不同类型的数据组成一个整体<a class="to" href="#s20-1" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">用途</strong>：一本书有书名、价格、数量，类型各不相同。结构体把它们组合成一个整体，当作一个变量来使用。</p>
 <p class="lead"><strong class="tag">写法</strong>：</p>
@@ -56,7 +56,7 @@
 <h2 id="s20-2" data-t="20.2 读入和输出结构体的成员"><span class="no">20.2</span> 读入和输出结构体的成员<a class="to" href="#s20-2" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">规则</strong>：scanf 读入数字成员时要加 &amp;，写成 <code class="n">&amp;b.price</code>（&amp; 作用于整个 b.price）；字符数组成员不加 &amp;，写成 <code class="n">b.name</code>（<a href="14-strings.html#s14-2">14.2</a> 节）。</p>
 <p class="lead"><strong class="tag">例题</strong>：读入一本书的编号、书名、价格、数量，按格式输出。</p>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="B12 时间简史 45 3" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">struct</i> book {
     <i class="k">char</i> id[<i class="n">20</i>];
@@ -120,7 +120,9 @@
 <li>同类型的结构体变量可以用 = 整体赋值，所有成员（包括里面的字符数组）一起复制：<code class="n">best = s[i];</code>。这一点和数组不同：数组名代表一个固定的地址，不能放在 = 左边（<a href="14-strings.html#s14-4">14.4</a>、<a href="18-pointers-and-arrays.html#s18-4">18.4</a> 节）；结构体变量是一个整体，C 规定同类型的结构体可以整体复制，所以字符数组成员放在结构体里时，也跟着一起复制了。</li>
 </ul>
 <p class="lead"><strong class="tag">例题</strong>：读入 3 个学生的姓名和成绩，输出成绩最高的学生。</p>
-<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c long" data-in="li 80
+wang 95
+sun 90" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">struct</i> student {
     <i class="k">char</i> name[<i class="n">20</i>];
@@ -145,7 +147,8 @@
 <p>输入三行 <code class="n">li 80</code>、<code class="n">wang 95</code>、<code class="n">sun 90</code>，输出 <code class="n">wang 95</code>。做法和 <a href="08-loops.html#s8-10">8.10</a> 节一样，只是“目前最好”保存的是一整条记录。</p>
 <h2 id="s20-5" data-t="20.5 一直读到输入结束的结构体表格；\t 输出"><span class="no">20.5</span> 一直读到输入结束的结构体表格；\t 输出<a class="to" href="#s20-5" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">例题</strong>：不知道有几本书，一直读到输入结束（每本：书名 价格 数量）。先输出表头和每本书的信息（用 \t 隔开），再输出每本书的总价。</p>
-<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c long" data-in="Python 59.8 12
+Go 46.5 8" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">struct</i> book {
     <i class="k">char</i> name[<i class="n">50</i>];
@@ -183,7 +186,7 @@ Go:372.00</code></pre></div>
 </ul>
 <h2 id="s20-6" data-t="20.6 用 strcmp 找到对应记录：分类计数"><span class="no">20.6</span> 用 strcmp 找到对应记录：分类计数<a class="to" href="#s20-6" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">例题</strong>：有 3 种水果，读入 5 个订单上的水果名，统计每种被点了几次；不在名单里的不算。</p>
-<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c long" data-in="pear apple pear grape pear" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 <i class="p">#include</i> <i class="p">&lt;string.h&gt;</i>
 
 <i class="k">struct</i> fruit {
@@ -223,7 +226,7 @@ pear      3</code></pre></div>
 <li>读入成员时，<code class="n">&amp;p-&gt;price</code> 就是 <code class="n">&amp;(p-&gt;price)</code>；字符数组成员 <code class="n">p-&gt;name</code> 不加 &amp;。</li>
 </ul>
 <p class="lead"><strong class="tag">例题</strong>：</p>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="Python 59.8" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">struct</i> book {
     <i class="k">char</i> name[<i class="n">20</i>];
@@ -262,7 +265,7 @@ pear      3</code></pre></div>
 <li>常见写法：在函数里修改复制品，改好后 return 它。</li>
 </ul>
 <p class="lead"><strong class="tag">例题</strong>：分数类型有分子和分母。写函数把分母的负号移到分子上。</p>
-<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c long" data-in="3/-4" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">struct</i> fraction {
     <i class="k">int</i> num;    <i class="c">/* 分子 */</i>
@@ -395,7 +398,11 @@ pear      3</code></pre></div>
 <li>判断：成绩更高选它；成绩相同、学号更小也选它。</li>
 <li>输出：两种格式都按要求写。</li>
 </ol>
-<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c long" data-in="4
+3 li 90
+1 wang 95
+2 sun 90
+4 zhao 60" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">typedef</i> <i class="k">struct</i> {
     <i class="k">int</i> id;
@@ -454,10 +461,10 @@ pear      3</code></pre></div>
 4,zhao,60</code></pre></div>
 <h2 id="exercises" data-t="本章练习">本章练习<a class="to" href="#exercises" aria-label="本节链接">#</a></h2>
 <p>先自己写，写完再点开答案对照。</p>
-<p class="lead ex"><strong class="tag">练习 1</strong>：定义 <code class="n">struct point</code>，有 x、y 两个 double 成员。写函数 <code>struct point middle(struct point a, struct point b)</code>，返回两点连线的中点。输入 <code class="n">0 0 4 7</code>，输出 <code class="n">(2.0, 3.5)</code>。</p>
-<details>
+<p class="ex lead"><strong class="tag">练习 1</strong>：定义 <code class="n">struct point</code>，有 x、y 两个 double 成员。写函数 <code>struct point middle(struct point a, struct point b)</code>，返回两点连线的中点。输入 <code class="n">0 0 4 7</code>，输出 <code class="n">(2.0, 3.5)</code>。</p>
+<div class="own" data-key="20-1" data-lang="c" data-tests='[["0 0 4 7","(2.0, 3.5)"],["1 1 1 1","(1.0, 1.0)"],["-2 3 5 -8","(1.5, -2.5)"],["0.5 1.5 2.5 3.5","(1.5, 2.5)"]]'></div><details>
 <summary>参考答案</summary>
-<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c long" data-in="0 0 4 7" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">struct</i> point {
     <i class="k">double</i> x, y;
@@ -479,15 +486,19 @@ pear      3</code></pre></div>
 }</code></pre></div>
 <p>函数可以直接返回一个结构体，调用处整体赋值接住（<a href="#s20-9">20.9</a> 节）。</p>
 </details>
-<p class="lead ex"><strong class="tag">练习 2</strong>：通讯录：输入 n（n ≤ 50）和 n 个人的姓名、电话，再输入一个姓名，输出这个人的电话；查不到就输出 Not found。例如输入下面的内容，输出 <code class="n">0571</code>：</p>
+<p class="ex lead"><strong class="tag">练习 2</strong>：通讯录：输入 n（n ≤ 50）和 n 个人的姓名、电话，再输入一个姓名，输出这个人的电话；查不到就输出 Not found。例如输入下面的内容，输出 <code class="n">0571</code>：</p>
 <div class="code out"><pre><code>3
 Li 8801
 Wang 0571
 Sun 6620
 Wang</code></pre></div>
-<details>
+<div class="own" data-key="20-2" data-lang="c" data-tests='[["3\nLi 8801\nWang 0571\nSun 6620\nWang","0571"],["2\nAmy 100\nBob 200\nTom","Not found"],["1\nZoe 0001\nZoe","0001"]]'></div><details>
 <summary>参考答案</summary>
-<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c long" data-in="3
+Li 8801
+Wang 0571
+Sun 6620
+Wang" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 <i class="p">#include</i> <i class="p">&lt;string.h&gt;</i>
 
 <i class="k">struct</i> person {
@@ -515,7 +526,7 @@ Wang</code></pre></div>
 }</code></pre></div>
 <p>电话不拿来计算，前面还可能有 0，所以用字符串存。姓名用 strcmp 比较，不能用 ==（<a href="14-strings.html#s14-5">14.5</a> 节）。找到就输出并 <code class="n">return 0;</code>，循环走完还没结束，说明查不到（<a href="10-more-loops.html#s10-8">10.8</a> 节）。</p>
 </details>
-<p class="lead ex"><strong class="tag">练习 3</strong>：积分榜：输入球队数 n（n ≤ 20）和每支球队的队名、胜场数、平场数。胜一场得 3 分，平一场得 1 分。按积分从高到低输出队名和积分，积分相同按队名的字典顺序。例如输入：</p>
+<p class="ex lead"><strong class="tag">练习 3</strong>：积分榜：输入球队数 n（n ≤ 20）和每支球队的队名、胜场数、平场数。胜一场得 3 分，平一场得 1 分。按积分从高到低输出队名和积分，积分相同按队名的字典顺序。例如输入：</p>
 <div class="code out"><pre><code>3
 Lions 5 2
 Tigers 5 3
@@ -524,9 +535,12 @@ Bears 6 0</code></pre></div>
 <div class="code out"><pre><code>Bears 18
 Tigers 18
 Lions 17</code></pre></div>
-<details>
+<div class="own" data-key="20-3" data-lang="c" data-tests='[["3\nLions 5 2\nTigers 5 3\nBears 6 0","Bears 18\nTigers 18\nLions 17"],["1\nCats 0 0","Cats 0"],["4\nB 1 0\nA 1 0\nD 0 3\nC 2 0","C 6\nA 3\nB 3\nD 3"]]'></div><details>
 <summary>参考答案</summary>
-<div class="code c long" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c long" data-in="3
+Lions 5 2
+Tigers 5 3
+Bears 6 0" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 <i class="p">#include</i> <i class="p">&lt;string.h&gt;</i>
 
 <i class="k">struct</i> team {
@@ -563,7 +577,8 @@ Lions 17</code></pre></div>
 <p>胜场和平场算完积分就不再需要，不用存进结构体。选谁排在前面分两种情况：积分更高的；积分相同时，队名更靠前的（<a href="#s20-12">20.12</a> 节）。交换的是整条记录（<a href="#s20-11">20.11</a> 节）。</p>
 </details>
 <div class="finish"><button type="button" data-ch="20" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="19-sizeof-and-2d-pointers.html"><span>上一章</span>第 19 章 sizeof 与二维数组的指针</a><a rel="next" href="appendix-cheatsheet.html"><span>下一篇</span>附录 A 速查表</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s20-1">20.1 结构体：把几项不同类型的数据组成一个整体</a></li><li><a href="#s20-2">20.2 读入和输出结构体的成员</a></li><li><a href="#s20-3">20.3 定义类型的同时定义变量；初始化</a></li><li><a href="#s20-4">20.4 结构体数组；整条记录一起赋值</a></li><li><a href="#s20-5">20.5 一直读到输入结束的结构体表格；\t 输出</a></li><li><a href="#s20-6">20.6 用 strcmp 找到对应记录：分类计数</a></li><li><a href="#s20-7">20.7 结构体指针和 -&gt;</a></li><li><a href="#s20-8">20.8 typedef：给类型起一个短名字</a></li><li><a href="#s20-9">20.9 结构体作函数参数和返回值</a></li><li><a href="#s20-10">20.10 通过结构体指针带回整条记录</a></li><li><a href="#s20-11">20.11 结构体排序：比较成员，交换整条记录</a></li><li><a href="#s20-12">20.12 多关键字排序：价格相同再比书名</a></li><li><a href="#s20-13">20.13 综合练习：成绩单</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，在 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues/new?template=error.yml&amp;where=C%20%E7%AC%AC%2020%20%E7%AB%A0%20%E7%BB%93%E6%9E%84%E4%BD%93">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
-<script src="../data.js?55a413a0"></script>
-<script src="../site.js?55a413a0"></script>
+<script src="../data.js?afd27aa5"></script>
+<script src="../site.js?afd27aa5"></script>
+<script src="../run.js?afd27aa5"></script>
 </body>
 </html>

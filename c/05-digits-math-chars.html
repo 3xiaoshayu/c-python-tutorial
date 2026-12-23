@@ -11,11 +11,11 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<link rel="stylesheet" href="../site.css?55a413a0">
+<link rel="stylesheet" href="../site.css?afd27aa5">
 </head>
 <body class="book" data-page="c/05-digits-math-chars.html">
 <a class="skip" href="#main">跳到正文</a>
-<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" aria-current=page data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 5 章</small>拆数位、数学函数和字符</h1><div data-fix="05"><noscript><p>想算 a 的立方。写成 <code>a^3</code> 不对。C 语言里 ^ 不是乘方，a 的立方要写成 a * a * a。</p></noscript></div>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" aria-current=page data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../index.html#try">写代码</a><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../index.html#try">写代码</a><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 5 章</small>拆数位、数学函数和字符</h1><div data-fix="05"><noscript><p>想算 a 的立方。写成 <code>a^3</code> 不对。C 语言里 ^ 不是乘方，a 的立方要写成 a * a * a。</p></noscript></div>
 <details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s5-1">5.1 拆出个位、十位、百位</a></li><li><a href="#s5-2">5.2 负数与 abs</a></li><li><a href="#s5-3">5.3 乘方 pow</a></li><li><a href="#s5-4">5.4 四舍五入 round 和小数绝对值 fabs</a></li><li><a href="#s5-5">5.5 字符就是整数编码</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s5-1" data-t="5.1 拆出个位、十位、百位"><span class="no">5.1</span> 拆出个位、十位、百位<a class="to" href="#s5-1" aria-label="本节链接">#</a></h2>
 <p><strong>写法</strong>（n 是正整数）：</p>
 <div class="table"><table>
@@ -46,7 +46,7 @@
 </table></div>
 <p class="lead"><strong class="tag">解释</strong>：n / 10 是整数除法，去掉了个位；再 % 10 取出新的个位，就是原来的十位。百位同理：n / 100 去掉后两位，再 % 10 取出最后一位。对三位数来说 n / 100 本身就是百位，后面加 % 10 是为了位数更多时也对：1472 / 100 得 14，14 % 10 才得到百位 4。</p>
 <p class="lead"><strong class="tag">例题</strong>：输入三位数，分别输出百位、十位、个位。</p>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="472" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
     <i class="k">int</i> n, hundreds, tens, ones;
@@ -61,7 +61,7 @@
 <h2 id="s5-2" data-t="5.2 负数与 abs"><span class="no">5.2</span> 负数与 abs<a class="to" href="#s5-2" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">规则</strong>：负数取余结果也是负的，-472 % 10 得 -2。负数也要按各位数字计算时，先取绝对值：<code class="n">n = abs(n);</code>。abs 求整数的绝对值，使用它要在开头加 <code class="m">#include &lt;stdlib.h&gt;</code>。</p>
 <p class="lead"><strong class="tag">例题</strong>：输入 -472，输出各位数字之和 13。</p>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="-472" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 <i class="p">#include</i> <i class="p">&lt;stdlib.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
@@ -113,7 +113,7 @@
 <h2 id="s5-5" data-t="5.5 字符就是整数编码"><span class="no">5.5</span> 字符就是整数编码<a class="to" href="#s5-5" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">规则</strong>：char 里存的其实是字符的编号（ASCII 码）。'A' 是 65，'a' 是 97，'0' 是 48，同一个字母的大写比小写小 32。字符可以做加减运算、比较大小；用 <code class="n">%c</code> 输出是字符，用 <code class="n">%d</code> 输出是编号。</p>
 <p class="lead"><strong class="tag">例题</strong>：输入一个小写字母，输出对应的大写字母和它的编号。</p>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="b" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
     <i class="k">char</i> c;
@@ -127,10 +127,10 @@
 <p class="lead"><strong class="tag">常用</strong>：字母、数字的编号都是连续的，所以判断小写字母可以写 <code class="m">c &gt;= 'a' &amp;&amp; c &lt;= 'z'</code>（&amp;&amp; 见 <a href="06-conditions.html#s6-4">6.4</a> 节）。</p>
 <h2 id="exercises" data-t="本章练习">本章练习<a class="to" href="#exercises" aria-label="本节链接">#</a></h2>
 <p>先自己写，写完再点开答案对照。</p>
-<p class="lead ex"><strong class="tag">练习 1</strong>：输入一个三位数，把百位和个位对调后输出。输入 <code class="n">472</code>，输出 <code class="n">274</code>；输入 <code class="n">120</code>，输出 <code class="n">21</code>。</p>
-<details>
+<p class="ex lead"><strong class="tag">练习 1</strong>：输入一个三位数，把百位和个位对调后输出。输入 <code class="n">472</code>，输出 <code class="n">274</code>；输入 <code class="n">120</code>，输出 <code class="n">21</code>。</p>
+<div class="own" data-key="05-1" data-lang="c" data-tests='[["472","274"],["120","21"],["999","999"],["805","508"]]'></div><details>
 <summary>参考答案</summary>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="472" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
     <i class="k">int</i> n, h, t, o;
@@ -143,10 +143,10 @@
 }</code></pre></div>
 <p>先拆出三个数字（<a href="#s5-1">5.1</a> 节），再按新的位置乘 100、乘 10 拼回去。120 对调后是 021，作为整数就是 21。</p>
 </details>
-<p class="lead ex"><strong class="tag">练习 2</strong>：一种细菌每小时数量翻一倍。输入开始的数量和经过的小时数，输出最后有多少个。输入 <code class="n">5 10</code>，输出 <code class="n">5120</code>。</p>
-<details>
+<p class="ex lead"><strong class="tag">练习 2</strong>：一种细菌每小时数量翻一倍。输入开始的数量和经过的小时数，输出最后有多少个。输入 <code class="n">5 10</code>，输出 <code class="n">5120</code>。</p>
+<div class="own" data-key="05-2" data-lang="c" data-tests='[["5 10","5120"],["1 0","1"],["3 4","48"],["7 20","7340032"]]'></div><details>
 <summary>参考答案</summary>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="5 10" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 <i class="p">#include</i> <i class="p">&lt;math.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
@@ -157,10 +157,10 @@
 }</code></pre></div>
 <p>翻 10 次就是乘 2 的 10 次方。pow 的结果是 double，用 <code class="n">%.0f</code> 输出，不显示小数部分（<a href="#s5-3">5.3</a> 节）。</p>
 </details>
-<p class="lead ex"><strong class="tag">练习 3</strong>：输入一个小写字母，输出它是字母表里的第几个，再输出它后面的第 3 个字母；数到 z 以后从 a 接着数。输入 <code class="n">c</code>，输出 <code class="n">3 f</code>；输入 <code class="n">y</code>，输出 <code class="n">25 b</code>。</p>
-<details>
+<p class="ex lead"><strong class="tag">练习 3</strong>：输入一个小写字母，输出它是字母表里的第几个，再输出它后面的第 3 个字母；数到 z 以后从 a 接着数。输入 <code class="n">c</code>，输出 <code class="n">3 f</code>；输入 <code class="n">y</code>，输出 <code class="n">25 b</code>。</p>
+<div class="own" data-key="05-3" data-lang="c" data-tests='[["c","3 f"],["y","25 b"],["a","1 d"],["w","23 z"],["z","26 c"]]'></div><details>
 <summary>参考答案</summary>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
     <i class="k">char</i> c;
@@ -171,7 +171,8 @@
 <p><code class="n">c - 'a'</code> 把 a～z 变成 0～25（<a href="#s5-5">5.5</a> 节）。加 3 以后对 26 取余，超过 25 就绕回开头，最后加上 'a' 变回字母。</p>
 </details>
 <div class="finish"><button type="button" data-ch="05" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="04-arithmetic.html"><span>上一章</span>第 4 章 算术运算</a><a rel="next" href="06-conditions.html"><span>下一章</span>第 6 章 条件判断</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s5-1">5.1 拆出个位、十位、百位</a></li><li><a href="#s5-2">5.2 负数与 abs</a></li><li><a href="#s5-3">5.3 乘方 pow</a></li><li><a href="#s5-4">5.4 四舍五入 round 和小数绝对值 fabs</a></li><li><a href="#s5-5">5.5 字符就是整数编码</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，在 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues/new?template=error.yml&amp;where=C%20%E7%AC%AC%205%20%E7%AB%A0%20%E6%8B%86%E6%95%B0%E4%BD%8D%E3%80%81%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0%E5%92%8C%E5%AD%97%E7%AC%A6">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
-<script src="../data.js?55a413a0"></script>
-<script src="../site.js?55a413a0"></script>
+<script src="../data.js?afd27aa5"></script>
+<script src="../site.js?afd27aa5"></script>
+<script src="../run.js?afd27aa5"></script>
 </body>
 </html>

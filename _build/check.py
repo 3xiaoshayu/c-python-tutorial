@@ -22,7 +22,7 @@ for f in sorted(glob.glob(REPO + '/c/*.md')) + [REPO + '/python/README.md']:
     page = squeeze(a.get_text())
     for p in B.pandoc(re.sub(r'```.*?```', '', md, flags=re.S)).split('\n'):
         t = BeautifulSoup(p, 'lxml').get_text().strip()
-        if not t or 'picture' in p or t.startswith(('本章内容：', '每章开头都有一张这样的图', '←', '离线看或打印', '想边看边运行')): continue
+        if not t or 'picture' in p or t.startswith(('本章内容：', '每章开头都有一张这样的图', '←', '离线看或打印', '想边看边运行', '不想装软件')): continue
         lines += 1
         if squeeze(t) not in page and not re.match(r'(?:目录|C 语言|上一|下一|回到)', t): miss.append((u, t[:60]))
 say(not miss, f'{lines} lines and {codes} code blocks are the same as in the Markdown {miss[:8]}')
@@ -30,7 +30,7 @@ say(not miss, f'{lines} lines and {codes} code blocks are the same as in the Mar
 ids = {u: {x['id'] for x in d.select('[id]')} for u, d in H.items()}; dead = []; n = 0
 data = json.loads(open(OUT + '/data.js').read()[len('window.CPT='):-2]); index = json.loads(open(OUT + '/search.js').read()[len('window.CPT_INDEX='):-2])
 L = [(u, x.get('href') or x.get('src')) for u, d in H.items() for x in d.select('a[href],link[href],script[src],img[src]')]
-L += [('index.html', x) for x in [f['url'] for f in data['fix'].values()] + [l[0] for b in data['bugs'] for l in b[3]] + [i[0] for i in index]]
+L += [('index.html', x) for x in [f['url'] for f in data['fix'].values()] + [l[0] for b in data['bugs'] for l in b[3]] + [l[0] for r in data['run'].values() for l in r[1]] + [i[0] for i in index]]
 for u, h in L:
     if re.match(r'https?:|mailto:|data:', h): continue
     n += 1; p, _, a = h.split('?')[0].partition('#')

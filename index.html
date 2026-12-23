@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>C / Python 入门教程：一节只讲一件事，写错了会怎样也写给你看</title>
-<meta name="description" content="写给零基础的中文编程教程。C 语言 20 章 143 节，57 道练习带答案；Python 21 个知识点速查。可以直接在网页里找错、查报错。">
+<meta name="description" content="写给零基础的中文编程教程。C 语言 20 章 143 节，57 道练习带答案；Python 21 个知识点速查。代码直接在网页里运行，写错了有红笔批改，报错能查。">
 <link rel="canonical" href="https://3xiaoshayu.github.io/c-python-tutorial/">
-<meta property="og:title" content="C / Python 入门教程：一节只讲一件事，写错了会怎样也写给你看"><meta property="og:description" content="写给零基础的中文编程教程。C 语言 20 章 143 节，57 道练习带答案；Python 21 个知识点速查。可以直接在网页里找错、查报错。"><meta property="og:type" content="website"><meta property="og:url" content="https://3xiaoshayu.github.io/c-python-tutorial/"><meta property="og:image" content="https://3xiaoshayu.github.io/c-python-tutorial/img/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="C / Python 入门教程：一节只讲一件事，写错了会怎样也写给你看"><meta property="og:description" content="写给零基础的中文编程教程。C 语言 20 章 143 节，57 道练习带答案；Python 21 个知识点速查。代码直接在网页里运行，写错了有红笔批改，报错能查。"><meta property="og:type" content="website"><meta property="og:url" content="https://3xiaoshayu.github.io/c-python-tutorial/"><meta property="og:image" content="https://3xiaoshayu.github.io/c-python-tutorial/img/social.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17251f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/song.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<link rel="stylesheet" href="site.css?55a413a0">
+<link rel="stylesheet" href="site.css?afd27aa5">
 </head>
 <body class="home">
 <a class="skip" href="#main">跳到正文</a>
-<header class="top"><nav class="first" aria-label="两本教程"><a href="c/00-getting-started.html">C 语言</a><a href="python/index.html">Python</a></nav><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="fix.html">批改练习</a><a href="index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header>
+<header class="top"><nav class="first" aria-label="两本教程"><a href="c/00-getting-started.html">C 语言</a><a href="python/index.html">Python</a></nav><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="index.html#try">写代码</a><a href="fix.html">批改练习</a><a href="index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header>
 <main id="main">
 <div class="hero">
 <h1>C / Python 入门教程</h1>
@@ -26,10 +26,19 @@
 <h2>选一本开始</h2>
 <p class="back" hidden></p>
 <div class="vols">
-<div class="vol"><a class="pic1" href="c/00-getting-started.html"><img src="img/cover-c.png" width="420" height="594" alt="C 语言入门教程的封面"></a><div><h3>没学过编程</h3><p>从第一行代码讲到指针和结构体，20 章、143 个小节，每章有练习，一共 57 道，都带答案。</p><p class="count" hidden></p><div class="go"><a class="btn main" href="c/00-getting-started.html">开始读</a><a href="pdf/c-tutorial.pdf">PDF，165 页</a></div></div></div>
-<div class="vol"><a class="pic1" href="python/index.html"><img src="img/cover-python.png" width="420" height="594" alt="Python 基础速查手册的封面"></a><div><h3>学过一点 Python</h3><p>21 个知识点，每个都讲写法、用法和易错。代码在网页里就能改、能运行；最后有 12 道自测题。</p><div class="go"><a class="btn main" href="python/index.html">翻开手册</a><a href="pdf/python-handbook.pdf">PDF，25 页</a></div></div></div>
+<div class="vol"><a class="pic1" href="c/00-getting-started.html"><img src="img/cover-c.png" width="420" height="594" alt="C 语言入门教程的封面"></a><div><h3>没学过编程</h3><p>从第一行代码讲到指针和结构体，20 章、143 个小节。代码在网页里就能改、能运行；57 道练习都带答案，写代码的题当场批改。</p><p class="count" hidden></p><div class="go"><a class="btn main" href="c/00-getting-started.html">开始读</a><a href="pdf/c-tutorial.pdf">PDF，166 页</a></div></div></div>
+<div class="vol"><a class="pic1" href="python/index.html"><img src="img/cover-python.png" width="420" height="594" alt="Python 基础速查手册的封面"></a><div><h3>学过一点 Python</h3><p>21 个知识点，每个都讲写法、用法和易错。代码在网页里就能改、能运行；最后有 12 道自测题，写完当场批改。</p><div class="go"><a class="btn main" href="python/index.html">翻开手册</a><a href="pdf/python-handbook.pdf">PDF，25 页</a></div></div></div>
 </div>
 </section>
+<section id="try"><h2>在这里写代码</h2><p>不用装软件，点“运行”就能看到结果。<span class="demo">现在这段有一处错，运行一下，看红笔怎么批改；改对了再运行一次。</span></p><div class="tabs" role="tablist" aria-label="用哪种语言"><button type="button" role="tab" id="tab-c" aria-controls="pad-c" aria-selected="true">C</button><button type="button" role="tab" id="tab-python" aria-controls="pad-python" aria-selected="false" tabindex=-1>Python</button></div><div class="pad" id="pad-c" role="tabpanel" aria-labelledby="tab-c"><div class="code c mine" data-kind="full" data-key="pad-c" data-in="18"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    <i class="k">int</i> age;
+    scanf(<i class="s">"%d"</i>, &amp;age);
+    printf(<i class="s">"明年你 %d 岁\n"</i>, age + <i class="n">1</i>)
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div></div><div class="pad py" id="pad-python" role="tabpanel" aria-labelledby="tab-python" hidden><div class="code python mine" data-kind="py" data-key="pad-python" data-in="18"><pre><code>age = input()
+print(<i class="s">"明年你"</i>, age + <i class="n">1</i>, <i class="s">"岁"</i>)</code></pre></div></div></section>
 <section id="bug"><h2>程序报错看不懂</h2><div class="bug"><label for="err">把报错整段粘进来。gcc、Dev-C++、Visual Studio 和 Python 的常见报错都认得，中文的也行。</label><textarea id="err" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="hello.c:4:17: error: …"></textarea><p class="tries">没有现成的？试试 <button type=button class=quiet data-try="hello.c:4:17: error: expected &#x27;;&#x27; before &#x27;return&#x27;">少了分号</button><button type=button class=quiet data-try="hello.c:5:12: warning: format &#x27;%d&#x27; expects argument of type &#x27;int *&#x27;, but argument 2 has type &#x27;int&#x27; [-Wformat=]">scanf 警告</button><button type=button class=quiet data-try="Traceback (most recent call last):
   File &quot;a.py&quot;, line 2, in &lt;module&gt;
     print(age + 1)
@@ -40,7 +49,8 @@ TypeError: can only concatenate str (not &quot;int&quot;) to str">Python 报错<
 </section>
 </main>
 <footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，在 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues/new?template=error.yml">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="fonts/LICENSE.txt">授权说明</a>。</p></footer>
-<script src="data.js?55a413a0"></script>
-<script src="site.js?55a413a0"></script>
+<script src="data.js?afd27aa5"></script>
+<script src="site.js?afd27aa5"></script>
+<script src="run.js?afd27aa5"></script>
 </body>
 </html>

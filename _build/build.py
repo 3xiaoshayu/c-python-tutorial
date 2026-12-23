@@ -1,5 +1,5 @@
 """Build the website from the Markdown of the main branch:  python3 build.py <main branch folder> <output folder>"""
-import glob, hashlib, html, json, os, re, shutil, subprocess, sys
+import glob, hashlib, html, itertools, json, os, re, shutil, subprocess, sys
 from urllib.parse import quote
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
@@ -14,7 +14,8 @@ for p in C: p.stem = p.path[2:-3]; p.key = {'appendix-cheatsheet': 'a', 'appendi
 PY.stem, PY.key, PY.url = 'index', 'py', 'python/index.html'
 STEM = {str(p.num): p.stem for p in C if p.num}
 label = lambda p: f'第 {p.num} 章' if p.num else ''
-RULES, MISS = G.rules(next(p for p in C if p.key == 'b'), PY)
+TESTS = json.load(open(HERE + '/tests.json'))     # inputs and right outputs of the exercises
+RULES, MISS, RUN = G.rules(C, PY)
 
 # ---------------------------------------------------------------- the questions
 FIX = F.items()
@@ -34,6 +35,7 @@ def links(h, p):
 
 
 VER = ''
+RUNNER = lambda root: f'\n<script src="{root}run.js?{VER}"></script>'
 THEME = "(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()"
 
 
@@ -70,7 +72,7 @@ def top(root, menu=False, home=False):
             f'<button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具">{tools(root)}</nav></header>')
 
 
-tools = lambda root: f'<a href="{root}fix.html">批改练习</a><a href="{root}index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="{HUB}">GitHub</a>'
+tools = lambda root: f'<a href="{root}index.html#try">写代码</a><a href="{root}fix.html">批改练习</a><a href="{root}index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="{HUB}">GitHub</a>'
 
 
 FOOT = lambda root, where='': (f'<footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p>'
@@ -81,6 +83,18 @@ def bug(level='h2', root=''):
     t = [("hello.c:4:17: error: expected ';' before 'return'", '少了分号'), ("hello.c:5:12: warning: format '%d' expects argument of type 'int *', but argument 2 has type 'int' [-Wformat=]", 'scanf 警告'), ('Traceback (most recent call last):\n  File "a.py", line 2, in <module>\n    print(age + 1)\nTypeError: can only concatenate str (not "int") to str', 'Python 报错'), ('Process exited after 1.03 seconds with return value 3221225477', '运行时闪退')]
     return (f'<div class="bug"><label for="err">把报错整段粘进来。gcc、Dev-C++、Visual Studio 和 Python 的常见报错都认得，中文的也行。</label><textarea id="err" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="hello.c:4:17: error: …"></textarea>'
             f'<p class="tries">没有现成的？试试 {"".join(f"<button type=button class=quiet data-try={chr(34)}{e(a)}{chr(34)}>{b}</button>" for a, b in t)}</p><div class="found" aria-live="polite"></div></div>')
+
+
+# what stands in the two boxes at first: each has one typical mistake, so that the first click shows what happens
+PADS = [('c', 'C', '#include <stdio.h>\n\nint main(void) {\n    int age;\n    scanf("%d", &age);\n    printf("明年你 %d 岁\\n", age + 1)\n    return 0;\n}', '18'),
+        ('python', 'Python', 'age = input()\nprint("明年你", age + 1, "岁")', '18')]
+
+
+def pads():
+    tab = lambda i, k, name: f'<button type="button" role="tab" id="tab-{k}" aria-controls="pad-{k}" aria-selected="{"false" if i else "true"}"{" tabindex=-1" if i else ""}>{name}</button>'
+    box = lambda i, k, code, inp: f'<div class="pad{" py" if i else ""}" id="pad-{k}" role="tabpanel" aria-labelledby="tab-{k}"{" hidden" if i else ""}><div class="code {k} mine" data-kind="{"py" if i else "full"}" data-key="pad-{k}" data-in="{inp}"><pre><code>{B.paint(code, k)}</code></pre></div></div>'
+    return ('<p>不用装软件，点“运行”就能看到结果。<span class="demo">现在这段有一处错，运行一下，看红笔怎么批改；改对了再运行一次。</span></p>'
+            f'<div class="tabs" role="tablist" aria-label="用哪种语言">{"".join(tab(i, k, n) for i, (k, n, _, _) in enumerate(PADS))}</div>{"".join(box(i, k, c, t) for i, (k, _, c, t) in enumerate(PADS))}')
 
 
 def heading(s, tag='h2'):
@@ -109,18 +123,35 @@ def opener(p):
     f = FIX[p.key]; return f'<div data-fix="{p.key}"><noscript><p>{e(f["ask"])}写成 <code>{e(f["bad"].strip())}</code> 不对。{e(f["why"])}</p></noscript></div>'
 
 
+def exercises(p, body):
+    """a place to write under every exercise; where the text already shows a program to repair, that one is marked"""
+    L = 'c' if p.kind == 'c' else 'python'
+    for x in list(body):
+        m = re.match(r'练习 (\d+)：' if p.kind == 'c' else r'(\d+)\. ', x.get_text()) if getattr(x, 'name', None) == 'p' else None; key = m and f'{p.key}-{m[1]}'
+        if key not in TESTS: continue
+        answer = x.find_next_sibling('details'); box = next((y for y in itertools.takewhile(lambda y: y is not answer, x.next_siblings) if L in getattr(y, 'attrs', {}).get('class', [])), None)
+        if not box: box = BeautifulSoup('', 'html.parser').new_tag('div'); box['class'] = 'own'; box['data-lang'] = L; body.insert(body.index(answer), box)
+        box['data-key'] = key; box['data-tests'] = json.dumps(TESTS[key], ensure_ascii=False, separators=(',', ':'))
+        x['class'] = ['ex', *(c for c in x.get('class') or [] if c != 'ex')]
+        for c in answer.select('.code.' + L):
+            if TESTS[key] and TESTS[key][0][0] and not c.get('data-in'): c['data-in'] = TESTS[key][0][0]
+    return body
+
+
 def page(p):
     toc = ''.join(f'<li><a href="#{s["id"]}">{(s["num"] + " ") if s["num"] else ""}{e(s["title"])}</a></li>' for s in p.sections)
     h = f'<h1>{f"<small>第 {p.num} 章</small>" if p.num else ""}{e(p.name)}</h1>'
     if p.kind == 'python': h += links(B.out(p.intro), p) + '<p class="lead"><strong class="tag">不装也能试</strong>：点代码旁边的“运行”，结果就出在下面。代码可以直接改，改坏了点“还原”。</p>' + opener(p)
     else:
-        if p.key == '00': h += '<p>每章开头都有一道这样的题：代码里藏着一个典型错误，点中它，红笔就会批改给你看。还没学到的，直接看答案也行。</p>'
+        if p.key == '00': h += '<p class="lead"><strong class="tag">不装软件也能学</strong>：点代码旁边的“运行”，编译和运行都在这个网页里完成，结果就出在下面。代码可以直接改；每章的练习也能在网页里写，写完有红笔批改。</p><p>每章开头都有一道这样的题：代码里藏着一个典型错误，点中它，红笔就会批改给你看。还没学到的，直接看答案也行。</p>'
+        for x in p.soup.find_all('li') if p.key == '00' else []:   # the Markdown sends people here; here they already are
+            if x.get_text().startswith('不想装软件'): x.clear(); x.append(BeautifulSoup('<b><strong>不想装软件</strong>：就在这个网页里运行，点代码旁边的“运行”。想写别的，用<a href="../index.html#try">首页的代码框</a>。</b>', 'html.parser').b); x.b.unwrap()
         h += opener(p) + links(B.out(p.intro), p)
     if p.kind == 'c' and len(p.sections) > 2: h += f'<details class="toc-m"><summary>{"本章" if p.num else "本页"}内容</summary><ul>{toc}</ul></details>'
     for s in p.sections:
         h += heading(s)
         if s['id'] == 'pc': h += bug()
-        h += links(B.out(s['body']), p)
+        h += links(B.out(exercises(p, s['body']) if s['id'] in ('exercises', 'pd') else s['body']), p)
     if p.num: h += f'<div class="finish"><button type="button" data-ch="{p.key}" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div>'
     if p.kind == 'c':
         i = C.index(p); a, z = (C[i - 1] if i else None), (C[i + 1] if i + 1 < len(C) else None); nm = lambda q: (label(q) + ' ' if q.num else '') + e(q.name)
@@ -129,7 +160,7 @@ def page(p):
     bookname = 'C 语言入门教程' if p.kind == 'c' else 'Python 基础速查手册'; t = f'{label(p)} {p.name}'.strip(); first = re.sub(r'\s+', ' ', '、'.join(s['title'] for s in p.sections if s['title'] != '本章练习'))[:110]
     desc = (f'{t}：{first}。每节配一道小例题，写错了会怎样也写清楚。' if p.kind == 'c' else 'Python 基础语法速查：21 个知识点，每个都讲写法、常见用法、易错和什么时候用，附报错对照表和 12 道自测题。')
     b = f'{side(p)}<div class="page">{top("../", menu=True)}<main id="main"><article>{h}</article>{right}</main>{FOOT("../", ("C " if p.kind == "c" else "") + p.title)}</div>'
-    return shell(p.url, f'{t}｜{bookname}' if p.kind == 'c' else bookname, desc, b, ('c' if p.kind == 'c' else 'py') + ' book', '../', p.url, '\n<script src="../run.js?%s"></script>' % VER if p.kind == 'python' and os.path.exists(HERE + '/static/run.js') else '')
+    return shell(p.url, f'{t}｜{bookname}' if p.kind == 'c' else bookname, desc, b, ('c' if p.kind == 'c' else 'py') + ' book', '../', p.url, RUNNER('../') if p.soup.select('.code.python, .code.c') else '')
 
 
 # ---------------------------------------------------------------- front page, exercise sheet, not found
@@ -151,10 +182,11 @@ def home():
 <h2>选一本开始</h2>
 <p class="back" hidden></p>
 <div class="vols">
-<div class="vol"><a class="pic1" href="c/00-getting-started.html"><img src="img/cover-c.png" width="420" height="594" alt="C 语言入门教程的封面"></a><div><h3>没学过编程</h3><p>从第一行代码讲到指针和结构体，20 章、143 个小节，每章有练习，一共 57 道，都带答案。</p><p class="count" hidden></p><div class="go"><a class="btn main" href="c/00-getting-started.html">开始读</a><a href="pdf/c-tutorial.pdf">PDF，{n['c-tutorial']} 页</a></div></div></div>
-<div class="vol"><a class="pic1" href="python/index.html"><img src="img/cover-python.png" width="420" height="594" alt="Python 基础速查手册的封面"></a><div><h3>学过一点 Python</h3><p>21 个知识点，每个都讲写法、用法和易错。代码在网页里就能改、能运行；最后有 12 道自测题。</p><div class="go"><a class="btn main" href="python/index.html">翻开手册</a><a href="pdf/python-handbook.pdf">PDF，{n['python-handbook']} 页</a></div></div></div>
+<div class="vol"><a class="pic1" href="c/00-getting-started.html"><img src="img/cover-c.png" width="420" height="594" alt="C 语言入门教程的封面"></a><div><h3>没学过编程</h3><p>从第一行代码讲到指针和结构体，20 章、143 个小节。代码在网页里就能改、能运行；57 道练习都带答案，写代码的题当场批改。</p><p class="count" hidden></p><div class="go"><a class="btn main" href="c/00-getting-started.html">开始读</a><a href="pdf/c-tutorial.pdf">PDF，{n['c-tutorial']} 页</a></div></div></div>
+<div class="vol"><a class="pic1" href="python/index.html"><img src="img/cover-python.png" width="420" height="594" alt="Python 基础速查手册的封面"></a><div><h3>学过一点 Python</h3><p>21 个知识点，每个都讲写法、用法和易错。代码在网页里就能改、能运行；最后有 12 道自测题，写完当场批改。</p><div class="go"><a class="btn main" href="python/index.html">翻开手册</a><a href="pdf/python-handbook.pdf">PDF，{n['python-handbook']} 页</a></div></div></div>
 </div>
 </section>
+<section id="try"><h2>在这里写代码</h2>{pads()}</section>
 <section id="bug"><h2>程序报错看不懂</h2>{bug()}</section>
 <section><h2>全部目录</h2>
 <h3 class="name">C 语言入门教程</h3><div class="parts">{parts}</div>
@@ -162,7 +194,7 @@ def home():
 </section>
 </main>
 {FOOT('')}'''
-    return shell('index.html', 'C / Python 入门教程：一节只讲一件事，写错了会怎样也写给你看', '写给零基础的中文编程教程。C 语言 20 章 143 节，57 道练习带答案；Python 21 个知识点速查。可以直接在网页里找错、查报错。', b, 'home')
+    return shell('index.html', 'C / Python 入门教程：一节只讲一件事，写错了会怎样也写给你看', '写给零基础的中文编程教程。C 语言 20 章 143 节，57 道练习带答案；Python 21 个知识点速查。代码直接在网页里运行，写错了有红笔批改，报错能查。', b, 'home', extra=RUNNER(''))
 
 
 def fixpage():
@@ -216,11 +248,11 @@ def fonts(pages):
 
 
 if __name__ == '__main__':
-    for d in ('c', 'python', 'img', 'pdf', 'fonts', 'py'): shutil.rmtree(f'{OUT}/{d}', ignore_errors=True)
+    for d in ('c', 'python', 'img', 'pdf', 'fonts', 'py', 'cc'): shutil.rmtree(f'{OUT}/{d}', ignore_errors=True)
     for x in [f for e in ('html', 'js', 'css', 'xml', 'txt') for f in glob.glob(f'{OUT}/*.{e}')]: os.remove(x)
     for d in ('c', 'python', 'img', 'pdf'): os.makedirs(f'{OUT}/{d}', exist_ok=True)
-    data = 'window.CPT=' + json.dumps(dict(fix=FIX, bugs=RULES), ensure_ascii=False, separators=(',', ':')) + ';\n'; idx = 'window.CPT_INDEX=' + json.dumps(index(), ensure_ascii=False, separators=(',', ':')) + ';\n'
-    VER = hashlib.sha1((data + idx + ''.join(open(f).read() for f in sorted(glob.glob(HERE + '/static/*.*')))).encode()).hexdigest()[:8]
+    data = 'window.CPT=' + json.dumps(dict(fix=FIX, bugs=RULES, run=RUN), ensure_ascii=False, separators=(',', ':')) + ';\n'; idx = 'window.CPT_INDEX=' + json.dumps(index(), ensure_ascii=False, separators=(',', ':')) + ';\n'
+    VER = hashlib.sha1((data + idx + ''.join(hashlib.sha1(open(f, 'rb').read()).hexdigest() for f in sorted(glob.glob(HERE + '/static/**/*.*', recursive=True)))).encode()).hexdigest()[:8]
     P = {p.url: page(p) for p in C + [PY]}; P['index.html'] = home(); P['fix.html'] = fixpage(); P['404.html'] = missing()
     for u, h in P.items(): open(f'{OUT}/{u}', 'w').write(h)
     open(OUT + '/c/index.html', 'w').write(f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>C 语言入门教程</title><link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="canonical" href="{BASE}c/00-getting-started.html"><meta http-equiv="refresh" content="0;url=00-getting-started.html"><a href="00-getting-started.html">C 语言入门教程</a></html>\n')
@@ -230,6 +262,7 @@ if __name__ == '__main__':
     for f in ('pyodide.js', 'pyodide.asm.js', 'pyodide.asm.wasm', 'python_stdlib.zip'): shutil.copy(R + f, OUT + '/py')
     lock = json.load(open(R + 'pyodide-lock.json')); lock['packages'] = {}; json.dump(lock, open(OUT + '/py/pyodide-lock.json', 'w')); shutil.copy(HERE + '/static/py/worker.js', OUT + '/py')
     open(OUT + '/py/LICENSE.txt', 'w').write(f'pyodide.js, pyodide.asm.js, pyodide.asm.wasm, python_stdlib.zip\n\nPyodide {json.load(open(R + "package.json"))["version"]}，MPL 2.0 许可，源码在 https://github.com/pyodide/pyodide\n其中的 Python {lock["info"]["python"]} 按 PSF 许可发布，源码在 https://github.com/python/cpython\n这几个文件没有改动。\n')
+    shutil.copytree(HERE + '/static/cc', OUT + '/cc')   # the C compiler; cc/build.sh makes it
     fonts(P.values())
     for f in ('cover-c.png', 'cover-python.png'): shutil.copy(f'{REPO}/assets/{f}', OUT + '/img')
     for f in ('09.svg', '09-dark.svg'): shutil.copy(f'{REPO}/assets/c/{f}', OUT + '/img')

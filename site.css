@@ -66,7 +66,8 @@ kbd{font:500 13px/1.5 var(--mono);border:1px solid var(--line);padding:0 6px;col
 .side li a i{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .side li a:hover{text-decoration:underline}
 .side li a[aria-current]{background:var(--paper);color:var(--ink);font-weight:700}
-.side svg.ok{width:20px;height:20px;overflow:visible}
+.side svg.ok,.ex svg.ok{width:20px;height:20px;overflow:visible}
+.ex svg.ok{margin-left:.35em;vertical-align:-.18em}
 .side .books{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
 .shade{display:none}
 
@@ -105,6 +106,7 @@ code{font-family:var(--mono);font-size:.9em;font-weight:500;background:var(--cod
 .code .bar button{border:0;background:none;color:var(--soft);padding:5px 4px;white-space:nowrap}
 .code .bar button:hover{color:var(--dye);text-decoration:underline;text-underline-offset:.22em}
 .code .bar .go{color:var(--dye);font-weight:700}
+.code .bar .go.main{background:var(--dye);color:var(--paper);padding:5px 16px}.code .bar .go.main:hover{color:var(--paper)}
 .code .ed{overflow-x:auto;scrollbar-width:thin}
 .code .ed>div{position:relative;width:max-content;min-width:100%}
 .code .ed pre{overflow:visible}
@@ -119,7 +121,25 @@ code{font-family:var(--mono);font-size:.9em;font-weight:500;background:var(--cod
 .ran .i{color:var(--dye)}.ran .v{color:var(--soft)}.ran .e{color:var(--red)}
 .ran p{margin:10px 0 0;font-size:15.5px;line-height:1.75}
 .ran .tip{color:var(--soft);font-size:14.5px}
-.ran pre[hidden]+div p:first-child{margin-top:0}
+.ran>:first-child,.ran>div:first-child>:first-child,.ran pre[hidden]+div>:first-child{margin-top:0}
+.ran .said{font-size:14px;line-height:1.6;margin-top:10px}
+.ran .at{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:.28em}
+.ran .at:hover{color:var(--dye)}
+.ran:empty{border:0;padding:0}.ran a,.found a{white-space:nowrap}
+.code .pen{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.code .keys{display:none}
+.own{margin:-.35em 0 1.15em}.own .quiet{padding-left:0}
+.tabs{display:flex;gap:6px}
+.tabs button{border:1px solid var(--line);border-bottom:0;background:none;color:var(--soft);padding:7px 20px 6px;font-size:16px}
+.tabs button[aria-selected=true]{background:var(--code);color:var(--ink);font-weight:700;margin-bottom:-1px;padding-bottom:7px;position:relative;z-index:1}
+.pad .code{border-color:var(--line)}
+.mine .ed>div{min-height:8.5em}.pad .ed>div{min-height:17em}
+.cmp{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:10px}
+.cmp>div{max-width:100%}
+.cmp b{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.right{display:flex;align-items:center;gap:16px}
+.right svg{width:52px;height:46px;flex:none;overflow:visible}
+.right p{margin:0}
 .ran code{display:inline;font-size:14.5px;white-space:pre-wrap;color:var(--ink)}
 
 .table{overflow-x:auto;margin:0 0 1.3em;scrollbar-width:thin}
@@ -279,5 +299,11 @@ button.cell:focus-visible{z-index:2;position:relative}
   .foot{padding:22px 18px 34px}
   .seek{padding:0}.seek>div{width:100%;max-height:none;height:100%;border:0}
 }
+@media (pointer:coarse){   /* on a phone: signs that are hard to find on the keyboard */
+  .code .keys{display:flex;overflow-x:auto;scrollbar-width:none;border:solid var(--hair);border-width:1px 0;margin:-1px 0 10px}
+  .code .keys button{flex:none;min-width:40px;border:0;border-right:1px solid var(--hair);background:none;color:var(--ink);font:500 16px/1 var(--mono);padding:11px 8px}
+  .code .keys button:first-child{font-family:var(--sans);font-size:14.5px;padding:11px 12px}
+}
+@supports (-webkit-touch-callout:none){.code .ed code,.code .ed textarea,.stdin textarea,.bug textarea{font-size:16px}}   /* iPhones zoom in on anything smaller */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.side,.top,.toc,.toc-m,.pager,.finish,.fix,.bar,.foot{display:none!important}.book,.book main{display:block}body{font-size:11pt}}
+@media print{.side,.top,.toc,.toc-m,.pager,.finish,.fix,.bar,.foot,.own,.stdin,.code .keys{display:none!important}.book,.book main{display:block}body{font-size:11pt}}

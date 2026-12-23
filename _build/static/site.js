@@ -41,7 +41,7 @@ function sheet(host, key, opt = {}) {
   const btn = (c, i, name) => el('button', { type: 'button', class: 'cell', tabindex: i === 0 ? 0 : -1, 'aria-label': `${name}，${c === ' ' ? '空格' : c}`, onclick: () => pick(name[0] === '结' ? 'res' : i) }, c === ' ' ? blank : c);
   const cells = [...f.bad].map((c, i) => btn(c, i, `第 ${i + 1} 格`)), resB = f.res && [...f.res[0]].map((c, i) => btn(c, i + 1, '结果')), all = [...cells, ...(resB || [])];
   const span = (t, red = []) => [...t].map((c, i) => el('span', { class: 'cell' + (red.includes(i) ? ' red' : '') }, blank));
-  const fine = span(f.good, f.red), resG = f.res && span(f.res[1]), box = (k, a = {}, t = '') => { let i = 0; const w = (t.match(/\S*\s+|\S+/g) || []).flatMap(x => x.trim().length > 11 ? x.split(/(?<=\()/) : [x]); return el('div', { class: 'cells', ...a }, ...(w.length ? w.map(x => el('span', { class: 'w' }, ...k.slice(i, i += x.length))) : k)); }, res = k => f.res && el('div', { class: 'res' }, el('span', { class: 'eq' }, '得'), box(k));
+  const fine = span(f.good, f.red), resG = f.res && span(f.res[1]), box = (k, a = {}, t = '') => { let i = 0; const w = (t.match(/\S*\s+|\S+/g) || []).flatMap(x => x.trim().length > 11 ? x.match(/[^(]*\(|[^(]+$/g) : [x]); return el('div', { class: 'cells', ...a }, ...(w.length ? w.map(x => el('span', { class: 'w' }, ...k.slice(i, i += x.length))) : k)); }, res = k => f.res && el('div', { class: 'res' }, el('span', { class: 'eq' }, '得'), box(k));
   const lab = el('span', { class: 'lab' }, f.lab), note = el('span', { class: 'hand' }), ink = sv('svg', { class: 'ink', 'aria-hidden': 'true' }), say = el('p', { class: 'say', 'aria-live': 'polite' });
   const top = el('div', { class: 'row' }, el('span', { class: 'lab' }, '代码'), box(cells, { role: 'group', 'aria-label': '代码，一格一个字符，用左右方向键移动' }, f.bad), res(resB)), under = el('div', { class: 'row', 'aria-hidden': 'true' }, lab, box(fine, {}, f.good), res(resG));
   const paper = el('div', { class: 'sheet', style: `--n:${n}` }, top, el('p', { class: 'note' }, note), under, ink);
@@ -84,18 +84,25 @@ $$('[data-fix]').forEach(h => sheet(h, h.dataset.fix, { here: true }));
   again.addEventListener('click', () => { for (const k in got) delete got[k]; store.set('fix', got); fill(); scrollTo(0, 0); }); fill(); } }
 
 /* ---------------------------------------------------------------- copy, and copy as a whole program */
-const whole = (t, inc) => inc.split(' ').map(h => `#include <${h}>`).join('\n') + '\n\nint main(void) {\n' + t.split('\n').map(l => l ? '    ' + l : l).join('\n') + '\n    return 0;\n}\n';
-window.CPT.whole = whole;
+const HEADERS = { 'stdlib.h': /\b(?:abs|malloc|calloc|realloc|free|rand|srand|qsort|atoi|atof|exit|system)\s*\(/, 'string.h': /\b(?:str(?:len|n?cpy|n?cmp|n?cat|r?chr|str|tok)|mem(?:set|cpy|cmp|move))\s*\(/, 'math.h': /\b(?:pow|round|fabs|sqrt|cbrt|floor|ceil|trunc|a?sin|a?cos|a?tan|atan2|log|log2|log10|exp|fmod|hypot)\s*\(/, 'time.h': /\b(?:time|clock)\s*\(/, 'ctype.h': /\b(?:is(?:digit|alpha|alnum|upper|lower|space|punct)|to(?:upper|lower))\s*\(/, 'stdbool.h': /\b(?:bool|true|false)\b/ };
+const INCLUDE = /^[ \t]*#\s*include\b.*$/gm;
+/* a fragment as a whole program; with keep, every line of it stays on its own line */
+function whole(t, inc, keep) {
+  const own = (t.match(INCLUDE) || []).map(l => l.trim()), code = t.replace(/\/\/.*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\n])*"/g, ' '), need = [...new Set([...(inc || 'stdio.h').split(' '), ...Object.keys(HEADERS).filter(h => HEADERS[h].test(code))])].map(h => `#include <${h}>`);
+  const body = own.length ? keep ? t.replace(INCLUDE, '') : t.split('\n').filter(l => !l.match(INCLUDE)).join('\n') : t;
+  return [...new Set([...need, ...own])].join('\n') + '\n\nint main(void) {\n' + body.split('\n').map(l => l ? '    ' + l : l).join('\n') + '\n    return 0;\n}\n';
+}
 async function copy(t, b) {
   try { await navigator.clipboard.writeText(t); } catch { const a = el('textarea', { style: 'position:fixed;opacity:0' }); a.value = t; D.body.append(a); a.select(); try { D.execCommand('copy'); } catch { /* nothing more to try */ } a.remove(); }
   const old = b.dataset.name ||= b.textContent; b.textContent = '已复制'; clearTimeout(b.wait); b.wait = setTimeout(() => b.textContent = old, 1600);
 }
-$$('.code:not(.out)').forEach(c => { const code = $('code', c), t = () => code.textContent.replace(/\u00a0/g, ' '), bar = el('div', { class: 'bar' });
+function tools(c) { const code = $('code', c), t = () => code.textContent.replace(/\u00a0/g, ' '), bar = el('div', { class: 'bar' });
   if (c.dataset.kind === 'frag') bar.append(el('button', { type: 'button', title: '补上 #include 和 main，粘贴后就能编译', onclick: e => copy(whole(t(), c.dataset.inc), e.currentTarget) }, '复制成完整程序'));
-  bar.append(el('button', { type: 'button', onclick: e => copy(t(), e.currentTarget) }, '复制')); c.append(bar); });
+  bar.append(el('button', { type: 'button', onclick: e => copy(t(), e.currentTarget) }, '复制')); c.append(bar); }
+$$('.code:not(.out)').forEach(tools);
 /* the buttons sit in the top right corner, or under the code when the first line reaches that far */
 const wide = t => [...t.split('\n')[0]].reduce((n, c) => n + (c > '\u2e7f' ? 15 : 9), 0), place = () => $$('.code .bar').map(b => { const c = b.parentNode; return [c, c.clientWidth, wide($('code', c).textContent) + [...b.children].reduce((n, x) => n + x.offsetWidth + 10, 44)]; }).forEach(([c, w, need]) => { if (w) c.classList.toggle('low', need > w); });
-window.CPT.place = place; place(); $$('details').forEach(d => d.addEventListener('toggle', place, { once: true })); { let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; place(); } }); }
+place(); $$('details').forEach(d => d.addEventListener('toggle', place, { once: true })); { let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; place(); } }); }
 
 /* ---------------------------------------------------------------- paste an error */
 const RULES = BUGS.map(([l, p, why, links]) => ({ l, re: new RegExp(p, l === 'c' && /segment|floating|stack/.test(p) ? 'i' : ''), why, links }));
@@ -112,10 +119,9 @@ function diagnose(text) {
   if (hits.length > 1) hits = hits.filter(h => !/returned 1 exit|返回 1|LNK1(?:120|169)/.test(h.raw));   // says only that something above went wrong
   return py ? hits.slice(-1) : [...hits.filter(h => h.hard), ...hits.filter(h => !h.hard)];
 }
-const where = r => [/^\d/.test(r.links[0][1]) ? '去看 ' : '去看', ...r.links.flatMap(([u, n], i) => [i ? '、' : '', el('a', { href: ROOT + u }, n)]), '。'];
-window.CPT.diagnose = diagnose; window.CPT.where = where;
+const where = r => !r.links.length ? [] : [/^\d/.test(r.links[0][1]) ? '去看 ' : '去看', ...r.links.flatMap(([u, n], i) => [i ? '、' : '', el('a', { href: ROOT + u }, n)]), '。'];
 $$('.bug').forEach(box => { const t = $('textarea', box), out = $('.found', box);
-  const card = h => { const p = el('p'); p.append(el('b', {}, h.where ? h.where + '：' : '')); const s = el('span'); s.innerHTML = h.r.why; p.append(s, '。'); return el('div', { class: 'hit' }, el('p', { class: 'raw' }, h.raw), p, el('p', {}, ...where(h.r))); };
+  const card = h => { const p = el('p'); p.append(el('b', {}, h.where ? h.where + '：' : '')); const s = el('span'); s.innerHTML = h.r.why; p.append(s, '。'); return el('div', { class: 'hit' }, el('p', { class: 'raw' }, h.raw), p, h.r.links.length ? el('p', {}, ...where(h.r)) : ''); };
   const show = () => { const v = t.value.trim(); if (!v) return out.replaceChildren(); const h = diagnose(v);
     if (!h.length) return out.replaceChildren(el('p', {}, '没有对上常见的报错。把报错的那一整行都粘进来试试；还不行，就先看报错写的那一行，再看它的上一行。'));
     out.replaceChildren(h.length > 1 ? el('p', {}, el('b', {}, '先改这一条。'), '改完重新编译，后面的往往会跟着消失。') : '', card(h[0]), h.length > 1 ? el('details', {}, el('summary', {}, `后面还有 ${h.length - 1} 条`), ...h.slice(1, 12).map(card)) : ''); };
@@ -128,7 +134,6 @@ function lookFor(q) {
   const W = q.toLowerCase().split(/\s+/).filter(Boolean); if (!W.length) return [];
   return window.CPT_INDEX.map(([u, book, t, x], i) => { const a = (book + ' ' + t).toLowerCase(), b = x.toLowerCase(); let s = 0; for (const w of W) { const p = a.indexOf(w, book.length), k = b.indexOf(w); if (p < 0 && k < 0 && !a.includes(w)) return null; s += p >= 0 ? 60 - Math.min(20, p - book.length) : k >= 0 ? 12 - Math.min(8, k / 80) + Math.min(6, b.split(w).length) : 0; } return { u, book, t, x, s: s - i / 50 + (/^第 \d+ 章/.test(t) ? 8 : /^附录/.test(t) ? -30 : 0) }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 40);
 }
-window.CPT.lookFor = lookFor;
 const lit = (t, W) => { const o = [], low = t.toLowerCase(); let i = 0; while (i < t.length) { let b = -1, w = ''; for (const k of W) { const p = low.indexOf(k, i); if (p >= 0 && (b < 0 || p < b)) { b = p; w = k; } } if (b < 0) { o.push(t.slice(i)); break; } o.push(t.slice(i, b), el('mark', {}, t.slice(b, b + w.length))); i = b + w.length; } return o; };
 function openSeek() {
   if (!seek) { let R = [], at = 0; const input = el('input', { type: 'search', placeholder: '搜知识点、函数名、符号，比如 scanf 或 %d', 'aria-label': '搜索', role: 'combobox', 'aria-expanded': 'true', 'aria-controls': 'seek-list', autocomplete: 'off', spellcheck: 'false' }), list = el('ul', { id: 'seek-list', role: 'listbox', 'aria-label': '搜索结果' }), tip = el('p', { 'aria-live': 'polite' }, '');
@@ -157,4 +162,5 @@ const ticks = () => { $$('a[data-ch]').forEach(a => { $('svg.ok', a)?.remove(); 
   addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(look); } }, { passive: true }); look(); } }
 { const b = $('.back'), l = store.get('last', null); if (b && l && /^[\w/.-]+#[\w-]+$/.test(l.u)) { b.hidden = false; b.append('接着上次读：', el('a', { href: l.u }, l.t)); } }
 { const c = $('.side a[aria-current=page]'); if (c) { const s = c.closest('.side'); s.scrollTop = c.offsetTop - s.clientHeight / 2; } }
+Object.assign(window.CPT, { el, store, ink: { sv, pen, ring, tick, draw, okMark }, whole, tools, place, diagnose, where, lookFor });   // for run.js
 })();

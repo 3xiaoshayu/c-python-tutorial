@@ -11,11 +11,11 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<link rel="stylesheet" href="../site.css?55a413a0">
+<link rel="stylesheet" href="../site.css?afd27aa5">
 </head>
 <body class="book" data-page="python/index.html">
 <a class="skip" href="#main">跳到正文</a>
-<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>Python</b><span>基础速查手册</span></a><nav aria-label="目录"><h2>基础</h2><ol><li><a href="#p1"><i>1</i><span>输出 print()</span></a></li><li><a href="#p2"><i>2</i><span>输入 input()</span></a></li><li><a href="#p3"><i>3</i><span>变量与赋值</span></a></li><li><a href="#p4"><i>4</i><span>数据类型与转换</span></a></li><li><a href="#p5"><i>5</i><span>运算符</span></a></li><li><a href="#p6"><i>6</i><span>字符串</span></a></li><li><a href="#p7"><i>7</i><span>f-string 格式化</span></a></li></ol><h2>流程控制</h2><ol><li><a href="#p8"><i>8</i><span>条件判断 if / elif / else</span></a></li><li><a href="#p9"><i>9</i><span>for 循环和 range</span></a></li><li><a href="#p10"><i>10</i><span>while 循环</span></a></li><li><a href="#p11"><i>11</i><span>嵌套循环</span></a></li></ol><h2>数据和函数</h2><ol><li><a href="#p12"><i>12</i><span>列表 list</span></a></li><li><a href="#p13"><i>13</i><span>元组 tuple</span></a></li><li><a href="#p14"><i>14</i><span>三种序列对比：列表、元组、字符串</span></a></li><li><a href="#p15"><i>15</i><span>字典 dict</span></a></li><li><a href="#p16"><i>16</i><span>函数</span></a></li><li><a href="#p17"><i>17</i><span>返回多个值</span></a></li></ol><h2>工具</h2><ol><li><a href="#p18"><i>18</i><span>random 模块</span></a></li><li><a href="#p19"><i>19</i><span>math 模块</span></a></li><li><a href="#p20"><i>20</i><span>累加、累乘、计数</span></a></li><li><a href="#p21"><i>21</i><span>min / max、break、for-else</span></a></li></ol><h2>附录</h2><ul><li><a href="#pa" class=plain><span>附录 A　常用写法汇总</span></a></li><li><a href="#pb" class=plain><span>附录 B　输出格式检查</span></a></li><li><a href="#pc" class=plain><span>附录 C　报错对照表</span></a></li><li><a href="#pd" class=plain><span>附录 D　自测 12 题</span></a></li><li><a href="#pe" class=plain><span>附录 E　学习顺序建议</span></a></li></ul></nav><p class="books"><a href="../c/00-getting-started.html">C 语言教程</a>，<a href="../pdf/python-handbook.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1>Python 基础速查手册</h1>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>Python</b><span>基础速查手册</span></a><nav aria-label="目录"><h2>基础</h2><ol><li><a href="#p1"><i>1</i><span>输出 print()</span></a></li><li><a href="#p2"><i>2</i><span>输入 input()</span></a></li><li><a href="#p3"><i>3</i><span>变量与赋值</span></a></li><li><a href="#p4"><i>4</i><span>数据类型与转换</span></a></li><li><a href="#p5"><i>5</i><span>运算符</span></a></li><li><a href="#p6"><i>6</i><span>字符串</span></a></li><li><a href="#p7"><i>7</i><span>f-string 格式化</span></a></li></ol><h2>流程控制</h2><ol><li><a href="#p8"><i>8</i><span>条件判断 if / elif / else</span></a></li><li><a href="#p9"><i>9</i><span>for 循环和 range</span></a></li><li><a href="#p10"><i>10</i><span>while 循环</span></a></li><li><a href="#p11"><i>11</i><span>嵌套循环</span></a></li></ol><h2>数据和函数</h2><ol><li><a href="#p12"><i>12</i><span>列表 list</span></a></li><li><a href="#p13"><i>13</i><span>元组 tuple</span></a></li><li><a href="#p14"><i>14</i><span>三种序列对比：列表、元组、字符串</span></a></li><li><a href="#p15"><i>15</i><span>字典 dict</span></a></li><li><a href="#p16"><i>16</i><span>函数</span></a></li><li><a href="#p17"><i>17</i><span>返回多个值</span></a></li></ol><h2>工具</h2><ol><li><a href="#p18"><i>18</i><span>random 模块</span></a></li><li><a href="#p19"><i>19</i><span>math 模块</span></a></li><li><a href="#p20"><i>20</i><span>累加、累乘、计数</span></a></li><li><a href="#p21"><i>21</i><span>min / max、break、for-else</span></a></li></ol><h2>附录</h2><ul><li><a href="#pa" class=plain><span>附录 A　常用写法汇总</span></a></li><li><a href="#pb" class=plain><span>附录 B　输出格式检查</span></a></li><li><a href="#pc" class=plain><span>附录 C　报错对照表</span></a></li><li><a href="#pd" class=plain><span>附录 D　自测 12 题</span></a></li><li><a href="#pe" class=plain><span>附录 E　学习顺序建议</span></a></li></ul></nav><p class="books"><a href="../c/00-getting-started.html">C 语言教程</a>，<a href="../pdf/python-handbook.pdf">下载 PDF</a></p><div class="more"><a href="../index.html#try">写代码</a><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../index.html#try">写代码</a><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1>Python 基础速查手册</h1>
 <p>一份可以从头读、也可以随手查的 Python 基础语法手册。适合学过一遍、想理清重点的人，也适合写代码时忘了写法来查。看不懂报错，查<a href="#pc">附录 C</a>；学完想检验一下，做<a href="#pd">附录 D</a> 的 12 道题。</p>
 <p>每个知识点按同一个顺序写：<strong>是什么 → 写法 → 常见用法 → 易错 → 什么时候用</strong>。代码注释里的结果都实际运行过。</p>
 <p class="lead"><strong class="tag">怎么运行这些代码</strong>：到 <a href="https://www.python.org/">python.org</a> 下载安装 Python 3，打开自带的 IDLE，新建文件，粘贴代码，保存成 <code class="n">.py</code> 结尾，按 F5 运行。习惯命令行的，写 <code class="m">python 文件名.py</code>（macOS、Linux 上写 <code class="n">python3</code>）。</p>
@@ -796,22 +796,22 @@ TypeError: can only concatenate str (not &quot;int&quot;) to str">Python 报错<
 <p>没有报错、但结果不对，就在中间加几句 <code class="n">print</code>，把变量的值打印出来，看从哪一步开始和自己算的不一样。</p>
 <h2 id="pd" data-t="附录 D 自测 12 题"><span class="no">附录 D</span> 自测 12 题<a class="to" href="#pd" aria-label="本节链接">#</a></h2>
 <p>先自己写，再点开答案。答案不止一种，结果对就行。</p>
-<p><strong>1.</strong> 一行输入两个整数，用一条 <code class="n">print</code> 输出它们的和、差、积，中间用 <code class="n">|</code> 隔开。输入 <code class="n">3 5</code>，输出 <code class="n">8 | -2 | 15</code>。</p>
-<details>
+<p class="ex"><strong>1.</strong> 一行输入两个整数，用一条 <code class="n">print</code> 输出它们的和、差、积，中间用 <code class="n">|</code> 隔开。输入 <code class="n">3 5</code>，输出 <code class="n">8 | -2 | 15</code>。</p>
+<div class="own" data-key="py-1" data-lang="python" data-tests='[["3 5","8 | -2 | 15"],["10 4","14 | 6 | 40"],["0 0","0 | 0 | 0"],["-2 7","5 | -9 | -14"]]'></div><details>
 <summary>参考答案</summary>
 <div class="code python" data-in="3 5" data-kind="py"><pre><code>a, b = map(int, input().split())
 print(a + b, a - b, a * b, sep=<i class="s">" | "</i>)</code></pre></div>
 <p><code class="n">print</code> 里可以直接写算式，<code class="n">sep</code> 指定隔开它们的符号（<a href="#p1">1</a>、<a href="#p2">2</a> 节）。</p>
 </details>
-<p><strong>2.</strong> 输入总分钟数，换算成几小时几分钟。输入 <code class="n">135</code>，输出 <code class="m">2 小时 15 分钟</code>。</p>
-<details>
+<p class="ex"><strong>2.</strong> 输入总分钟数，换算成几小时几分钟。输入 <code class="n">135</code>，输出 <code class="m">2 小时 15 分钟</code>。</p>
+<div class="own" data-key="py-2" data-lang="python" data-tests='[["135","2 小时 15 分钟"],["60","1 小时 0 分钟"],["59","0 小时 59 分钟"],["0","0 小时 0 分钟"],["1439","23 小时 59 分钟"]]'></div><details>
 <summary>参考答案</summary>
 <div class="code python" data-in="135" data-kind="py"><pre><code>m = int(input())
 print(<i class="s">f"{</i>m // <i class="n">60</i><i class="s">} 小时 {</i>m % <i class="n">60</i><i class="s">} 分钟"</i>)</code></pre></div>
 <p><code class="n">//</code> 得到整小时，<code class="n">%</code> 得到剩下的分钟（<a href="#p5">5</a>、<a href="#p7">7</a> 节）。</p>
 </details>
-<p><strong>3.</strong> 门票每张 40 元：6 岁以下免费，60 岁及以上半价。输入年龄，输出票价（整数）。输入 <code class="n">5</code>、<code class="n">30</code>、<code class="n">65</code>，分别输出 <code class="n">0</code>、<code class="n">40</code>、<code class="n">20</code>。</p>
-<details>
+<p class="ex"><strong>3.</strong> 门票每张 40 元：6 岁以下免费，60 岁及以上半价。输入年龄，输出票价（整数）。输入 <code class="n">5</code>、<code class="n">30</code>、<code class="n">65</code>，分别输出 <code class="n">0</code>、<code class="n">40</code>、<code class="n">20</code>。</p>
+<div class="own" data-key="py-3" data-lang="python" data-tests='[["5","0"],["30","40"],["65","20"],["6","40"],["59","40"],["60","20"]]'></div><details>
 <summary>参考答案</summary>
 <div class="code python" data-in="5" data-kind="py"><pre><code>age = int(input())
 <i class="k">if</i> age &lt; <i class="n">6</i>:
@@ -823,8 +823,8 @@ print(<i class="s">f"{</i>m // <i class="n">60</i><i class="s">} 小时 {</i>m %
 print(price)</code></pre></div>
 <p>半价写成 <code class="n">40 / 2</code> 会输出 <code class="n">20.0</code>，因为 <code class="n">/</code> 的结果一定是小数（<a href="#p5">5</a>、<a href="#p8">8</a> 节）。</p>
 </details>
-<p><strong>4.</strong> 下面的代码有三处错误，找出来并改对：</p>
-<div class="code python" data-in="20" data-kind="py"><pre><code>age = input(<i class="s">"年龄："</i>)
+<p class="ex"><strong>4.</strong> 下面的代码有三处错误，找出来并改对：</p>
+<div class="code python" data-in="20" data-key="py-4" data-kind="py" data-tests='[["18","年龄：成年"],["17","年龄：未成年"],["60","年龄：成年"]]'><pre><code>age = input(<i class="s">"年龄："</i>)
 <i class="k">if</i> age &gt;= <i class="n">18</i>
     print(<i class="s">"成年"</i>)
 <i class="k">else</i>:
@@ -838,8 +838,8 @@ print(<i class="s">"未成年"</i>)</code></pre></div>
     print(<i class="s">"未成年"</i>)</code></pre></div>
 <p>① <code class="n">input()</code> 得到字符串，要先转成整数才能和 18 比大小；② <code class="n">if</code> 那一行末尾漏了冒号；③ <code class="n">else</code> 下面的 <code class="n">print</code> 没有缩进（<a href="#p2">2</a>、<a href="#p8">8</a> 节）。Python 一次只报一处错，改好一处再运行，才会看到下一处。</p>
 </details>
-<p><strong>5.</strong> 1～100 里，能被 3 整除、但不能被 5 整除的数有多少个？</p>
-<details>
+<p class="ex"><strong>5.</strong> 1～100 里，能被 3 整除、但不能被 5 整除的数有多少个？</p>
+<div class="own" data-key="py-5" data-lang="python" data-tests='[["","27"]]'></div><details>
 <summary>参考答案</summary>
 <div class="code python" data-kind="py"><pre><code>count = <i class="n">0</i>
 <i class="k">for</i> i <i class="k">in</i> range(<i class="n">1</i>, <i class="n">101</i>):
@@ -848,8 +848,8 @@ print(<i class="s">"未成年"</i>)</code></pre></div>
 print(count)</code></pre></div>
 <p>输出 <code class="n">27</code>。要包含 100，<code class="n">range</code> 的终点就得写 101（<a href="#p9">9</a>、<a href="#p20">20</a> 节）。</p>
 </details>
-<p><strong>6.</strong> 第 1 天存 1 元，以后每天都比前一天多存 1 元。第几天的时候，总数会超过 1000 元？</p>
-<details>
+<p class="ex"><strong>6.</strong> 第 1 天存 1 元，以后每天都比前一天多存 1 元。第几天的时候，总数会超过 1000 元？</p>
+<div class="own" data-key="py-6" data-lang="python" data-tests='[["","45"]]'></div><details>
 <summary>参考答案</summary>
 <div class="code python" data-kind="py"><pre><code>day = <i class="n">0</i>
 total = <i class="n">0</i>
@@ -859,8 +859,8 @@ total = <i class="n">0</i>
 print(day)</code></pre></div>
 <p>输出 <code class="n">45</code>。不知道要循环几次，只知道什么时候停，用 <code class="n">while</code>。条件写的是“继续存”的条件（<a href="#p10">10</a> 节）。</p>
 </details>
-<p><strong>7.</strong> 输入一个单词，把它倒过来输出。输入 <code class="n">hello</code>，输出 <code class="n">olleh</code>。</p>
-<details>
+<p class="ex"><strong>7.</strong> 输入一个单词，把它倒过来输出。输入 <code class="n">hello</code>，输出 <code class="n">olleh</code>。</p>
+<div class="own" data-key="py-7" data-lang="python" data-tests='[["hello","olleh"],["a","a"],["Python","nohtyP"]]'></div><details>
 <summary>参考答案</summary>
 <div class="code python" data-in="hello" data-kind="py"><pre><code>s = input()
 result = <i class="s">""</i>
@@ -869,8 +869,8 @@ result = <i class="s">""</i>
 print(result)</code></pre></div>
 <p>每次把新取到的字符放到最前面，取完就倒过来了（<a href="#p6">6</a>、<a href="#p9">9</a> 节）。切片还可以写第三个数，表示步长，<code class="n">s[::-1]</code> 一句就能倒过来。</p>
 </details>
-<p><strong>8.</strong> 把列表 <code class="m">[3, -1, 4, -5]</code> 里的负数都改成 0，输出 <code class="n">[3, 0, 4, 0]</code>。</p>
-<details>
+<p class="ex"><strong>8.</strong> 把列表 <code class="m">[3, -1, 4, -5]</code> 里的负数都改成 0，输出 <code class="n">[3, 0, 4, 0]</code>。</p>
+<div class="own" data-key="py-8" data-lang="python" data-tests='[["","[3, 0, 4, 0]"]]'></div><details>
 <summary>参考答案</summary>
 <div class="code python" data-kind="py"><pre><code>lst = [<i class="n">3</i>, -<i class="n">1</i>, <i class="n">4</i>, -<i class="n">5</i>]
 <i class="k">for</i> i <i class="k">in</i> range(len(lst)):
@@ -879,16 +879,16 @@ print(result)</code></pre></div>
 print(lst)</code></pre></div>
 <p>要修改列表，得用编号 <code class="n">lst[i]</code>。写成 <code class="n">for x in lst</code> 再给 x 赋值，改的只是取出来的 x，列表不变（<a href="#p9">9</a>、<a href="#p12">12</a> 节）。</p>
 </details>
-<p><strong>9.</strong> 一行输入几个评委的打分（整数，至少 3 个），去掉一个最高分和一个最低分，输出剩下的平均分，保留 1 位小数。输入 <code class="n">9 8 10 7 8</code>，输出 <code class="n">8.3</code>。</p>
-<details>
+<p class="ex"><strong>9.</strong> 一行输入几个评委的打分（整数，至少 3 个），去掉一个最高分和一个最低分，输出剩下的平均分，保留 1 位小数。输入 <code class="n">9 8 10 7 8</code>，输出 <code class="n">8.3</code>。</p>
+<div class="own" data-key="py-9" data-lang="python" data-tests='[["9 8 10 7 8","8.3"],["1 2 3","2.0"],["5 5 5 5","5.0"],["10 0 10 0 9 9","7.0"]]'></div><details>
 <summary>参考答案</summary>
 <div class="code python" data-in="9 8 10 7 8" data-kind="py"><pre><code>nums = list(map(int, input().split()))
 total = sum(nums) - max(nums) - min(nums)
 print(<i class="s">f"{</i>total / (len(nums) - <i class="n">2</i>)<i class="s">:.1f}"</i>)</code></pre></div>
 <p>不用真的把那两个数删掉，从总和里减去就行，个数也要减 2（<a href="#p12">12</a>、<a href="#p21">21</a> 节）。</p>
 </details>
-<p><strong>10.</strong> 写函数 <code class="m">count_vowels(s)</code>，返回英文单词 s 里有几个元音字母（a、e、i、o、u）。输入 <code class="n">banana</code>，输出 <code class="n">3</code>。</p>
-<details>
+<p class="ex"><strong>10.</strong> 写函数 <code class="m">count_vowels(s)</code>，返回英文单词 s 里有几个元音字母（a、e、i、o、u）。输入 <code class="n">banana</code>，输出 <code class="n">3</code>。</p>
+<div class="own" data-key="py-10" data-lang="python" data-tests='[["banana","3"],["rhythm","0"],["education","5"],["aeiou","5"]]'></div><details>
 <summary>参考答案</summary>
 <div class="code python" data-in="banana" data-kind="py"><pre><code><i class="k">def</i> count_vowels(s):
     count = <i class="n">0</i>
@@ -900,8 +900,8 @@ print(<i class="s">f"{</i>total / (len(nums) - <i class="n">2</i>)<i class="s">:
 print(count_vowels(input()))</code></pre></div>
 <p><code class="m">ch in "aeiou"</code> 比连写五个 <code class="n">==</code> 简单。结果用 <code class="n">return</code> 交回，由外面的 <code class="n">print</code> 输出（<a href="#p6">6</a>、<a href="#p16">16</a> 节）。</p>
 </details>
-<p><strong>11.</strong> 模拟掷两个骰子 10000 次，算出“点数之和是 7”占多少。</p>
-<details>
+<p class="ex"><strong>11.</strong> 模拟掷两个骰子 10000 次，算出“点数之和是 7”占多少。</p>
+<div class="own" data-key="py-11" data-lang="python" data-tests="[]"></div><details>
 <summary>参考答案</summary>
 <div class="code python" data-kind="py"><pre><code><i class="k">import</i> random
 
@@ -912,8 +912,8 @@ count = <i class="n">0</i>
 print(count / <i class="n">10000</i>)</code></pre></div>
 <p>每次运行的结果不一样，但都在 0.167 左右：两个骰子有 36 种组合，和是 7 的有 6 种，6 ÷ 36 ≈ 0.167（<a href="#p18">18</a> 节）。</p>
 </details>
-<p><strong>12.</strong> 一行输入若干个单词，按第一次出现的顺序，输出每个单词出现了几次。输入 <code class="n">a b a c b a</code>，输出三行：<code class="n">a 3</code>、<code class="n">b 2</code>、<code class="n">c 1</code>。</p>
-<details>
+<p class="ex"><strong>12.</strong> 一行输入若干个单词，按第一次出现的顺序，输出每个单词出现了几次。输入 <code class="n">a b a c b a</code>，输出三行：<code class="n">a 3</code>、<code class="n">b 2</code>、<code class="n">c 1</code>。</p>
+<div class="own" data-key="py-12" data-lang="python" data-tests='[["a b a c b a","a 3\nb 2\nc 1"],["hi","hi 1"],["red blue red blue red","red 3\nblue 2"]]'></div><details>
 <summary>参考答案</summary>
 <div class="code python" data-in="a b a c b a" data-kind="py"><pre><code>count = {}
 <i class="k">for</i> word <i class="k">in</i> input().split():
@@ -930,8 +930,8 @@ print(count / <i class="n">10000</i>)</code></pre></div>
 <li><strong>最后补</strong>：while（<a href="#p10">10</a>）、嵌套循环（<a href="#p11">11</a>）、元组和序列对比（<a href="#p13">13</a>、<a href="#p14">14</a>）、random 和 math（<a href="#p18">18</a>、<a href="#p19">19</a>）、break 和 for-else（<a href="#p21">21</a>）。用到时照着写法改就行。</li>
 </ol>
 </article></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，在 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues/new?template=error.yml&amp;where=Python%20%E5%9F%BA%E7%A1%80%E9%80%9F%E6%9F%A5%E6%89%8B%E5%86%8C">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
-<script src="../data.js?55a413a0"></script>
-<script src="../site.js?55a413a0"></script>
-<script src="../run.js?55a413a0"></script>
+<script src="../data.js?afd27aa5"></script>
+<script src="../site.js?afd27aa5"></script>
+<script src="../run.js?afd27aa5"></script>
 </body>
 </html>

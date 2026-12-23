@@ -6,7 +6,7 @@ from pygments.token import Token as T
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KINDS = json.load(open(HERE + '/code_kinds.json'))     # which C fragments compile once #include and main are added
-INPUTS = json.load(open(HERE + '/py_inputs.json'))     # sample input for the Python examples that read some
+INPUTS = {**json.load(open(HERE + '/py_inputs.json')), **json.load(open(HERE + '/c_inputs.json'))}     # sample input for the examples that read some
 PARTS = [('第一部分', '基础', range(1, 10)), ('第二部分', '进阶', range(10, 16)), ('第三部分', '指针和结构体', range(16, 21))]
 
 
@@ -91,9 +91,8 @@ class Page:
             k = KINDS.get(t) or dict(kind='full' if re.search(r'\bint main\b', t) and '#include' in t else 'none', inc=[])
             f['data-kind'] = k['kind']
             if k['kind'] == 'frag': f['data-inc'] = ' '.join(k['inc'])
-        elif lang == 'python':
-            f['data-kind'] = 'py'
-            if t in INPUTS: f['data-in'] = INPUTS[t]
+        elif lang == 'python': f['data-kind'] = 'py'
+        if t in INPUTS: f['data-in'] = INPUTS[t]
         f.append(frag(f'<pre><code>{paint(t, lang)}</code></pre>').pre.extract()); pre.replace_with(f)   # parsed inside <pre> so that spaces survive
         n = t.count('\n') + 1
         if n > 16: f['class'].append('long')

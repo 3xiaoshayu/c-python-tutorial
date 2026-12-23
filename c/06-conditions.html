@@ -11,11 +11,11 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/song.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t;try{t=JSON.parse(localStorage.getItem('cpt.theme'))}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
-<link rel="stylesheet" href="../site.css?55a413a0">
+<link rel="stylesheet" href="../site.css?afd27aa5">
 </head>
 <body class="book" data-page="c/06-conditions.html">
 <a class="skip" href="#main">跳到正文</a>
-<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" aria-current=page data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 6 章</small>条件判断</h1><div data-fix="06"><noscript><p>想判断 x 是不是 0。写成 <code>if (x = 0)</code> 不对。if (x = 0) 是把 0 赋给 x，条件永远不成立；判断相等要写两个等号。</p></noscript></div>
+<aside class="side" id="side"><a class="front" href="../index.html" aria-label="回到首页"><b>C 语言</b><span>入门教程</span></a><nav aria-label="目录"><p class="count" hidden></p><ul><li><a href="00-getting-started.html" class=plain><span>开始之前</span></a></li></ul><h2>第一部分　基础</h2><ol><li><a href="01-program-structure.html" data-ch=01><i>1</i><span>程序的骨架</span></a></li><li><a href="02-variables-and-output.html" data-ch=02><i>2</i><span>变量与输出</span></a></li><li><a href="03-input.html" data-ch=03><i>3</i><span>输入</span></a></li><li><a href="04-arithmetic.html" data-ch=04><i>4</i><span>算术运算</span></a></li><li><a href="05-digits-math-chars.html" data-ch=05><i>5</i><span>拆数位、数学函数和字符</span></a></li><li><a href="06-conditions.html" aria-current=page data-ch=06><i>6</i><span>条件判断</span></a></li><li><a href="07-switch.html" data-ch=07><i>7</i><span>switch</span></a></li><li><a href="08-loops.html" data-ch=08><i>8</i><span>循环</span></a></li><li><a href="09-solving-a-problem.html" data-ch=09><i>9</i><span>怎样把一道题写成程序</span></a></li></ol><h2>第二部分　进阶</h2><ol><li><a href="10-more-loops.html" data-ch=10><i>10</i><span>循环进阶</span></a></li><li><a href="11-functions.html" data-ch=11><i>11</i><span>函数</span></a></li><li><a href="12-recursion.html" data-ch=12><i>12</i><span>递归</span></a></li><li><a href="13-arrays.html" data-ch=13><i>13</i><span>一维数组</span></a></li><li><a href="14-strings.html" data-ch=14><i>14</i><span>字符串</span></a></li><li><a href="15-2d-arrays.html" data-ch=15><i>15</i><span>二维数组</span></a></li></ol><h2>第三部分　指针和结构体</h2><ol><li><a href="16-pointers.html" data-ch=16><i>16</i><span>指针基础</span></a></li><li><a href="17-pointer-parameters.html" data-ch=17><i>17</i><span>指针作函数参数</span></a></li><li><a href="18-pointers-and-arrays.html" data-ch=18><i>18</i><span>指针与数组</span></a></li><li><a href="19-sizeof-and-2d-pointers.html" data-ch=19><i>19</i><span>sizeof 与二维数组的指针</span></a></li><li><a href="20-structs.html" data-ch=20><i>20</i><span>结构体</span></a></li></ol><h2>附录</h2><ul><li><a href="appendix-cheatsheet.html" class=plain><span>附录 A 速查表</span></a></li><li><a href="appendix-errors.html" class=plain><span>附录 B 报错对照表</span></a></li></ul></nav><p class="books"><a href="../python/index.html">Python 手册</a>，<a href="../pdf/c-tutorial.pdf">下载 PDF</a></p><div class="more"><a href="../index.html#try">写代码</a><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></div></aside><button class="shade" type="button" aria-label="收起目录"></button><div class="page"><header class="top"><button class=menu type=button aria-expanded=false aria-controls=side>目录</button><a class="brand" href="../index.html">C / Python 入门教程</a><button class="find" type="button"><span>搜索</span><kbd>/</kbd></button><nav aria-label="工具"><a href="../index.html#try">写代码</a><a href="../fix.html">批改练习</a><a href="../index.html#bug">报错查询</a><button class="theme" type="button">深色</button><a href="https://github.com/3xiaoshayu/c-python-tutorial">GitHub</a></nav></header><main id="main"><article><h1><small>第 6 章</small>条件判断</h1><div data-fix="06"><noscript><p>想判断 x 是不是 0。写成 <code>if (x = 0)</code> 不对。if (x = 0) 是把 0 赋给 x，条件永远不成立；判断相等要写两个等号。</p></noscript></div>
 <details class="toc-m"><summary>本章内容</summary><ul><li><a href="#s6-1">6.1 比较运算和真假</a></li><li><a href="#s6-2">6.2 if 和 if-else</a></li><li><a href="#s6-3">6.3 多分支 else if</a></li><li><a href="#s6-4">6.4 并且、或者、不：&amp;&amp;、||、!</a></li><li><a href="#s6-5">6.5 if 后面不写花括号</a></li><li><a href="#s6-6">6.6 提前结束程序：return 0;</a></li><li><a href="#s6-7">6.7 先判断合法，再判断结果：if 里面套 if</a></li><li><a href="#s6-8">6.8 分段计算一：先选档，再用同一个公式</a></li><li><a href="#s6-9">6.9 分段计算二：阶梯累加</a></li><li><a href="#s6-10">6.10 几个互不影响的选择：各写一组 if</a></li><li><a href="#s6-11">6.11 交换两个变量</a></li><li><a href="#s6-12">6.12 三个数从小到大排序</a></li><li><a href="#s6-13">6.13 条件运算符 ? :</a></li><li><a href="#exercises">本章练习</a></li></ul></details><h2 id="s6-1" data-t="6.1 比较运算和真假"><span class="no">6.1</span> 比较运算和真假<a class="to" href="#s6-1" aria-label="本节链接">#</a></h2>
 <div class="table"><table>
 <thead>
@@ -59,7 +59,7 @@
 }</code></pre></div>
 <p>else 部分不需要时可以整个省略。</p>
 <p class="lead"><strong class="tag">例题</strong>：输入一个整数，偶数输出 even，奇数输出 odd。</p>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="6" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
     <i class="k">int</i> n;
@@ -91,7 +91,7 @@
 <p>从上往下依次判断，只执行第一个成立的分支，后面的分支不再判断。</p>
 <p class="lead"><strong class="tag">例题</strong>：成绩 90 及以上输出 A，80～89 输出 B，其余输出 C。</p>
 <p>从这里开始，为了节省篇幅，很多代码只写 main 里面的部分：前面的 <code class="m">#include &lt;stdio.h&gt;</code>、<code class="m">int main(void) {</code> 和后面的 <code class="n">return 0;</code>、<code class="n">}</code> 都省略了，自己运行时要补上。</p>
-<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> s;
+<div class="code c" data-in="95" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> s;
 scanf(<i class="s">"%d"</i>, &amp;s);
 <i class="k">if</i> (s &gt;= <i class="n">90</i>) {
     printf(<i class="s">"A\n"</i>);
@@ -133,7 +133,7 @@ scanf(<i class="s">"%d"</i>, &amp;s);
 <p>&amp;&amp; 比 || 先算，所以这里的括号不写，结果也一样；写上能一眼看出前两个条件是一组，建议照写。</p>
 <p class="lead"><strong class="tag">先算左边</strong>：<code class="n">a &amp;&amp; b</code> 先算 a，a 不成立时结果已经确定是 0，b 根本不再计算；<code class="n">a || b</code> 中 a 成立时结果已经是 1，b 也不再计算。<a href="20-structs.html#s20-5">20.5</a> 节会用到这一点。</p>
 <p class="lead"><strong class="tag">例题</strong>：输入年份，是闰年输出 Yes，否则输出 No。</p>
-<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> y;
+<div class="code c" data-in="2024" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> y;
 scanf(<i class="s">"%d"</i>, &amp;y);
 <i class="k">if</i> ((y % <i class="n">4</i> == <i class="n">0</i> &amp;&amp; y % <i class="n">100</i> != <i class="n">0</i>) || y % <i class="n">400</i> == <i class="n">0</i>) {
     printf(<i class="s">"Yes\n"</i>);
@@ -156,7 +156,7 @@ scanf(<i class="s">"%d"</i>, &amp;y);
 <h2 id="s6-6" data-t="6.6 提前结束程序：return 0;"><span class="no">6.6</span> 提前结束程序：return 0;<a class="to" href="#s6-6" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">规则</strong>：main 里执行到 <code class="n">return 0;</code>，程序立即结束，后面的语句都不再执行。常用于“输入不合法时输出提示，然后结束”。</p>
 <p class="lead"><strong class="tag">例题</strong>：输入的数不是三位数时输出 Invalid 并结束，否则输出它的百位。</p>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="50" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
     <i class="k">int</i> n;
@@ -171,7 +171,7 @@ scanf(<i class="s">"%d"</i>, &amp;y);
 <p>输入 50 或 1000 输出 Invalid；输入 472 输出 4。</p>
 <h2 id="s6-7" data-t="6.7 先判断合法，再判断结果：if 里面套 if"><span class="no">6.7</span> 先判断合法，再判断结果：if 里面套 if<a class="to" href="#s6-7" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">例题</strong>：输入 n。不是三位数输出 Invalid；是三位数时，各位数字之和为偶数输出 Even，否则输出 Odd。</p>
-<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> n, s;
+<div class="code c" data-in="99" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> n, s;
 scanf(<i class="s">"%d"</i>, &amp;n);
 <i class="k">if</i> (n &lt; <i class="n">100</i> || n &gt; <i class="n">999</i>) {
     printf(<i class="s">"Invalid\n"</i>);
@@ -188,7 +188,7 @@ scanf(<i class="s">"%d"</i>, &amp;n);
 <h2 id="s6-8" data-t="6.8 分段计算一：先选档，再用同一个公式"><span class="no">6.8</span> 分段计算一：先选档，再用同一个公式<a class="to" href="#s6-8" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">用途</strong>：整笔数按所在档位乘同一个比例，比如折扣、税率。</p>
 <p class="lead"><strong class="tag">例题</strong>：购物金额 x：x &lt; 100 不打折；100 ≤ x &lt; 500 打九折；x ≥ 500 打八折。输出应付金额，保留 2 位小数。</p>
-<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">double</i> x, rate;
+<div class="code c" data-in="80" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">double</i> x, rate;
 scanf(<i class="s">"%lf"</i>, &amp;x);
 <i class="k">if</i> (x &lt; <i class="n">100</i>) {
     rate = <i class="n">1.0</i>;
@@ -207,7 +207,7 @@ printf(<i class="s">"%.2f\n"</i>, rate * (sales - <i class="n">5000</i>));</code
 <h2 id="s6-9" data-t="6.9 分段计算二：阶梯累加"><span class="no">6.9</span> 分段计算二：阶梯累加<a class="to" href="#s6-9" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">用途</strong>：超出部分按更高的单价算，各段分别算出再相加，比如阶梯水价、出租车计价。</p>
 <p class="lead"><strong class="tag">例题</strong>：水费：10 吨以内每吨 2 元；超过 10 吨的部分每吨 3 元。输入用水量，输出水费，保留 2 位小数。</p>
-<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">double</i> t, cost;
+<div class="code c" data-in="8" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">double</i> t, cost;
 scanf(<i class="s">"%lf"</i>, &amp;t);
 <i class="k">if</i> (t &lt;= <i class="n">10</i>) {
     cost = t * <i class="n">2</i>;
@@ -220,7 +220,7 @@ printf(<i class="s">"%.2f\n"</i>, cost);</code></pre></div>
 <h2 id="s6-10" data-t="6.10 几个互不影响的选择：各写一组 if"><span class="no">6.10</span> 几个互不影响的选择：各写一组 if<a class="to" href="#s6-10" aria-label="本节链接">#</a></h2>
 <p class="lead"><strong class="tag">用途</strong>：结果由两个互相独立的因素决定，比如“品种决定单价，服务方式决定折扣”。两个因素各写一组 if，分别算出自己的值，最后再组合起来。</p>
 <p class="lead"><strong class="tag">例题</strong>：奶茶杯型 1 是小杯 10 元，杯型 2 是大杯 13 元；加料输入 y，多收 2 元，输入 n 不加。输入杯型和是否加料，输出总价。</p>
-<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> size, price, extra;
+<div class="code c" data-in="2 y" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> size, price, extra;
 <i class="k">char</i> c;
 scanf(<i class="s">"%d %c"</i>, &amp;size, &amp;c);
 <i class="k">if</i> (size == <i class="n">1</i>) {
@@ -286,7 +286,7 @@ printf(<i class="s">"%d %d\n"</i>, a, b);</code></pre></div>
 <i class="k">if</i> (b &gt; c) { 交换 b、c }</code></pre></div>
 <p class="lead"><strong class="tag">解释</strong>：第 1 个 if 保证 a ≤ b，第 2 个 if 保证 a ≤ c，两步做完 a 就是三个数里最小的；第 3 个 if 再保证 b ≤ c，于是 a ≤ b ≤ c。</p>
 <p class="lead"><strong class="tag">例题</strong>：输入 4 2 1，输出 1 2 4。</p>
-<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a, b, c, temp;
+<div class="code c" data-in="4 2 1" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a, b, c, temp;
 scanf(<i class="s">"%d %d %d"</i>, &amp;a, &amp;b, &amp;c);
 <i class="k">if</i> (a &gt; b) {
     temp = a; a = b; b = temp;
@@ -340,7 +340,7 @@ printf(<i class="s">"%d %d %d\n"</i>, a, b, c);</code></pre></div>
 <p class="lead"><strong class="tag">用途</strong>：按条件从两个值里选一个，写成一个式子。能用 if-else 的地方都可以不用它，但别人的代码里常出现，要能看懂。</p>
 <p class="lead"><strong class="tag">写法</strong>：<code class="m">条件 ? 值1 : 值2</code>。条件成立时整个式子的值是值1，否则是值2。</p>
 <p class="lead"><strong class="tag">例题</strong>：输入两个整数，输出较大的一个。</p>
-<div class="code c" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a, b, max;
+<div class="code c" data-in="12 57" data-inc="stdio.h" data-kind="frag"><pre><code><i class="k">int</i> a, b, max;
 scanf(<i class="s">"%d %d"</i>, &amp;a, &amp;b);
 max = a &gt; b ? a : b;
 printf(<i class="s">"%d\n"</i>, max);</code></pre></div>
@@ -352,10 +352,10 @@ printf(<i class="s">"%d\n"</i>, max);</code></pre></div>
 }</code></pre></div>
 <h2 id="exercises" data-t="本章练习">本章练习<a class="to" href="#exercises" aria-label="本节链接">#</a></h2>
 <p>先自己写，写完再点开答案对照。</p>
-<p class="lead ex"><strong class="tag">练习 1</strong>：输入两个整数 a、b，a 能被 b 整除输出 Yes，不能输出 No；b 是 0 时输出 Error。输入 <code class="n">12 4</code> 输出 Yes，输入 <code class="n">12 5</code> 输出 No，输入 <code class="n">12 0</code> 输出 Error。</p>
-<details>
+<p class="ex lead"><strong class="tag">练习 1</strong>：输入两个整数 a、b，a 能被 b 整除输出 Yes，不能输出 No；b 是 0 时输出 Error。输入 <code class="n">12 4</code> 输出 Yes，输入 <code class="n">12 5</code> 输出 No，输入 <code class="n">12 0</code> 输出 Error。</p>
+<div class="own" data-key="06-1" data-lang="c" data-tests='[["12 4","Yes"],["12 5","No"],["12 0","Error"],["0 5","Yes"],["7 7","Yes"]]'></div><details>
 <summary>参考答案</summary>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="12 4" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
     <i class="k">int</i> a, b;
@@ -371,10 +371,10 @@ printf(<i class="s">"%d\n"</i>, max);</code></pre></div>
 }</code></pre></div>
 <p>先处理不合法的输入（<a href="#s6-6">6.6</a> 节）：b 是 0 的情况一定要最先判断。整数除以 0、对 0 取余，程序会直接崩溃（Linux 上显示 <code class="m">Floating point exception</code>）。</p>
 </details>
-<p class="lead ex"><strong class="tag">练习 2</strong>：输入三条边的长度（正整数）。不能组成三角形输出 No；三条边都相等输出 Equilateral；其余输出 Yes。输入 <code class="n">3 4 5</code> 输出 Yes，输入 <code class="n">2 2 2</code> 输出 Equilateral，输入 <code class="n">1 2 3</code> 输出 No。</p>
-<details>
+<p class="ex lead"><strong class="tag">练习 2</strong>：输入三条边的长度（正整数）。不能组成三角形输出 No；三条边都相等输出 Equilateral；其余输出 Yes。输入 <code class="n">3 4 5</code> 输出 Yes，输入 <code class="n">2 2 2</code> 输出 Equilateral，输入 <code class="n">1 2 3</code> 输出 No。</p>
+<div class="own" data-key="06-2" data-lang="c" data-tests='[["3 4 5","Yes"],["2 2 2","Equilateral"],["1 2 3","No"],["5 1 1","No"],["1 5 1","No"],["4 4 7","Yes"]]'></div><details>
 <summary>参考答案</summary>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="3 4 5" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
     <i class="k">int</i> a, b, c;
@@ -390,10 +390,10 @@ printf(<i class="s">"%d\n"</i>, max);</code></pre></div>
 }</code></pre></div>
 <p>任意两边之和都要大于第三边，只要有一组不满足就不行，所以用 <code class="n">||</code> 连接。三边相等不能写成 <code class="n">a == b == c</code>，那是拿比较结果 1 或 0 去和 c 比（<a href="#s6-4">6.4</a> 节）。</p>
 </details>
-<p class="lead ex"><strong class="tag">练习 3</strong>：停车费：1 小时收 5 元，超过的部分每小时 3 元，一天最多收 30 元。输入停了几小时（1～24 的整数），输出费用。输入 <code class="n">1</code>、<code class="n">4</code>、<code class="n">20</code>，分别输出 <code class="n">5</code>、<code class="n">14</code>、<code class="n">30</code>。</p>
-<details>
+<p class="ex lead"><strong class="tag">练习 3</strong>：停车费：1 小时收 5 元，超过的部分每小时 3 元，一天最多收 30 元。输入停了几小时（1～24 的整数），输出费用。输入 <code class="n">1</code>、<code class="n">4</code>、<code class="n">20</code>，分别输出 <code class="n">5</code>、<code class="n">14</code>、<code class="n">30</code>。</p>
+<div class="own" data-key="06-3" data-lang="c" data-tests='[["1","5"],["4","14"],["20","30"],["9","29"],["10","30"],["24","30"]]'></div><details>
 <summary>参考答案</summary>
-<div class="code c" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
+<div class="code c" data-in="1" data-kind="full"><pre><code><i class="p">#include</i> <i class="p">&lt;stdio.h&gt;</i>
 
 <i class="k">int</i> main(<i class="k">void</i>) {
     <i class="k">int</i> h, fee;
@@ -408,7 +408,8 @@ printf(<i class="s">"%d\n"</i>, max);</code></pre></div>
 <p>先按规则算出费用（<a href="#s6-9">6.9</a> 节），再单独判断一次有没有超过上限。h 是 1 时，超过的部分正好是 0，不用另写一个分支。</p>
 </details>
 <div class="finish"><button type="button" data-ch="06" aria-pressed="false"><span class="box"></span>这一章学完了</button><p></p></div><nav class="pager" aria-label="上一章和下一章"><a rel="prev" href="05-digits-math-chars.html"><span>上一章</span>第 5 章 拆数位、数学函数和字符</a><a rel="next" href="07-switch.html"><span>下一章</span>第 7 章 switch</a></nav></article><aside class="toc" aria-label="本页内容"><div><b>本章内容</b><ul><li><a href="#s6-1">6.1 比较运算和真假</a></li><li><a href="#s6-2">6.2 if 和 if-else</a></li><li><a href="#s6-3">6.3 多分支 else if</a></li><li><a href="#s6-4">6.4 并且、或者、不：&amp;&amp;、||、!</a></li><li><a href="#s6-5">6.5 if 后面不写花括号</a></li><li><a href="#s6-6">6.6 提前结束程序：return 0;</a></li><li><a href="#s6-7">6.7 先判断合法，再判断结果：if 里面套 if</a></li><li><a href="#s6-8">6.8 分段计算一：先选档，再用同一个公式</a></li><li><a href="#s6-9">6.9 分段计算二：阶梯累加</a></li><li><a href="#s6-10">6.10 几个互不影响的选择：各写一组 if</a></li><li><a href="#s6-11">6.11 交换两个变量</a></li><li><a href="#s6-12">6.12 三个数从小到大排序</a></li><li><a href="#s6-13">6.13 条件运算符 ? :</a></li><li><a href="#exercises">本章练习</a></li></ul></div></aside></main><footer class="foot"><p>内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 许可：可以转发和修改，要注明出处，不能用于商业用途，修改后的版本用同样的许可发布。例题代码随便用。</p><p>写错了、看不懂，在 <a href="https://github.com/3xiaoshayu/c-python-tutorial/issues/new?template=error.yml&amp;where=C%20%E7%AC%AC%206%20%E7%AB%A0%20%E6%9D%A1%E4%BB%B6%E5%88%A4%E6%96%AD">GitHub 上告诉作者</a>，填一张小表就行。字体见<a href="../fonts/LICENSE.txt">授权说明</a>。</p></footer></div>
-<script src="../data.js?55a413a0"></script>
-<script src="../site.js?55a413a0"></script>
+<script src="../data.js?afd27aa5"></script>
+<script src="../site.js?afd27aa5"></script>
+<script src="../run.js?afd27aa5"></script>
 </body>
 </html>
